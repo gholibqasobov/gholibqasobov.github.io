@@ -1,21 +1,17 @@
 ---
-title: "Unitree Go2 Teleoperation"
-excerpt: "Keyboard teleoperation for Unitree Go2 using ROS2 Humble, with front camera access <br/> ![5215508693569891487](https://github.com/user-attachments/assets/da2bd45c-b614-4a3c-92b7-09e873502f49)
-"
+title: "Keyboard teleoperation for the Unitree Go2"
+short: "Teleoperation over a mesh network"
+line: "Keyboard control and the front camera feed, carried by a OneMesh Wi-Fi network for range."
+ran: [hardware]
+platform: "Unitree Go2"
+stack: "ROS 2 Humble, unitree_sdk2_python (forked)"
+group: "Legs"
+order: 10
+img: "teleopgo2"
 collection: portfolio
 ---
+Keyboard control with the front camera in view. I forked and updated Unitree's `unitree_sdk2_python` for it, and ran the link over OneMesh between Wi-Fi routers, which extended the range and kept the connection stable.
 
-This project showcases teleoperation of the Unitree Go2 quadruped robot using keyboard input, built on the ROS2 Humble platform. The system allows precise control of the robot and seamless access to its front camera feed for enhanced situational awareness. The official unitree_sdk2_python repository was forked and updated to implement advanced features. Wireless control was innovatively achieved using OneMesh technology from Wi-Fi routers, providing stable and extended range connectivity.
+<figure class="fig"><img src="https://github.com/user-attachments/assets/2f511c9a-0327-41fe-beae-77a2e1a9a5f3" loading="lazy" alt="Unitree Go2 standing in the lab"><figcaption>The robot in the lab.</figcaption></figure>
 
-<br/>
-
-![5215508693569891487](https://github.com/user-attachments/assets/2f511c9a-0327-41fe-beae-77a2e1a9a5f3)
-<br/>
-
-
-<iframe width="560" height="315" src="https://www.youtube.com/embed/SD6qf6R0ggA?si=npqQtjrlPIfWsXIb" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-
-<br/>
-
-The project achieved efficient and flexible teleoperation of the Unitree Go2, highlighting innovative approaches to wireless control in robotics.
+{% include site/video.html id="SD6qf6R0ggA" title="Teleoperating the Go2" %}

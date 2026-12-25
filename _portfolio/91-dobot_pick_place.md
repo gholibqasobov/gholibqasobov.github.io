@@ -1,17 +1,15 @@
 ---
-title: "DoBot Pick and Place Using AprilTag Technology in ROS"
-excerpt: "Pick-and-place system using DoBot and AprilTag technology in ROS1 Noetic<br/> ![dobot_pickplace_main-pic](https://github.com/user-attachments/assets/5a950b22-3e50-4643-b6fb-60b39a8d1434)
-
-"
+title: "Pick and place with DoBot and AprilTags"
+short: "Tagged pick and place"
+line: "Object poses from AprilTags, transformed into the end-effector frame and placed on a conveyor."
+ran: [hardware]
+platform: "DoBot"
+stack: "ROS Noetic, AprilTag"
+group: "Arms and control"
+order: 15
+img: "dobot"
 collection: portfolio
 ---
+Tags on the objects give their pose in the camera frame. Camera calibration and a transform chain bring that into the end-effector frame, and the arm places each object at a precise position on a conveyor.
 
-This project involved implementing an intelligent pick-and-place system using the DoBot robotic arm. The system utilized AprilTag technology to detect objects with attached tags and precisely position them on a moving conveyor belt. Key techniques included frame transformation to determine object positions relative to the DoBot's end-effector frame and camera calibration to ensure accurate detection and placement.
-
-<br/>
-
-<iframe width="560" height="315" src="https://www.youtube.com/embed/j8sDyNnr51I?si=kSM6SbOF9RVjm89V" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-<br/>
-
-The project demonstrated advanced robotic vision and manipulation capabilities, showcasing efficient integration of perception and action in an automated system.
+{% include site/video.html id="j8sDyNnr51I" title="Pick and place onto the conveyor" %}

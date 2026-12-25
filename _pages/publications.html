@@ -1,36 +1,20 @@
 ---
-layout: archive
-title: "Publications"
+layout: inner
+title: "Papers"
 permalink: /publications/
-author_profile: true
+kind: list
 ---
-
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
-{% endif %}
-
-{% include base_path %}
-
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
-    {% endfor %}
+<h1>Papers</h1>
+<ul class="rows papers">
+  {% for p in site.data.papers %}
+  <li>
+    <div class="ev when">{{ p.when }}</div>
+    <div class="cl">
+      <h2>{% if p.page %}<a href="{{ p.page | relative_url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h2>
+      <p>{{ p.line }}</p>
+      <p class="small">{{ p.authors }}{% if p.venue %}<br>{{ p.venue }}{% endif %}</p>
+      <p class="small">{% if p.doi %}<a href="https://doi.org/{{ p.doi }}">doi:{{ p.doi }}</a>{% endif %}{% if p.project %}<a href="{{ p.project | relative_url }}">Project notes</a>{% endif %}</p>
+    </div>
+  </li>
   {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
-{% endif %}
-
-
-
+</ul>

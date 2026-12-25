@@ -1,62 +1,98 @@
 ---
 permalink: /
-title: "👋 Hi, I'm Gholib!"
-author_profile: true
-redirect_from: 
+title: "Gholibjon Qasobov"
+layout: home
+home: true
+kind: home
+redirect_from:
   - /about/
   - /about.html
 ---
-I am a **Robotics & Physical AI Engineer at Freedom X**, the R&D lab of Freedom Holding, where I work on **embodied autonomy for last-mile delivery in urban environments**. In **November 2026 our team launched the first robot-dog deliveries in Almaty, Kazakhstan**.
-### 🧭 Research Direction
+<section class="open" markdown="1">
 
-Urban sidewalks are among the hardest settings for a mobile robot. They are unstructured and crowded, and the rules governing them are mostly implicit. Pedestrians, cyclists, curbs, ramps, doors and changing terrain all have to be understood rather than merely avoided. Classical pipelines, which split perception, mapping, planning and control into hand-tuned modules, struggle to scale to this long tail of situations.
+# I work on what the simulator got wrong.
 
-Our goal is to teach **a reasoning-based vision-language-action (VLA) policy for autonomous sidewalk navigation**: a single model that perceives the scene, reasons about it the way a person would, and acts on it. The robot should not only reach its goal safely, but also understand *why* a given action is right in context. This mirrors how end-to-end reasoning models are reshaping autonomous driving, carried over to legged and wheeled-legged robots in pedestrian space.
+The recording that runs down this page is 203 seconds of a real robot. In red, the sideways velocity its safety network asked for. In blue, what we let through. The same network had been stable in simulation.
 
-### ✅ What We Have Achieved So Far
+</section>
+<section markdown="1">
 
-- **Learned whole-body control.** A hierarchy of reinforcement-learning policies, trained entirely in simulation: robust locomotion over rough terrain, goal-directed navigation, and a learned safety layer that avoids obstacles in real time. Each level builds on the frozen level beneath it.
-- **Sim-to-real transfer.** These policies have been deployed on the physical robot, with the full chain validated in high-fidelity digital twins before every real-world run.
-- **Real-world operation.** The autonomy stack now supports the robot dogs in real deliveries on the streets of Almaty in Kazakhstan.
-- **Photorealistic closed-loop simulation.** A simulator that reconstructs real recorded sidewalks as neural 3D scenes, preserving the real pedestrians and vehicles as replayable agents. A policy can therefore be trained and evaluated against what the robot would actually see.
+## Noise it had never seen
 
-### 🔭 What Comes Next
+Close to an obstacle, the network's corrections oscillated. The cause was sensor noise that the simulator did not reproduce.
 
-The next stage is to move from reactive control to **reasoning**. We are collecting real-world sidewalk data, scaling the reconstructed-scene simulator into a closed-loop training and evaluation environment, and training a VLA policy that unifies perception, reasoning and action for urban navigation. In the long run, I am working toward robots that learn robust, interpretable behavior in simulation and carry it reliably into the complexity of the real world.
+Filtering the whole command would have put lag on the operator's input as well, so we filtered only the correction: second order, critically damped, 1.5 Hz forward and 1 Hz sideways and in yaw. The cutoffs came from replaying logs like this one.
 
-<br/>
+<p class="ref"><a href="{{ '/portfolio/0-0-autonomous_sidewalk_delivery/#22-perception-and-the-learned-safety-shield' | relative_url }}">The safety layer</a></p>
 
-### 📜 Publications
+</section>
+<section markdown="1">
 
-* ### A Vision-Based Safety System for Human–Robot Collaboration Using a Real-Time Digital Twin in RoboDK
-  *[Journal of Mechanical Science and Technology (2026)](https://link.springer.com/article/10.1007/s12206-026-2213-6).*
-  A low-cost, vision-based safety monitoring system for human–robot collaboration in industrial environments. The robot's real-time digital twin defines dynamic safety zones around the human operator.
+## Rays that were too clean
 
-* ### Autonomous Multi-Floor Inspection Mobile Legged-Robot with Elevator Integration
-  *Under review*
-  An autonomous legged inspection robot that navigates between floors using elevators, with 95% inspection precision and 90% reliability on floor transitions.
+That network learned from ideal rays: 180 bearings, out to 3 m. No LiDAR returns those, so on the robot a second network turns the raw point cloud into the rays the first one expects.
 
-* ### Development of a Mobile Robot Platform for Smart Warehouse Management
-  *[Herald of Kazakh-British Technical University (2024)](https://gholibqasobov.github.io/portfolio.github.io/publication/2024-07-01-development-mobile-robot-smart-warehouse).*
-  LiDAR-based navigation and grid positioning for an autonomous warehouse mobile robot, integrated with industrial control systems over OPC UA.
+In closed-loop simulation with static clutter, the safety network cuts collisions by 93%. That is the simulator's number too.
 
-<br/>
+</section>
+<section class="has-fig">
+<div markdown="1">
 
-# 🎉 Activities and Achievements
+## Five out of five, on the wrong side of the curb
 
-🥈 **National Competition of Students' Research Works (NIRS), 2026.** Automation and Control section. Awarded a Ministry diploma of the II degree; 35 works from 20 universities competed.
+We asked a video foundation model to review the robot's own footage. "The route seems to stay on the sidewalk, avoiding the roadway," it wrote, and scored the drive 5 out of 5. The robot was on the asphalt.
 
-🥇 **1st Place, Digital Bridge 2025 Robotics Hackathon (Humanoid Robots track), Astana, 2025.** Built autonomous patrol navigation for a quadruped robot in maze-like environments, with a web interface for setting routes and watching the live camera.
+Judging generated video, the same model did better: every clip it rejected, we had rejected or flagged by hand. It noticed when a scene was wrong and missed it when the robot was.
 
-🏆 **The Best Tech Talent, KBTU Awards 2026.**
+<p class="ref"><a href="{{ '/portfolio/0-0-autonomous_sidewalk_delivery/#45-limitations' | relative_url }}">Where the model fails</a></p>
 
-🎤 **Invited Speaker, "Robotics Meets AI" workshop, KBTU (2025).** Delivered a lecture on the Robot Operating System (ROS) as the software foundation of modern robotic systems.
+</div>
+<figure><img class="print" src="{{ '/assets/site/img/roadway.webp' | relative_url }}" width="800" height="449" loading="lazy" alt="Front camera view of an asphalt road with a zebra crossing between apartment blocks"><figcaption>The footage it scored.</figcaption></figure>
+</section>
+<section class="has-fig">
+<div markdown="1">
 
-🤖 **Judge, Robo-Football Competition, ITFest 2024 & 2025.** Also presented KBTU's robotics research and projects to visitors and industry representatives.
+## A ball that should have settled
 
-🏅 **Finalist**, KAZENERGY Student Energy Challenge (2024) and the Open Olympiad in Electrical Engineering, Satbayev University (2023).
+I had met this before, without a neural network in sight. Our gains for a ball on a beam came from a linearized model in which the ball comes to rest. On the bench it never did. Ultrasonic noise, servo overshoot and the dynamics we had linearized away kept it in a bounded oscillation.
 
-<br/>
+<p class="ref"><a href="{{ '/portfolio/94-pid_control_system/' | relative_url }}">Ball and beam</a></p>
 
-# Projects
-💼 See my [portfolio](https://gholibqasobov.github.io/portfolio.github.io/portfolio/) for details on each project.
+</div>
+<figure><img class="print" src="{{ '/assets/site/img/beam.webp' | relative_url }}" width="800" height="385" loading="lazy" alt="A ball on a servo-driven beam, with a phone showing the setpoint"><figcaption>ESP32, one servo, ultrasonic ranging.</figcaption></figure>
+</section>
+<section class="has-fig">
+<div markdown="1">
+
+## A base that sways
+
+Nav2 plans for a base that stays level. A walking humanoid does not, and its LiDAR sways with it. Mapping, localization and obstacle avoidance all had to survive that, and most of the work was integration and tuning on the physical robot.
+
+<p class="ref"><a href="{{ '/portfolio/0-g1_autonomous_navigation/' | relative_url }}">Navigation on the Unitree G1</a></p>
+
+</div>
+<figure><img class="print" src="{{ '/assets/site/img/g1map.webp' | relative_url }}" width="800" height="560" loading="lazy" alt="Occupancy grid of a corridor with a planned path"><figcaption>Map and path from the walking robot.</figcaption></figure>
+</section>
+<section markdown="1">
+
+## Where the model should win
+
+In a cell shared by a person and an arm, I would rather trust the model. A digital twin computes everything the arm can reach, one overhead RGB camera finds the person, and stepping into the reachable zone stops the robot. No dedicated safety sensors.
+
+<p class="ref"><a href="{{ '/publication/2026-08-01-vision-based-safety-hrc-digital-twin' | relative_url }}">J. Mech. Sci. Technol. 40, 5605–5612 (2026)</a></p>
+
+</section>
+<section markdown="1">
+
+## What I am after
+
+Geometry tells a robot where it can go. It does not tell it which pedestrian is about to step aside. I am working toward a policy that can make that call and say why, trained and tested in closed loop on reconstructions of streets the robot has recorded.
+
+The safety layer stays underneath it. I expect the model to be wrong about something.
+
+</section>
+<section class="end">
+<p class="next"><a href="{{ '/portfolio/' | relative_url }}">Eighteen projects</a>, <a href="{{ '/publications/' | relative_url }}">two papers and two under review</a>, <a href="{{ '/cv/' | relative_url }}">one CV</a>.</p>
+{% include site/contact.html %}
+<button class="rewind" type="button" data-rewind>Rewind the recording</button>
+</section>

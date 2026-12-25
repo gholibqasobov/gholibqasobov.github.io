@@ -1,0 +1,31 @@
+pdf: "/files/gholibjon_qasobov_cv_nov26.pdf"
+sections:
+  - name: "Work"
+    rows:
+      - { when: "Aug 2026 to now", what: "Robotics and physical AI engineer", where: "Freedom X", line: "Learned locomotion, navigation and safety for wheeled quadrupeds, from simulation to deployed robots; closed-loop simulation from recorded streets." }
+      - { when: "Jan to Jul 2026", what: "Robotics and RL engineer", where: "Omnibio, remote", line: "MPPI combined with active inference in Isaac Lab; Julia inference pipelines connected to ROS 2 and Isaac Sim." }
+      - { when: "Feb to May 2026", what: "Robotics intern", where: "XBOT", line: "Navigation stack and guide application for the Unitree G1." }
+      - { when: "Feb to Mar 2026", what: "Automation and robotics intern", where: "Arcobo", line: "Kawasaki Astorino: AS programs, offline validation, a custom end-effector." }
+      - { when: "Jul 2025", what: "Intern", where: "Alma Valley", line: "Water drone, and offline Kazakh voice control for the Go2." }
+  - name: "Research"
+    rows:
+      - { when: "Jan 2024 to Dec 2025", what: "Undergraduate research assistant", where: "Robotics laboratory, KBTU, with Prof. Muhammad Ilyas", line: "Legged locomotion, multi-floor inspection and human–robot collaboration safety." }
+      - { when: "Jun to Jul 2025", what: "Student Labs participant", where: "Constructor Knowledge Labs, remote", line: "Retrieval-augmented question answering across domains." }
+  - name: "Education"
+    rows:
+      - { when: "2022 to 2026", what: "BEng, Automation and Control", where: "Kazakh-British Technical University" }
+  - name: "Recognition"
+    rows:
+      - { when: "2026", what: "Second place, National Competition of Students' Research Works", where: "Automation and Control; 35 works from 20 universities" }
+      - { when: "2026", what: "The Best Tech Talent", where: "KBTU Awards" }
+      - { when: "Oct 2025", what: "First place, Digital Bridge Robotics Hackathon", where: "Humanoid robots track" }
+      - { when: "Jun 2025", what: "Invited lecture on ROS", where: "Robotics Meets AI workshop, KBTU" }
+      - { when: "2024, 2025", what: "Judge, Robo-Football", where: "ITFest" }
+      - { when: "2024", what: "Finalist, KAZENERGY Student Energy Challenge", where: "" }
+      - { when: "2023", what: "Finalist, Open Olympiad in Electrical Engineering", where: "Satbayev University" }
+  - name: "Tools"
+    rows:
+      - { when: "Languages", what: "C++, Python, MATLAB, IEC 61131-3" }
+      - { when: "Robotics", what: "ROS 1 and 2, Nav2, Isaac Sim, Isaac Lab, Gazebo, RoboDK" }
+      - { when: "Hardware", what: "Jetson, Raspberry Pi, ESP32, Modicon PLCs, LiDAR, RealSense" }
+      - { when: "Spoken", what: "Tajik (native), English and Russian (C1), Kazakh (basic)" }

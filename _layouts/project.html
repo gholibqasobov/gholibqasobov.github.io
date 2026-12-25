@@ -1,0 +1,24 @@
+---
+layout: site
+---
+<div class="inner">
+  {% include site/header.html %}
+  <main id="main">
+    <article>
+      <h1>{{ page.title }}</h1>
+      <aside aria-label="Project facts">
+        <p class="marks"><span class="sr">Ran in: </span>{% include site/ran.html ran=page.ran %}</p>
+        <dl>
+          {% if page.platform %}<div><dt>Platform</dt><dd>{{ page.platform }}</dd></div>{% endif %}
+          {% if page.stack %}<div><dt>Stack</dt><dd>{{ page.stack }}</dd></div>{% endif %}
+          {% if page.with %}<div><dt>With</dt><dd>{{ page.with }}</dd></div>{% endif %}
+          {% if page.paper and page.paper != "" %}<div><dt>Paper</dt><dd>{% if page.paper_url %}<a href="{% if page.paper_url contains '://' %}{{ page.paper_url }}{% else %}{{ page.paper_url | relative_url }}{% endif %}">{{ page.paper }}</a>{% else %}{{ page.paper }}{% endif %}</dd></div>{% endif %}
+          {% if page.code %}<div><dt>Code</dt><dd><a href="{{ page.code }}">{{ page.code | remove: 'https://' }}</a></dd></div>{% endif %}
+        </dl>
+      </aside>
+      <div class="body {{ page.kind }}">{{ content }}</div>
+    </article>
+    {% assign all = site.portfolio | sort: "order" %}{% assign n = page.order | plus: 1 %}{% if n > all.size %}{% assign n = 1 %}{% endif %}{% assign nx = all | where: "order", n | first %}
+    <p class="after">Next: <a href="{{ nx.url | relative_url }}">{{ nx.short }}</a><br><a href="{{ '/portfolio/' | relative_url }}">All projects</a></p>
+  </main>
+</div>

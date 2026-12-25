@@ -1,71 +1,36 @@
 ---
-title: "DEVELOPMENT OF AN INDUSTRIAL AUTONOMOUS SORTING MOBILE ROBOT FOR SOLVING LOGISTICS PROBLEMS"
-excerpt: "Autonomous warehouse robot for logistics using ROS2, Nav2, and Isaac Sim <br/> ![g1_teleop](/portfolio.github.io/images/diploma_title.png)
-
-"
+title: "An autonomous mobile robot for additive manufacturing logistics"
+short: "Tending a 3D printer farm"
+line: "Swaps full containers for empty ones between printers, docking on AprilTags and reporting to a PLC."
+ran: [hardware, simulation]
+platform: "Built from scratch: aluminum frame, Jetson Orin, LiDAR"
+stack: "ROS 2 action servers, Nav2, Isaac Sim, Fusion 360"
+with: "Abzhal Aybergen, Polina Ryaguzova, Nurtay Kaziyev"
+group: "Wheels and water"
+order: 12
+img: "sorting"
 collection: portfolio
 ---
+Printing is automated; what happens after a part is finished mostly is not. Someone walks over, takes the full container and leaves an empty one. This robot does that round, so the printers can keep going.
 
-### Project being implemented:
-- Qasobov Gholibjon
-- Abzhal Aybergen
-- Ryaguzova Polina
-- Kaziyev Nurtay
+<figure class="fig"><img src="{{ '/images/pbd_isaacsim.png' | relative_url }}" loading="lazy" alt="Printer farm with full and empty container sections"><figcaption>The cycle: full containers out, empty ones in.</figcaption></figure>
 
+<figure class="fig"><img src="{{ '/images/fbd.jpg' | relative_url }}" loading="lazy" alt="Functional diagram"><figcaption>Functional diagram.</figcaption></figure>
 
-### Statement of the problem
+## Twin first
 
-Additive manufacturing has significantly improved production efficiency; however, post-processing tasks such as part handling and transportation remain largely manual, leading to increased costs and potential errors. This challenge is further amplified by the growing number of 3D printing facilities and limited automation in warehouse environments.
+The robot was modeled in Fusion 360, converted to URDF and placed in an Isaac Sim warehouse, so that kinematics, sensors and the TF tree could be checked before anything was built.
 
-This project focuses on the development of an autonomous mobile robot designed to streamline logistics in additive manufacturing. The robot operates within an industrial warehouse, autonomously navigating between multiple 3D printers, exchanging filled and empty containers, and maintaining a continuous production cycle while avoiding dynamic obstacles.
+<figure class="fig"><img src="{{ '/images/isaacsim_dd.png' | relative_url }}" loading="lazy" alt="Simulated warehouse in Isaac Sim"><figcaption>The warehouse in Isaac Sim.</figcaption></figure>
 
-<!-- process block diagram  -->
-![pbd]({{ "/images/pbd_isaacsim.png" | relative_url }})
+<div class="pair"><figure class="fig"><img src="{{ '/images/slam.png' | relative_url }}" loading="lazy" alt="Occupancy grid"><figcaption>SLAM map.</figcaption></figure><figure class="fig"><img src="{{ '/images/nav.png' | relative_url }}" loading="lazy" alt="Costmap with inflated obstacles"><figcaption>Costmap.</figcaption></figure></div>
 
-<br/><br/>
+## The machine
 
-![rviz]({{ "/images/fbd.jpg" | relative_url }}) 
+A modular aluminum frame carries the Jetson, LiDAR, IMU and depth camera. ROS 2 action servers exchange tasks and results with the PLC, and AprilTags give the last centimeters of docking accuracy.
 
+<figure class="fig"><img src="{{ '/images/architecture_sys.png' | relative_url }}" loading="lazy" alt="Hardware architecture"><figcaption>Hardware architecture.</figcaption></figure>
 
-### System Architecture
-A complete simulation-to-real pipeline was implemented. The system was first developed and validated in NVIDIA Isaac Sim, where a digital twin of the robot and warehouse environment was created. The robot model, designed in Fusion 360 and converted to URDF, enabled accurate simulation of kinematics, sensors, and physical interactions.
+<figure class="fig"><img src="{{ '/images/robot_assembly.png' | relative_url }}" loading="lazy" alt="The assembled robot from above"><figcaption>Assembled.</figcaption></figure>
 
-<!-- isaac sim digital twin -->
-![rviz]({{ "/images/isaacsim_dd.png" | relative_url }}) 
-
-
-### Simulation and Digital Twin
-Autonomous navigation was achieved using ROS2 and the Nav2 stack, incorporating SLAM-based mapping, real-time localization, and dynamic path planning. RViz was used to monitor sensor data and validate the TF tree, ensuring correct alignment of LiDAR, camera, and IMU frames.
-
-<!-- slam and nav -->
-![rviz]({{ "/images/slam.png" | relative_url }})
-
-<br/><br/>
-
-![rviz]({{ "/images/nav.png" | relative_url }})
-
-
-### Robot Assembly
-The physical robot was built using a modular aluminum frame, integrating an NVIDIA Jetson Orin Nano, LiDAR, and onboard sensors. To coordinate operations, the system utilizes ROS2 Action Servers, enabling communication with a PLC for task execution and feedback.
-<!-- robot setup and architectural scheme -->
-
-![isaacsim]({{ "/images/architecture_sys.png" | relative_url }})
-
-<br/><br/>
-
-![isaacsim]({{ "/images/robot_assembly.png" | relative_url }})
-
-### Key functionalities
-- Autonomous Navigation with dynamic obstacle avoidance
-- Precision Docking using AprilTag-based localization
-- Automated Loading/Unloading of 3D-printed parts
-
-
-
-### Results
-
-<iframe width="560" height="315" src="https://www.youtube.com/embed/OQcwlTI0U-g?si=npltdz1_k7ry2NQX" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-<br/><br/>
-
-This project demonstrates a scalable robotic solution for automating logistics in additive manufacturing, bridging the gap between simulation and real-world industrial deployment.
+{% include site/video.html id="OQcwlTI0U-g" title="The robot at work" %}

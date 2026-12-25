@@ -1,64 +1,22 @@
 ---
-layout: archive
+layout: inner
 title: "CV"
 permalink: /cv/
-author_profile: true
+kind: list
 redirect_from:
   - /resume
 ---
-
-{% include base_path %}
-
-Education
-======
-* Ph.D in Version Control Theory, GitHub University, 2018 (expected)
-* M.S. in Jekyll, GitHub University, 2014
-* B.S. in GitHub, GitHub University, 2012
-
-Work experience
-======
-* Spring 2024: Academic Pages Collaborator
-  * Github University
-  * Duties includes: Updates and improvements to template
-  * Supervisor: The Users
-
-* Fall 2015: Research Assistant
-  * Github University
-  * Duties included: Merging pull requests
-  * Supervisor: Professor Hub
-
-* Summer 2015: Research Assistant
-  * Github University
-  * Duties included: Tagging issues
-  * Supervisor: Professor Git
-  
-Skills
-======
-* Skill 1
-* Skill 2
-  * Sub-skill 2.1
-  * Sub-skill 2.2
-  * Sub-skill 2.3
-* Skill 3
-
-Publications
-======
-  <ul>{% for post in site.publications reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
-  
-Talks
-======
-  <ul>{% for post in site.talks reversed %}
-    {% include archive-single-talk-cv.html  %}
-  {% endfor %}</ul>
-  
-Teaching
-======
-  <ul>{% for post in site.teaching reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
-  
-Service and leadership
-======
-* Currently signed in to 43 different slack teams
+<div class="cvhead">
+<div class="ev"><img class="print" src="{{ '/assets/site/img/portrait.webp' | relative_url }}" width="560" height="640" alt="Gholibjon Qasobov"></div>
+<div class="cl"><h1>CV</h1>
+<p class="lead2"><a href="{{ site.data.cv.pdf | relative_url }}">Full CV as PDF</a></p>
+{% include site/contact.html %}</div>
+</div>
+{% for s in site.data.cv.sections %}
+<section>
+<h2 class="group">{{ s.name }}</h2>
+<ul class="rows cv">
+{% for r in s.rows %}<li><div class="ev when">{{ r.when }}</div><div class="cl"><h3>{{ r.what }}</h3>{% if r.where and r.where != "" %}<p class="small">{{ r.where }}</p>{% endif %}{% if r.line %}<p>{{ r.line }}</p>{% endif %}</div></li>
+{% endfor %}</ul>
+</section>
+{% endfor %}

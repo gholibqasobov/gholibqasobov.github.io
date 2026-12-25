@@ -1,45 +1,24 @@
 ---
-title: "Development of a Mobile Robot Platform for Smart Warehouse Managementtt"
-excerpt: "Published in *Herald of Kazakh-British Technical University* (2024). Designed and implemented a smart warehouse mobile robot platform with path-planning, navigation, and real-world experimentation. <br/>  ![warehouse_robot](https://github.com/user-attachments/assets/bc53f9aa-1118-4381-908f-ea8764f56c83)
-
-"
+title: "A mobile robot platform for smart warehouse management"
+short: "Warehouse platform"
+line: "A TurtleBot3 rebuilt to lift loads, with a BFS planner over warehouse cells on top of Nav2."
+ran: [hardware, simulation]
+platform: "Modified TurtleBot3"
+stack: "ROS 2, Nav2, Gazebo"
+with: "T. I. Samigulin, K. A. Mlikova, R. R. Tolengutov, D. A. Butakova, A. Z. Nakhimov"
+paper: "Herald of KBTU 21(2), 2024"
+paper_url: "/publication/2024-07-01-development-mobile-robot-smart-warehouse"
+group: "Wheels and water"
+order: 11
+img: "warehouse"
 collection: portfolio
 ---
+We rebuilt a TurtleBot3 Burger into the Waffle configuration and gave it an elevating platform, so it can drive under a load, lift it, and set it down in a goal cell.
 
-This research project, published in the **Herald of Kazakh-British Technical University (2024)**, presents the design and implementation of a **mobile robot platform for smart warehouse management systems**. The work was conducted collaboratively with co-authors **T. I. Samigulin, K. A. Mlikova, R. R. Tolengutov, D. A. Butakova, A. Z. Nakhimov, and G. L. Qasobov**.
+I worked on navigation: a breadth-first planner over the warehouse grid, integrated with Nav2, which handles obstacle avoidance and execution. It was tested in Gazebo and then on the robot.
 
-The platform was based on a **modified TurtleBot3**, upgraded from the Burger to the Waffle configuration, and equipped with a **elevating platform mounted on a custom platform**. The system was tasked with navigating through warehouse cells, transporting payloads, and placing them accurately in goal cells.
+<figure class="fig"><img src="https://github.com/user-attachments/assets/195a101c-c4db-4e42-a7f1-5b9f121acbf4" loading="lazy" alt="Flow chart of the warehouse process"><figcaption>One transport cycle.</figcaption></figure>
 
-![warehouse-robot](https://github.com/user-attachments/assets/warehouse-process-bd.png)
+{% include site/video.html id="-gAto5H01gM" title="The platform moving loads between cells" %}
 
-My main contribution focused on the **navigation and path-planning algorithms**. I developed a BFS-based planner and integrated it with **ROS2 Navigation Stack (Nav2)** to enable robust path planning, obstacle avoidance, and autonomous navigation. The workflow included initial testing in **Gazebo simulation**, followed by successful trials on the **real robot platform**.
-
-Highlights: <br/><br/>
-- **Published Research**: Peer-reviewed article in *Herald of Kazakh-British Technical University*, 2024. <br/>
-- **Custom Robot Platform**: Adapted TurtleBot3 Burger into Waffle with robotic arm and load-carrying platform. <br/>
-- **Navigation Algorithm**: Developed a BFS-based planner integrated with ROS2 for reliable navigation and obstacle avoidance. <br/>
-- **Simulation & Real-World Testing**: Validated algorithms in Gazebo before conducting experiments on the physical robot. <br/>
-- **Smart Warehouse Application**: Demonstrated efficient inventory transportation and placement in dynamic environments. <br/>
-
-<br/>
-
-### Process Block Diagram
-
-![warehouse-process-bd](https://github.com/user-attachments/assets/195a101c-c4db-4e42-a7f1-5b9f121acbf4)
-
-
-<br/><br/>
-
-### Results
-
-<iframe width="560" height="315" src="https://www.youtube.com/embed/-gAto5H01gM?si=Tey577KbeERDOor0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-
-<br/><br/>
-
-### Presentation of the project:
-<iframe width="560" height="315" src="https://www.youtube.com/embed/toIyps5X9Nw?si=QSsZo5BkdPpVAkji" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-<br/><br/>
-
-This project showcased how **simulation-driven development and robust navigation algorithms** can be effectively transferred to real-world mobile robots, contributing to the advancement of **smart warehouse automation**.  
+{% include site/video.html id="toIyps5X9Nw" title="The mechanical design" %}

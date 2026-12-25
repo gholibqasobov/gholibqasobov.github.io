@@ -1,0 +1,17 @@
+---
+layout: site
+---
+<div class="inner">
+  {% include site/header.html %}
+  <main id="main">
+    <article class="paper">
+      <h1>{{ page.title }}</h1>
+      <aside aria-label="Publication facts"><dl>
+        <div><dt>Published</dt><dd>{{ page.date | date: "%Y" }}, {{ page.venue }}</dd></div>
+        <div><dt>DOI</dt><dd><a href="{{ page.paperurl }}">{{ page.paperurl | remove: 'https://doi.org/' }}</a></dd></div>
+      </dl></aside>
+      <div class="body">{{ content }}<h2>Cite as</h2><p>{{ page.citation }}</p></div>
+    </article>
+    <p class="after"><a href="{{ '/publications/' | relative_url }}">All papers</a></p>
+  </main>
+</div>

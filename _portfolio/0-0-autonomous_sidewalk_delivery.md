@@ -1,11 +1,16 @@
 ---
-title: "Toward Reasoning-Based Autonomous Navigation for Last-Mile Delivery Robots"
-excerpt: "Learned locomotion, navigation and safety for wheeled quadruped delivery robots, deployed in real deliveries in Almaty, and the path toward a vision-language-action policy that reasons about urban sidewalks. <br/> ![delivery_robot](/portfolio.github.io/images/delivery/robot_showcase_thumb.jpg)
-
-"
+title: "Toward reasoning-based autonomous navigation for last-mile delivery robots"
+short: "Sidewalk autonomy for a wheeled quadruped"
+line: "Locomotion, navigation and a recurrent safety layer, each trained with PPO on top of the frozen one below. All three run onboard."
+ran: [hardware, simulation]
+platform: "Wheeled quadruped"
+stack: "PPO, Isaac Sim, LiDAR elevation mapping, LSTM safety layer"
+group: "Legs"
+order: 1
+img: "delivery"
+kind: "long"
 collection: portfolio
 ---
-
 <style>
   .fig { margin: 1.6em 0; text-align: center; }
   .fig img, .fig video { width: 100%; height: auto; border-radius: 6px; }
@@ -74,7 +79,7 @@ A practical sim-to-real problem was high-frequency oscillation in the shield's c
 
 <figure class="fig">
   <img src="{{ '/images/delivery/shield_command_filter.jpg' | relative_url }}" alt="Shield command filtering analysis">
-  <figcaption><b>Figure 5.</b> Offline replay of a real-robot recording. Raw shield outputs (yellow) against filtered commands (blue) for forward, lateral and yaw velocity, with the resulting correction magnitude (red). The filter removes high-frequency jitter while keeping fast reactions to real obstacles.</figcaption>
+  <figcaption><b>Figure 5.</b> Offline replay of a real-robot recording. Raw shield outputs (yellow) against filtered commands (blue) for forward, lateral and yaw velocity, with the distance to the nearest obstacle (red). The filter removes high-frequency jitter while keeping fast reactions to real obstacles.</figcaption>
 </figure>
 
 ### 2.3 Real-world deployment

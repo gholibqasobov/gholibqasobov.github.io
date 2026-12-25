@@ -1,5 +1,5 @@
 ---
-title: "DEVELOPMENT OF A MOBILE ROBOT PLATFORM FOR SMART WAREHOUSE MANAGEMENT SYSTEM"
+title: "Development of a mobile robot platform for smart warehouse management system"
 collection: publications
 category: manuscripts
 permalink: /publication/2024-07-01-development-mobile-robot-smart-warehouse
@@ -12,6 +12,6 @@ citation: 'Gholibjon Qasobov et al. (2024). "DEVELOPMENT OF A MOBILE ROBOT PLATF
 
 ---
 
-### Abstract
+## Abstract
 
 This paper presents the design and implementation of a mobile robot platform tailored for smart warehouse management systems. The study explores the integration of advanced navigation algorithms, autonomous operation capabilities, and scalability for dynamic environments. By addressing key challenges in inventory handling and optimization, the proposed solution aims to significantly enhance the efficiency of warehouse operations. Experimental results demonstrate the effectiveness of the platform in real-world scenarios, paving the way for further advancements in smart warehouse automation.

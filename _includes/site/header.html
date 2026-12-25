@@ -1,0 +1,9 @@
+<header class="top">
+  <p class="name">{% if page.home %}Gholibjon Qasobov{% else %}<a href="{{ '/' | relative_url }}">Gholibjon Qasobov</a>{% endif %}</p>
+  <nav aria-label="Main">
+    <a href="{{ '/portfolio/' | relative_url }}"{% if page.url contains '/portfolio/' %} aria-current="{% if page.url == '/portfolio/' %}page{% else %}true{% endif %}"{% endif %}>Projects</a>
+    <a href="{{ '/publications/' | relative_url }}"{% if page.url contains '/publication' %} aria-current="{% if page.url == '/publications/' %}page{% else %}true{% endif %}"{% endif %}>Papers</a>
+    <a href="{{ '/cv/' | relative_url }}"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>CV</a>
+  </nav>
+  <button class="theme" type="button" data-theme-switch aria-label="Color theme: auto" title="Color theme: auto"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#r-theme"/></svg></button>
+</header>

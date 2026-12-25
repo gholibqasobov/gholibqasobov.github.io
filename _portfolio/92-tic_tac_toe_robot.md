@@ -1,29 +1,20 @@
 ---
-title: "Tic-Tac-Toe Playing Robot Against Human"
-excerpt: "Interactive Tic-Tac-Toe-playing robot using ROS2 Humble and YOLOv8 <br/> ![ttt_main_pic](https://github.com/user-attachments/assets/a9760181-73b8-41bd-bd29-b0a747df117c)
-
-"
+title: "A robot that plays tic-tac-toe"
+short: "Tic-tac-toe opponent"
+line: "YOLOv8 reads the board, minimax picks the move, the arm plays it."
+ran: [hardware]
+platform: "Robot arm, printed pieces"
+stack: "ROS 2 Humble, YOLOv8, minimax"
+with: "Tair Ospanov"
+group: "Arms and control"
+order: 16
+img: "ttt"
 collection: portfolio
 ---
+YOLOv8, trained on our own pieces, classifies the board and both marks. Minimax chooses the move, so the best a visitor can do is draw. The board, pieces and stand were designed in Fusion 360 and printed.
 
-This project showcases an interactive Tic-Tac-Toe-playing robot that competes against human players using advanced robotics and computer vision techniques. Implemented with ROS2 Humble, the system leverages YOLOv8 for accurate classification of the game board, X-figure, and O-figure, while using the Minimax algorithm for optimal gameplay strategy. The physical components, including the board, figures, and stand, were designed in Fusion 360 and 3D-printed for a professional finish. This project was implemented by myself, Gholibjon Qasobov, and my colleague, Tair Ospanov. 
+We showed it at ITFest 2024.
 
-Highlights: <br/><br/>
-    - Computer Vision: Trained a YOLOv8 model to classify game elements with precision. <br/>
-    - ROS2 Communication: Seamless integration of camera and robot nodes via ROS2 topics. <br/>
-    - Game Intelligence: Implemented the Minimax algorithm for strategic gameplay. <br>
-    - 3D Design and Printing: Designed and prototyped physical components in Fusion 360. <br/>
-    - Public Engagement: Presented at ITFest 2024 in Kazakhstan, receiving wide acclaim for its engaging and interactive experience. <br/>
+{% include site/video.html id="mDoMvSOFivs" title="A game against a person" %}
 
-<br/>
-
-<iframe width="560" height="315" src="https://www.youtube.com/embed/mDoMvSOFivs?si=0Zov4R_6OAe9bHxz" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-
-<br/>
-
-This project demonstrated the potential of robotics to enhance human-robot interaction through fun and meaningful experiences. The public response at ITFest 2024 highlighted its innovative design and technical sophistication. 
-<br/>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/a_9AHTZ-aNk?si=jRGztw250jhHe6uk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-<br/>
+{% include site/video.html id="a_9AHTZ-aNk" title="At ITFest 2024" %}

@@ -1,0 +1,33 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- one robot, twice: as built and as modeled. 100 x 112 field, standing at (50,112) -->
+    <symbol id="r-machine" viewBox="0 0 100 112" overflow="visible">
+      <path d="M24 84h11l-2 19h6v7H18v-7h5z M45 84h10v21h7v7H40v-7h5z M66 84h11l2 17h6v7H65v-7h4z"/>
+      <path d="M21 31 L69 28 L74 34 L82 35 Q86 58 83 86 Q50 92 17 88 Q13 60 16 36 Q17 31 21 31z"/>
+      <circle class="lit" cx="24" cy="39" r="2.600"/><circle class="lit" cx="76" cy="43" r="2.600"/><circle class="lit" cx="24.500" cy="80.500" r="2.600"/>
+      <path class="cut" d="M61 80l14-1M62 85l13-1M66 29.500l6 9.500 10 1"/>
+      <g class="head">
+        <path class="wire" d="M37 30 C35 14 52 22 48 10 S62 2 66 9"/>
+        <path d="M62 7l9-3 3 8-9 3z"/>
+        <circle class="lit" cx="49" cy="58" r="18"/><circle cx="51" cy="58" r="11.500"/><circle class="lit" cx="55.500" cy="53.500" r="3.200"/>
+      </g>
+    </symbol>
+    <symbol id="r-model" viewBox="0 0 100 112" overflow="visible">
+      <path class="pane" d="M14 42h52v52H14z"/>
+      <path class="thin" d="M14 94L34 74h52M34 74V22"/>
+      <path class="wire" d="M14 42h52v52H14z M14 42L34 22h52v52L66 94M66 42L86 22"/>
+      <path d="M9.500 37.500h9v9h-9z M61.500 37.500h9v9h-9z M9.500 89.500h9v9h-9z M61.500 89.500h9v9h-9z M29.500 17.500h9v9h-9z M81.500 17.500h9v9h-9z M81.500 69.500h9v9h-9z"/>
+      <g class="head"><circle class="wire" cx="40" cy="68" r="15"/><circle cx="42" cy="68" r="7.500"/></g>
+    </symbol>
+    <!-- the eraser -->
+    <symbol id="r-clean" viewBox="0 0 100 112" overflow="visible">
+      <path d="M36 14 L92 26 L80 74 L24 62z"/>
+      <path class="slab" d="M24 62 L80 74 L73 101 Q70 109 61 107 L20 98 Q14 96 16 90z"/>
+      <circle class="lit" cx="57" cy="44" r="14"/><circle cx="54" cy="47" r="8.500"/><circle class="lit" cx="57" cy="43.500" r="2.500"/>
+      <path d="M3 106l8-3 2 6-8 2z M84 104l7 2-2 5-7-2z M94 97l5 1-1 5-5-1z"/>
+    </symbol>
+    <symbol id="r-theme" viewBox="0 0 100 100" overflow="visible">
+      <circle class="wire" cx="50" cy="50" r="40"/><path d="M50 10a40 40 0 0 1 0 80z"/>
+    </symbol>
+  </defs>
+</svg>

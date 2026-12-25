@@ -1,0 +1,1 @@
+<figure class="fig{% if include.tall %} tall{% endif %}"><a class="play" data-video="{{ include.id }}" href="https://www.youtube.com/watch?v={{ include.id }}"><img src="{{ '/assets/site/yt/' | append: include.id | append: '.webp' | relative_url }}" loading="lazy" alt=""><span>Play</span></a><figcaption>{{ include.title }}</figcaption></figure>
