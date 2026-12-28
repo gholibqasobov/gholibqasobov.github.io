@@ -14,8 +14,8 @@ redirect_from:
 <section class="hero" data-mode="follow">
 <div class="say">
 <p class="role">Robotics and physical AI engineer</p>
-<h1>Learned control for robots that work around people.</h1>
-<p>I train policies for locomotion, navigation and safety in simulation, then get them to hold on hardware. Now I am working on the layer above: a policy that reasons about what it sees before it moves.</p>
+<h1>A robot should see it coming.</h1>
+<p>We plan by trying an action in our heads before we take it. Robots should be able to do the same, with a <b>world model</b> of their own. To understand the world is to know what to expect, and I am working on that idea.</p>
 <p class="acts">{% include site/cvbutton.html %}<a class="more" href="{{ '/portfolio/' | relative_url }}">Projects</a></p>
 </div>
 <div class="slot" data-swarm-slot></div>
