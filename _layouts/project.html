@@ -6,9 +6,8 @@ layout: site
   <article>
     <header class="head"><h1>{{ page.title }}</h1><p>{{ page.line }}</p></header>
     <dl class="facts">
-      <div><dt>Year</dt><dd>{{ page.year }}</dd></div>
+      <div><dt>Date</dt><dd>{{ page.when | default: page.year }}</dd></div>
       {% if page.platform %}<div><dt>Platform</dt><dd>{{ page.platform }}</dd></div>{% endif %}
-      {% if page.stack %}<div><dt>Stack</dt><dd>{{ page.stack }}</dd></div>{% endif %}
       {% if page.part and page.part != "" %}<div><dt>My part</dt><dd>{{ page.part }}</dd></div>{% endif %}
       {% if page.with %}<div><dt>With</dt><dd>{{ page.with }}</dd></div>{% endif %}
       {% if page.paper and page.paper != "" %}<div><dt>Paper</dt><dd>{% if page.paper_url %}<a href="{% if page.paper_url contains '://' %}{{ page.paper_url }}{% else %}{{ page.paper_url | relative_url }}{% endif %}">{{ page.paper }}</a>{% else %}{{ page.paper }}{% endif %}</dd></div>{% endif %}

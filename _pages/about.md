@@ -13,7 +13,6 @@ redirect_from:
 <canvas data-swarm="{{ '/assets/site/swarm/' | relative_url }}" data-shift="0.46" role="img" aria-label="A Unitree G1 humanoid built from thousands of small modules. It reaches for the pointer, walks, waves and thinks as the page moves on."></canvas>
 <section class="hero" data-mode="follow">
 <div class="say">
-<p class="role">Robotics and physical AI engineer</p>
 <h1>A robot should see it coming.</h1>
 <p>We plan by trying an action in our heads before we take it. Robots should be able to do the same, with a <b>world model</b> of their own. To understand the world is to know what to expect, and I am working on that idea.</p>
 <p class="acts">{% include site/cvbutton.html %}<a class="more" href="{{ '/portfolio/' | relative_url }}">Projects</a></p>

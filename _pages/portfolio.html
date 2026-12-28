@@ -18,7 +18,7 @@ redirect_from:
     <li>
       {% if p.loop %}<div class="loop pic"><video data-loop muted loop playsinline preload="none" poster="{{ p.loop | append: '.webp' | relative_url }}" src="{{ p.loop | append: '.mp4' | relative_url }}" aria-hidden="true"></video></div>
       {% elsif p.img %}<img class="pic" src="{{ '/assets/site/img/p-' | append: p.img | append: '.webp' | relative_url }}" width="1080" height="720" loading="lazy" alt="">{% endif %}
-      <div><h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3><p>{{ p.line }}</p><p class="meta">{{ p.year }}</p></div>
+      <div><h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3><p>{{ p.line }}</p><p class="meta">{{ p.when | default: p.year }}</p></div>
     </li>
     {% endif %}{% endfor %}
     {% for p in site.data.more %}{% if p.group == g %}
