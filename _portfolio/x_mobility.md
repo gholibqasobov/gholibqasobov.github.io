@@ -13,7 +13,7 @@ collection: portfolio
 ---
 X-Mobility drives from one camera, its own speed and a route. Under the policy sits a world model: a recurrent state that is trained to predict how the scene changes with each command, and to decode that state into a segmentation of ground and obstacles. The policy never sees the image, only that state and the route.
 
-The architecture is from the [X-Mobility paper](https://arxiv.org/abs/2410.17491) and its [open code](https://github.com/NVlabs/X-MOBILITY). The data, the training runs and the benchmark below are mine.
+The [original work](https://arxiv.org/abs/2410.17491) trained it on 260,000 frames from four simulated warehouses, driven by a differential-drive robot. I wanted to know what it does outdoors, on a wheeled quadruped. I kept the architecture from the [open code](https://github.com/NVlabs/X-MOBILITY) and replaced what surrounds it: a street in place of the warehouses, my own data collection, my own training runs and my own benchmark.
 
 <figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1280" height="720" poster="{{ '/assets/site/loops/xmob-follow.webp' | relative_url }}" src="{{ '/assets/site/loops/xmob-follow.mp4' | relative_url }}"></video><figcaption>A closed-loop run to the goal in Isaac Sim, 2× speed. Blue is the route the model is given.</figcaption></figure>
 

@@ -20,30 +20,40 @@ redirect_from:
 </div>
 <div class="slot" data-swarm-slot></div>
 </section>
-<section data-mode="walk">
+<section data-mode="think">
 <div class="say">
-<h2>Driving with a world model</h2>
-<p>One camera, no LiDAR. The model learns how the street changes with each command, and the policy steers from that learned state. I collected the data, trained it in two stages and let it drive in closed loop.</p>
-<figure><div class="loop"><video data-loop muted loop playsinline preload="none" width="1200" height="1004" poster="{{ '/assets/site/loops/xmob-main.webp' | relative_url }}" src="{{ '/assets/site/loops/xmob-main.mp4' | relative_url }}" aria-label="Three synchronized views of one simulated drive: the robot camera with the route drawn on the ground, the segmentation the model predicts, and a map with the route and the driven path."></video></div><figcaption>A 22 m drive in Isaac Sim, 3× speed. Blue ground is free, orange is an obstacle.</figcaption></figure>
-<p>It reached the goal in 15 of 24 runs. <a href="{{ '/portfolio/x_mobility/' | relative_url }}">How the other nine failed</a></p>
+<h2>Knowing what comes next</h2>
+<p>You get up at night and leave the light off. You still reach the door, because you remember the room and you know how far each step takes you. Your brain is using a world model: a model that predicts what comes next from what you have seen and what you do. I am learning to build such models for robots.</p>
 </div>
 </section>
 <section data-mode="wave">
 <div class="say">
 <h2>Learning inside a dream</h2>
-<p>This DreamerV3 agent chooses its actions by practicing in games that its world model makes up. The same model can carry on a real game with its eyes closed.</p>
-<figure><div class="loop"><video data-loop muted loop playsinline preload="none" width="1224" height="740" poster="{{ '/assets/site/loops/dream.webp' | relative_url }}" src="{{ '/assets/site/loops/dream.mp4' | relative_url }}" aria-label="Two Pong screens side by side. Left, the real game. Right, the world model, which watches for two seconds and then imagines the next three."></video></div><figcaption>Two seconds of watching, then three of imagining. The ring marks where the ball really is.</figcaption></figure>
-<figure><div class="loop"><video data-loop muted loop playsinline preload="none" width="1360" height="496" poster="{{ '/assets/site/loops/stages.webp' | relative_url }}" src="{{ '/assets/site/loops/stages.mp4' | relative_url }}" aria-label="Four Pong games side by side, played by the agent after 100 thousand, 500 thousand, 1 million and 2 million frames."></video></div><figcaption>The agent, in green, at four points in training.</figcaption></figure>
-<p>For about two seconds the two games agree. <a href="{{ '/portfolio/dreamer_pong/' | relative_url }}">After three they drift apart.</a></p>
+<p><a href="https://arxiv.org/abs/2301.04104">DreamerV3</a> learns how Pong works from the games it has already played. What it learns becomes a world model, and the agent trains by playing imagined games inside that model.</p>
+<figure><div class="loop"><video data-loop muted loop playsinline preload="none" width="1360" height="496" poster="{{ '/assets/site/loops/stages.webp' | relative_url }}" src="{{ '/assets/site/loops/stages.mp4' | relative_url }}" aria-label="Four Pong games side by side, played by the agent after 100 thousand, 500 thousand, 1 million and 2 million frames."></video></div><figcaption>The <b class="c-agent">agent</b> at four points in training</figcaption></figure>
+<p>To see how good the imagined game is, I turn off the light. The model sees two seconds of a real game, then the picture is gone. It knows how the agent moves the paddle and has to imagine the rest: the ball, the bounces, the opponent.</p>
+<figure><div class="loop"><video data-loop muted loop playsinline preload="none" width="1224" height="740" poster="{{ '/assets/site/loops/dream.webp' | relative_url }}" src="{{ '/assets/site/loops/dream.mp4' | relative_url }}" aria-label="Two Pong screens side by side. Left, the real game. Right, the world model, which watches for two seconds and then imagines the next three."></video></div><figcaption>World model prediction of the ball state</figcaption></figure>
+<p>At first it is hard to tell the two games apart. But after about three seconds the imagined ball usually goes its own way, like someone in the dark who has lost count of the steps. <a href="{{ '/portfolio/dreamer_pong/' | relative_url }}">See how long it stays correct <span aria-hidden="true">→</span></a></p>
+</div>
+</section>
+<section data-mode="walk">
+<div class="say">
+<h2>Navigation with a world model</h2>
+<p>In Pong the camera never moves. On a street, every move of the robot changes the whole picture. <a href="https://arxiv.org/abs/2410.17491">X-Mobility</a> learns how a command changes the view, and a policy uses that to follow a route. Originally, X-Mobility was trained indoors, in simulated warehouses. For this project it was retrained for outdoor navigation, on a new dataset collected in a simulated city street.</p>
+<figure><div class="loop"><video data-loop muted loop playsinline preload="none" width="1200" height="1004" poster="{{ '/assets/site/loops/xmob-main.webp' | relative_url }}" src="{{ '/assets/site/loops/xmob-main.mp4' | relative_url }}" aria-label="Three synchronized views of one simulated drive: the robot camera with the route drawn on the ground, the segmentation the model predicts, and a map with the route and the driven path."></video></div><figcaption>Predicted <b class="c-free">free space</b> and <b class="c-obst">obstacles</b></figcaption></figure>
+<p>It reached the goal in 15 of 24 runs, and seeing an obstacle was not always enough to avoid it. <a href="{{ '/portfolio/x_mobility/' | relative_url }}">Where it fails <span aria-hidden="true">→</span></a></p>
 </div>
 </section>
 <section data-mode="think">
 <div class="say">
-<h2>Where prediction fails</h2>
-<p>Geometry tells a robot where it can go. It does not say that a courier may be about to step out from behind the van. Such moments are too rare to wait for and too dangerous to stage, so we generate them from our own recordings.</p>
-<figure><div class="loop"><video data-loop muted loop playsinline preload="none" width="1280" height="360" poster="{{ '/assets/site/loops/courier.webp' | relative_url }}" src="{{ '/videos/delivery/wfm_predict_courier.mp4' | relative_url }}" aria-label="Two clips side by side. Left, a real recording of an empty yard. Right, a generated version in which a courier steps out from behind a van."></video></div><figcaption>Left, what the robot recorded. Right, a generated future from the same first five frames.</figcaption></figure>
-<p>The model that imagines them is a poor judge of the robot itself. Shown a drive along the roadway, it wrote that “the route seems to stay on the sidewalk” and scored it five out of five. <a href="{{ '/portfolio/0-0-autonomous_sidewalk_delivery/#45-limitations' | relative_url }}">Where the model fails</a></p>
-<p>Dreamer rebuilds the image and X-Mobility rebuilds the segmentation. A JEPA predicts the representation itself and rebuilds nothing. That is what I am studying next.</p>
+<h2>The next step: JEPA</h2>
+<p>Dreamer learns by redrawing every pixel of the next image. That is fine for Pong, but on a street many of those pixels are leaves and shadows, which are difficult to predict and not important for navigation. <span style="white-space:nowrap">X-Mobility</span> predicts a segmentation instead, so every training image needs labels. These labels are easy to obtain in simulation, while real recordings have to be processed and annotated first.</p>
+<p><a href="https://arxiv.org/abs/2506.09985">JEPA</a> (Joint-Embedding Predictive Architecture) learns to predict in latent space: from the representation of what the camera sees now, it predicts the representation of what comes next. It can be trained on plain video, without labels. The promise is that it keeps what matters for the prediction, such as the path of a moving car, and leaves out unpredictable and unimportant details, such as leaves moving in the wind. Whether this holds for a robot on a busy street is still an open question.</p>
+<p>The goal of the project is outdoor navigation at urban scale. For this purpose, data collection from real rides has already started.</p>
+<figure><div class="loop"><video data-loop muted loop playsinline preload="none" width="1200" height="946" poster="{{ '/assets/site/loops/rides.webp' | relative_url }}" src="{{ '/assets/site/loops/rides.mp4' | relative_url }}" aria-label="Three rides recorded by the robot camera: a sidewalk along a fence, a narrow path past parked cars, and a yard with parked delivery vans."></video></div><figcaption>Samples of the recorded rides</figcaption></figure>
+<p>Although the data is gathered in real scenarios, many rare events are dangerous or difficult to record. That is why world foundation models such as Cosmos are used to generate additional synthetic data.</p>
+<figure><div class="loop"><video data-loop muted loop playsinline preload="none" width="1200" height="500" poster="{{ '/assets/site/loops/synthetic.webp' | relative_url }}" src="{{ '/assets/site/loops/synthetic.mp4' | relative_url }}" aria-label="Pairs of videos, recorded on the left and generated on the right: a street covered in fresh snow, a car door that opens in front of the robot, and a courier who steps out from behind a van."></video></div><figcaption>Examples of synthetically generated scenarios</figcaption></figure>
+<p><a href="{{ '/portfolio/0-0-autonomous_sidewalk_delivery/' | relative_url }}">See the outdoor navigation project <span aria-hidden="true">→</span></a></p>
 <p class="acts"><a class="more" href="{{ '/portfolio/' | relative_url }}">See the projects</a></p>
 </div>
 </section>

@@ -45,9 +45,11 @@
   document.querySelectorAll("[data-loop]").forEach((v) => {
     const b = document.createElement("button");
     let want = !calm.matches, seen = false;
-    const go = () => { if (want && seen) v.play().catch(() => {}); else v.pause(); b.textContent = want ? "Pause" : "Play"; };
+    const go = () => { if (want && seen) v.play().catch(() => {}); else v.pause(); b.className = want ? "" : "off"; b.setAttribute("aria-label", want ? "Pause video" : "Play video"); };
     b.type = "button";
-    b.addEventListener("click", (e) => { e.preventDefault(); want = !want; go(); });
+    const flip = (e) => { e.preventDefault(); want = !want; go(); };
+    b.addEventListener("click", flip);
+    if (!v.closest("li")) v.addEventListener("click", flip); // in the project list the picture is a link
     v.parentElement.append(b);
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }, { rootMargin: "80px" }).observe(v);
     go();
