@@ -1,12 +1,10 @@
 ---
-title: "A robot that plays tic-tac-toe"
-short: "A tic-tac-toe opponent"
+title: "Tic-Tac-Toe Playing Robot Against Human"
 line: "YOLOv8 reads the board, minimax picks the move, the arm plays it."
-ran: [hardware]
 platform: "Robot arm, printed pieces"
 stack: "ROS 2 Humble, YOLOv8, minimax"
 with: "Tair Ospanov"
-group: "Arms and control"
+group: "Manipulation"
 order: 16
 img: "ttt"
 year: 2024

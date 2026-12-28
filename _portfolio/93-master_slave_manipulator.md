@@ -1,12 +1,10 @@
 ---
-title: "Leader and follower with two OpenManipulator arms"
-short: "Leader and follower arms"
+title: "OpenManipulator Master and Slave"
 line: "Move one arm by hand and the other mirrors it in real time."
-ran: [hardware]
 platform: "Two OpenManipulator arms"
 stack: "ROS Noetic"
-group: "Arms and control"
-order: 18
+group: "Teleoperation and Interaction"
+order: 11
 img: "follower"
 year: 2025
 collection: portfolio

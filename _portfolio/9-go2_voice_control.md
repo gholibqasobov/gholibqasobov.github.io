@@ -1,11 +1,9 @@
 ---
-title: "Kazakh voice control for the Unitree Go2"
-short: "Voice control in Kazakh"
+title: "Unitree Go2 voice control in Kazakh Language"
 line: "Spoken commands, understood by a language model that runs offline."
-ran: [hardware]
 platform: "Unitree Go2"
 stack: "ROS 2 Humble, offline LLM"
-group: "Legged and humanoid"
+group: "Teleoperation and Interaction"
 order: 9
 img: "voice"
 year: 2025

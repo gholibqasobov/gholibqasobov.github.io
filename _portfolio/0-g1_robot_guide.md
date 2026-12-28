@@ -1,16 +1,12 @@
 ---
-title: "A guide robot on the Unitree G1"
-short: "A humanoid that shows you the way"
+title: "Unitree G1 Robot Guide"
 line: "It answers from its own documents, and recognizes when the right answer is to walk you there."
-ran: [hardware]
 platform: "Unitree G1"
 stack: "RAG with local or hosted LLMs, ROS 2 Humble, Nav2, SLAM Toolbox"
-group: "Legged and humanoid"
-order: 4
+group: "Teleoperation and Interaction"
+order: 8
 img: "guide"
 year: 2026
-lead: 1
-shape: "sq"
 collection: portfolio
 ---
 Conversation and navigation each work well alone. The difficulty is the seam between them: deciding from what a visitor says whether to answer or to start walking.

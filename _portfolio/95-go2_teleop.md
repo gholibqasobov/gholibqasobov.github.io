@@ -1,11 +1,9 @@
 ---
-title: "Keyboard teleoperation for the Unitree Go2"
-short: "Teleoperation over a mesh network"
+title: "Unitree Go2 Teleoperation"
 line: "Keyboard control and the front camera feed, carried by a OneMesh Wi-Fi network for range."
-ran: [hardware]
 platform: "Unitree Go2"
 stack: "ROS 2 Humble, unitree_sdk2_python (forked)"
-group: "Legged and humanoid"
+group: "Teleoperation and Interaction"
 order: 10
 img: "teleopgo2"
 year: 2025

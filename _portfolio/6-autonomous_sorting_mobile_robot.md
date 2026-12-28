@@ -1,13 +1,11 @@
 ---
-title: "An autonomous mobile robot for additive manufacturing logistics"
-short: "Tending a 3D printer farm"
+title: "Development of an Industrial Autonomous Sorting Mobile Robot for Solving Logistics Problems"
 line: "Swaps full containers for empty ones between printers, docking on AprilTags and reporting to a PLC."
-ran: [hardware, simulation]
 platform: "Built from scratch: aluminum frame, Jetson Orin, LiDAR"
 stack: "ROS 2 action servers, Nav2, Isaac Sim, Fusion 360"
 with: "Abzhal Aybergen, Polina Ryaguzova, Nurtay Kaziyev"
-group: "Wheels and water"
-order: 11
+group: "Robot Design"
+order: 12
 img: "sorting"
 year: 2026
 collection: portfolio

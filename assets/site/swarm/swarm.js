@@ -4,7 +4,7 @@
   "use strict";
   const canvas = document.querySelector("[data-swarm]");
   if (!canvas) return;
-  const off = () => { canvas.classList.add("off"); document.querySelector(".hint")?.remove(); };
+  const off = () => { canvas.classList.add("off"); };
   const gl = canvas.getContext("webgl2", { antialias: true, alpha: true, powerPreference: "high-performance" });
   if (!gl) { off(); return; }
   const slot = document.querySelector("[data-swarm-slot]"), home = canvas.parentElement, narrow = matchMedia("(max-width: 860px)");
@@ -174,7 +174,7 @@
       if (fps > 45 || t < 1) return;
       if (dense > 1) dense = Math.max(1, dense - 0.5);
     };
-    let running = false, seen = false, want = !calm.matches, last = 0;
+    let running = false, seen = false, last = 0; const want = !calm.matches;
     const frame = (now) => { if (!running) return; const dt = Math.min(0.033, Math.max(0, now - last) / 1000); last = now; t += dt; size(); if (pointer.on) { pointer.sx += (pointer.x - pointer.sx) * Math.min(1, dt * 12); pointer.sy += (pointer.y - pointer.sy) * Math.min(1, dt * 12); pointer.w = unproject(pointer.sx, pointer.sy); } if (narrow.matches) mode = ["follow", "walk", "think"][Math.floor(t / 6.5) % 3]; pose(dt); step(dt); draw(); pace(now); requestAnimationFrame(frame); };
     const sync = () => { const go = want && seen && !document.hidden; if (go && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); } if (!go) { running = false; since = 0; } };
     size(); paint(); pose(0.016); scatter(true); hello = calm.matches ? 0 : 3.1;
@@ -188,7 +188,6 @@
     zone.addEventListener("pointermove", (e) => { if (e.pointerType === "touch") return; const b = canvas.getBoundingClientRect(); pointer.x = (e.clientX - b.left) / b.width * 2 - 1; pointer.y = 1 - (e.clientY - b.top) / b.height * 2; if (!pointer.on) { pointer.sx = pointer.x; pointer.sy = pointer.y; } pointer.on = true; });
     zone.addEventListener("pointerleave", () => { pointer.on = false; });
     zone.addEventListener("click", (e) => { if (e.target.closest("a,button") || !want) return; const b = canvas.getBoundingClientRect(); knock(unproject((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), 2.6, 0.2); });
-    const button = document.querySelector("[data-swarm-run]"); if (button) { const show = () => { button.textContent = want ? "Pause" : "Play"; }; show(); button.addEventListener("click", () => { want = !want; show(); sync(); }); }
     const parts = [...document.querySelectorAll("[data-mode]")];
     if (parts.length) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !narrow.matches) mode = e.target.dataset.mode; }), { rootMargin: "-50% 0px -50% 0px" }); parts.forEach((x) => io.observe(x)); }
     window.swarm = { mode: (m) => { mode = m; }, settle, pointer: (x, y) => { pointer.x = pointer.sx = x; pointer.y = pointer.sy = y; pointer.on = true; pointer.w = unproject(x, y); }, rebuild: () => scatter(true) };

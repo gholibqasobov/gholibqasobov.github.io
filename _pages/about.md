@@ -19,7 +19,6 @@ redirect_from:
 <p class="acts">{% include site/cvbutton.html %}<a class="more" href="{{ '/portfolio/' | relative_url }}">Projects</a></p>
 </div>
 <div class="slot" data-swarm-slot></div>
-<p class="hint"><span>It reaches for your pointer. Click to break it apart.</span><button type="button" data-swarm-run>Pause</button></p>
 </section>
 <section data-mode="walk">
 <div class="say">

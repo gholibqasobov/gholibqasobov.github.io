@@ -1,16 +1,12 @@
 ---
-title: "Vision-based teleoperation of the Unitree G1"
-short: "A humanoid that copies your arms"
+title: "Vision-Based Teleoperation of Unitree G1 Humanoid Robot"
 line: "One camera, MediaPipe, and an IK solver that keeps the arms off the torso and off each other."
-ran: [hardware, simulation]
 platform: "Unitree G1"
 stack: "MediaPipe, inverse kinematics, ROS 2 Humble, Isaac Sim, RViz"
-group: "Legged and humanoid"
-order: 2
+group: "Teleoperation and Interaction"
+order: 7
 img: "teleop"
 year: 2026
-lead: 1
-shape: "ls"
 collection: portfolio
 ---
 A person's arm and the G1's arm differ in proportions, joint limits and in what they can hit. Copying joint angles across produces poses the robot cannot reach or should not try.

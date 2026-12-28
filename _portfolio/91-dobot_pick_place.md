@@ -1,11 +1,9 @@
 ---
-title: "Pick and place with DoBot and AprilTags"
-short: "Tagged pick and place"
+title: "DoBot Pick and Place Using AprilTag Technology in ROS"
 line: "Object poses from AprilTags, transformed into the end-effector frame and placed on a conveyor."
-ran: [hardware]
 platform: "DoBot"
 stack: "ROS Noetic, AprilTag"
-group: "Arms and control"
+group: "Manipulation"
 order: 17
 img: "dobot"
 year: 2025

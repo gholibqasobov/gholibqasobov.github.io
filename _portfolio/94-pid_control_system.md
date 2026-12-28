@@ -1,15 +1,13 @@
 ---
-title: "Ball and beam: PID control of an unstable plant"
-short: "Ball and beam"
+title: "Feedback Control Systems: Ball and Beam PID Control"
 line: "The model settles. The bench keeps a bounded oscillation, and the reasons are the interesting part."
-ran: [hardware, simulation]
 platform: "ESP32, servo, ultrasonic sensors"
 stack: "PID, MATLAB"
 with: "Dilnaz Maximova, Makhambet Aldabergenov, Aigerim Kubeyeva, Dias Izimov"
 paper: "Full report"
 paper_url: "https://drive.google.com/file/d/1-vqgmfIDyg_o_9-PwENHKyO2aj35ytrh/view?usp=sharing"
-group: "Arms and control"
-order: 15
+group: "Control Systems"
+order: 18
 img: "beam"
 year: 2025
 collection: portfolio

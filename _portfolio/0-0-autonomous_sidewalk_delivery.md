@@ -1,18 +1,13 @@
 ---
-title: "Toward reasoning-based autonomous navigation for last-mile delivery robots"
-short: "Sidewalk autonomy, learned in simulation"
+title: "Urban-Scale Outdoor Navigation"
 line: "Three policies stacked on each other: legs, route, and a safety layer that overrules both. They run onboard a wheeled quadruped, outdoors."
-ran: [hardware, simulation]
 platform: "Wheeled quadruped"
 stack: "PPO, Isaac Sim, LiDAR elevation mapping, LSTM safety layer"
-group: "Legged and humanoid"
+group: "Ongoing Projects"
 order: 1
-img: "delivery"
+loop: "/assets/site/loops/outdoor"
 kind: "long"
-part: ""
 year: 2026
-lead: 1
-shape: "sq"
 collection: portfolio
 ---
 <p class="abstract">

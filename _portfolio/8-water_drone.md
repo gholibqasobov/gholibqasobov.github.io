@@ -1,13 +1,10 @@
 ---
-title: "A semi-autonomous drone for collecting river trash"
-short: "Trash-collecting water drone"
+title: "Semi-Autonomous Water Drone for Trash Collection with Computer Vision"
 line: "A printed catamaran with a depth camera that finds floating trash, for 4 to 5 hours on a charge."
-ran: [hardware]
 platform: "3D-printed hull, Raspberry Pi 5, RealSense D435i"
 stack: "Computer vision, Fusion 360"
-paper: ""
-group: "Wheels and water"
-order: 13
+group: "Robot Design"
+order: 14
 img: "water"
 year: 2024
 collection: portfolio

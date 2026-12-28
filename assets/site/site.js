@@ -48,8 +48,7 @@
     const go = () => { if (want && seen) v.play().catch(() => {}); else v.pause(); b.textContent = want ? "Pause" : "Play"; };
     b.type = "button";
     b.addEventListener("click", (e) => { e.preventDefault(); want = !want; go(); });
-    (v.closest("a")?.parentElement ?? v.parentElement).append(b);
-    if (v.closest("a")) b.className = "over";
+    v.parentElement.append(b);
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }, { rootMargin: "80px" }).observe(v);
     go();
   });

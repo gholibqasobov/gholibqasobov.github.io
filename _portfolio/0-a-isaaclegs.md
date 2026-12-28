@@ -1,18 +1,13 @@
 ---
-title: "IsaacLegs: one policy controller for several legged robots"
-short: "IsaacLegs"
+title: "IsaacLegs: RL Policy Deployment Framework for Legged Robots"
 line: "One ROS 2 controller runs any policy exported from Isaac Lab, on a ready-made twin of the robot. Open source."
-ran: [simulation]
 platform: "Unitree Go2, G1, G1 with 29 DoF"
 stack: "Isaac Lab, Isaac Sim, ROS 2"
 code: "https://github.com/gholibqasobov/IsaacLegs"
 paper: "Under review"
-group: "Legged and humanoid"
-order: 3
-img: "isaaclegs"
+group: "Learned Locomotion"
+order: 2
 year: 2026
-lead: 1
-shape: "ls"
 loop: "/assets/site/loops/isaaclegs"
 collection: portfolio
 ---

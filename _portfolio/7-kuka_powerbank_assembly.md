@@ -1,13 +1,11 @@
 ---
-title: "A power-bank assembly cell that stops for people"
-short: "A power-bank cell that stops for people"
+title: "KUKA PowerBank Assembly and Simulation in RoboDK"
 line: "One end-effector that both grips and screws, in a cell whose digital twin keeps people out of the arm's reach."
-ran: [hardware, simulation]
 platform: "KUKA arm"
 stack: "RoboDK, YOLOv8, Fusion 360"
 with: "Dosymzhan Birzhanuly, Esimzhan Akniyazov"
-group: "Arms and control"
-order: 14
+group: "Manipulation"
+order: 15
 img: "kuka"
 year: 2025
 paper: "JMST 40, 5605–5612 (2026)"

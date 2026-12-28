@@ -1,12 +1,10 @@
 ---
-title: "Multi-goal navigation on the Unitree Go2"
-short: "Multi-goal navigation on the Go2"
+title: "Unitree Go2 Autonomous Navigation"
 line: "Mapped once by hand, then on its own from goal to goal."
-ran: [hardware]
 platform: "Unitree Go2"
 stack: "ROS 2 Humble, LiDAR, IMU"
-group: "Legged and humanoid"
-order: 8
+group: "Autonomous Navigation"
+order: 6
 img: "go2nav"
 year: 2025
 collection: portfolio

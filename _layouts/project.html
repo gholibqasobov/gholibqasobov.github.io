@@ -6,7 +6,6 @@ layout: site
   <article>
     <header class="head"><h1>{{ page.title }}</h1><p>{{ page.line }}</p></header>
     <dl class="facts">
-      <div><dt>Ran on</dt><dd>{% include site/ran.html ran=page.ran %}</dd></div>
       <div><dt>Year</dt><dd>{{ page.year }}</dd></div>
       {% if page.platform %}<div><dt>Platform</dt><dd>{{ page.platform }}</dd></div>{% endif %}
       {% if page.stack %}<div><dt>Stack</dt><dd>{{ page.stack }}</dd></div>{% endif %}
@@ -18,5 +17,5 @@ layout: site
     <div class="body {{ page.kind }}">{{ content }}</div>
   </article>
   {% assign all = site.portfolio | sort: "order" %}{% assign n = page.order | plus: 1 %}{% if n > all.size %}{% assign n = 1 %}{% endif %}{% assign nx = all | where: "order", n | first %}
-  <nav class="after" aria-label="More projects"><a href="{{ nx.url | relative_url }}"><small>Next project</small>{{ nx.short }}</a><a href="{{ '/portfolio/' | relative_url }}">All projects</a></nav>
+  <nav class="after" aria-label="More projects"><a href="{{ nx.url | relative_url }}"><small>Next project</small>{{ nx.title }}</a><a href="{{ '/portfolio/' | relative_url }}">All projects</a></nav>
 </main>

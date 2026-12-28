@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    {% assign heading = page.short | default: page.title | strip_html | strip %}
+    {% assign heading = page.title | strip_html | strip %}
     {% capture title %}{% if page.home %}Gholibjon Qasobov{% else %}{{ heading }} | Gholibjon Qasobov{% endif %}{% endcapture %}
     {% assign desc = page.line | default: page.description | default: "Robotics and physical AI engineer. Learned locomotion, navigation and safety for robots that have to work outside the simulator." %}
     <title>{{ title | escape_once }}</title>

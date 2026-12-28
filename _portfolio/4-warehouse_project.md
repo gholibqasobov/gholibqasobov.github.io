@@ -1,15 +1,13 @@
 ---
-title: "A mobile robot platform for smart warehouse management"
-short: "Warehouse platform"
+title: "Development of a Mobile Robot Platform for Smart Warehouse Management"
 line: "A TurtleBot3 rebuilt to lift loads, with a BFS planner over warehouse cells on top of Nav2."
-ran: [hardware, simulation]
 platform: "Modified TurtleBot3"
 stack: "ROS 2, Nav2, Gazebo"
 with: "T. I. Samigulin, K. A. Mlikova, R. R. Tolengutov, D. A. Butakova, A. Z. Nakhimov"
 paper: "Herald of KBTU 21(2), 2024"
 paper_url: "/publication/2024-07-01-development-mobile-robot-smart-warehouse"
-group: "Wheels and water"
-order: 12
+group: "Robot Design"
+order: 13
 img: "warehouse"
 year: 2024
 part: "Navigation and path planning"

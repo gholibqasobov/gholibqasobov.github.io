@@ -1,12 +1,10 @@
 ---
-title: "Go2 locomotion by reinforcement learning"
-short: "A gait for the Go2"
+title: "Go2 Locomotion by Reinforcement Learning"
 line: "PPO velocity tracking in Isaac Lab. I designed the observations, rewards and terminations."
-ran: [simulation]
 platform: "Unitree Go2"
 stack: "Isaac Lab, RSL-RL, PPO, Isaac Sim"
-group: "Legged and humanoid"
-order: 7
+group: "Learned Locomotion"
+order: 3
 img: "gait"
 year: 2026
 part: "The MDP: observations, actions, rewards and terminations"
