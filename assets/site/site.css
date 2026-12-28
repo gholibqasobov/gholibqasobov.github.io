@@ -159,6 +159,12 @@ dt { color: var(--soft); font-size: 0.9375rem; } dd { overflow-wrap: break-word;
 .fig-row { display: flex; gap: 14px; flex-wrap: wrap; } .fig-row > * { flex: 1 1 240px; min-width: 0; } .fig-row.portrait > video { flex: 1 1 200px; max-width: 49%; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2.6rem 0; } .pair .fig { margin: 0 !important; }
 .fig.tall { max-width: 23rem; }
+.chart { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { fill: var(--soft); font: 400 17px var(--text); } .chart .k, .chart .ka, .chart .kb { font-weight: 500; fill: var(--ink); } .chart .ka { fill: var(--raw); } .chart .kb { fill: var(--smooth); }
+.chart path { fill: none; stroke-width: 3; stroke-linejoin: round; } .chart .g { stroke: var(--grid); stroke-width: 1; } .chart .z { stroke: var(--edge); stroke-width: 1.5; stroke-dasharray: 5 5; } .chart .a { stroke: var(--raw); } .chart .b { stroke: var(--smooth); } .chart .f { fill: var(--raw); opacity: 0.16; }
+.chart circle { fill: none; stroke-width: 2.5; } .chart .ok { fill: var(--smooth); stroke: var(--smooth); } .chart .no { stroke: var(--edge); } .chart .hit { stroke: var(--raw); }
+.cite { padding-top: 1.4rem; border-top: 1px solid var(--line); font-size: 0.9375rem; color: var(--soft); }
+.tab { overflow-x: auto; } .tab table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .tab th, .tab td { padding: 0.7rem 1rem 0.7rem 0; text-align: left; border-bottom: 1px solid var(--line); } .tab thead th { color: var(--soft); font-weight: 500; font-size: 0.9375rem; } .tab tbody th { font-weight: 500; }
 .abstract { padding: 1.7rem 1.9rem; border-radius: var(--round); background: var(--field); font-size: 1.0625rem; max-width: none !important; }
 .play { position: relative; display: block; overflow: hidden; border-radius: var(--round); background: #000; }
 .play span { position: absolute; left: 1rem; bottom: 1rem; padding: 0.75rem 1.3rem; border-radius: 99px; background: #fff; color: #171a20; font: 500 1rem/1 var(--text); transition: background 0.15s, color 0.15s; }
@@ -250,4 +256,5 @@ symbol .nod { transform: rotate(var(--nod, 0deg)); transform-origin: 50px 50px; 
 }
 @media (max-width: 340px) { .hero h1 { font-size: 2.1rem; } .hero h1 + p { font-size: 1rem; line-height: 1.5; } .cvb, .more { padding-inline: 1.15rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+@media (max-width: 600px) { .chart text { font-size: 30px; } .chart .xl { transform: translateY(18px); } .chart .ka { transform: translateY(-45px); } .chart + figcaption { margin-top: 1.4rem; } }
 @media print { .top .links, .theme, .cvb, .loop button, .rig, [data-swarm] { display: none !important; } }

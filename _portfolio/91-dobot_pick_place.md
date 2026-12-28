@@ -4,7 +4,7 @@ line: "Object poses from AprilTags, transformed into the end-effector frame and 
 platform: "DoBot"
 stack: "ROS Noetic, AprilTag"
 group: "Manipulation"
-order: 17
+order: 19
 img: "dobot"
 year: 2025
 collection: portfolio

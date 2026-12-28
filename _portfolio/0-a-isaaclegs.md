@@ -6,7 +6,7 @@ stack: "Isaac Lab, Isaac Sim, ROS 2"
 code: "https://github.com/gholibqasobov/IsaacLegs"
 paper: "Under review"
 group: "Learned Locomotion"
-order: 2
+order: 4
 year: 2026
 loop: "/assets/site/loops/isaaclegs"
 collection: portfolio

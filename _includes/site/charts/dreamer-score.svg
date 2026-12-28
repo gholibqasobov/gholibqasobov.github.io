@@ -1,0 +1,13 @@
+<svg class="chart" viewBox="0 0 900 350" role="img" aria-label="Evaluation score against training steps. It stays at minus 21 until about 250 thousand steps, crosses zero at about 1.15 million and ends at plus 10.">
+<path class="g" d="M64 284.7H880"/><text x="54" y="289.7" text-anchor="end">−20</text>
+<path class="g" d="M64 208.0H880"/><text x="54" y="213.0" text-anchor="end">−10</text>
+<path class="g" d="M64 131.3H880"/><text x="54" y="136.3" text-anchor="end">0</text>
+<path class="g" d="M64 54.7H880"/><text x="54" y="59.7" text-anchor="end">+10</text>
+<text x="64.0" y="324" text-anchor="middle">0</text>
+<text x="268.0" y="324" text-anchor="middle">0.5M</text>
+<text x="472.0" y="324" text-anchor="middle">1M</text>
+<text x="676.0" y="324" text-anchor="middle">1.5M</text>
+<text x="880.0" y="324" text-anchor="middle">2M</text>
+<text class="xl" x="880" y="346" text-anchor="end">game frames</text>
+<path class="z" d="M64 131.3H880"/><path class="a" d="M64.0 289.8L84.4 292.3L104.8 292.3L125.2 292.3L145.6 292.3L166.0 289.8L186.4 277.0L206.8 264.2L227.2 241.2L247.6 233.6L268.0 256.6L288.4 236.1L308.8 231.0L329.2 208.0L349.6 195.2L370.0 205.4L390.4 218.2L410.8 205.4L431.2 164.6L451.6 162.0L472.0 144.1L492.4 136.4L512.8 179.9L533.2 126.2L553.6 95.6L574.0 80.2L594.4 85.3L614.8 118.6L635.2 98.1L655.6 87.9L676.0 82.8L696.4 93.0L716.8 49.6L737.2 113.4L757.6 72.6L778.0 52.1L798.4 77.7L818.8 57.2L839.2 70.0L859.6 54.7"/><text class="k" x="72" y="121.3">agent wins above this line</text>
+</svg>

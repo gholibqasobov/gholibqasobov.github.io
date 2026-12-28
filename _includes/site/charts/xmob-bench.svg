@@ -1,0 +1,11 @@
+<svg class="chart" viewBox="0 0 900 350" role="img" aria-label="Eight routes, three runs each. 15 of 24 runs reached the goal and 7 of 24 came within 30 centimeters of an obstacle.">
+<text x="124" y="300" text-anchor="middle">5 m</text><circle class="ok" cx="124" cy="60" r="20"/><circle class="ok" cx="124" cy="140" r="20"/><circle class="ok" cx="124" cy="220" r="20"/>
+<text x="224" y="300" text-anchor="middle">9 m</text><circle class="no" cx="224" cy="60" r="20"/><circle class="no" cx="224" cy="140" r="20"/><circle class="no" cx="224" cy="220" r="20"/>
+<text x="324" y="300" text-anchor="middle">11 m</text><circle class="ok" cx="324" cy="60" r="20"/><circle class="ok" cx="324" cy="140" r="20"/><circle class="ok" cx="324" cy="220" r="20"/>
+<text x="424" y="300" text-anchor="middle">11 m</text><circle class="ok" cx="424" cy="60" r="20"/><circle class="ok" cx="424" cy="140" r="20"/><circle class="ok" cx="424" cy="220" r="20"/>
+<text x="524" y="300" text-anchor="middle">16 m</text><circle class="ok" cx="524" cy="60" r="20"/><circle class="hit" cx="524" cy="60" r="29"/><circle class="no" cx="524" cy="140" r="20"/><circle class="hit" cx="524" cy="140" r="29"/><circle class="no" cx="524" cy="220" r="20"/><circle class="hit" cx="524" cy="220" r="29"/>
+<text x="624" y="300" text-anchor="middle">16 m</text><circle class="no" cx="624" cy="60" r="20"/><circle class="no" cx="624" cy="140" r="20"/><circle class="no" cx="624" cy="220" r="20"/>
+<text x="724" y="300" text-anchor="middle">22 m</text><circle class="ok" cx="724" cy="60" r="20"/><circle class="hit" cx="724" cy="60" r="29"/><circle class="ok" cx="724" cy="140" r="20"/><circle class="ok" cx="724" cy="220" r="20"/>
+<text x="824" y="300" text-anchor="middle">38 m</text><circle class="no" cx="824" cy="60" r="20"/><circle class="hit" cx="824" cy="60" r="29"/><circle class="ok" cx="824" cy="140" r="20"/><circle class="hit" cx="824" cy="140" r="29"/><circle class="ok" cx="824" cy="220" r="20"/><circle class="hit" cx="824" cy="220" r="29"/>
+<text x="58" y="65" text-anchor="end">run 1</text><text x="58" y="145" text-anchor="end">run 2</text><text x="58" y="225" text-anchor="end">run 3</text><text class="xl" x="880" y="332" text-anchor="end">route length</text>
+</svg>

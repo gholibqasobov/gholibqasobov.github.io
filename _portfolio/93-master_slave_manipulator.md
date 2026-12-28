@@ -4,7 +4,7 @@ line: "Move one arm by hand and the other mirrors it in real time."
 platform: "Two OpenManipulator arms"
 stack: "ROS Noetic"
 group: "Teleoperation and Interaction"
-order: 11
+order: 13
 img: "follower"
 year: 2025
 collection: portfolio

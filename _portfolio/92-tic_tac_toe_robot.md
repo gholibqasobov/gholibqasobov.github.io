@@ -5,7 +5,7 @@ platform: "Robot arm, printed pieces"
 stack: "ROS 2 Humble, YOLOv8, minimax"
 with: "Tair Ospanov"
 group: "Manipulation"
-order: 16
+order: 18
 img: "ttt"
 year: 2024
 collection: portfolio

@@ -4,7 +4,7 @@ line: "One camera, MediaPipe, and an IK solver that keeps the arms off the torso
 platform: "Unitree G1"
 stack: "MediaPipe, inverse kinematics, ROS 2 Humble, Isaac Sim, RViz"
 group: "Teleoperation and Interaction"
-order: 7
+order: 9
 img: "teleop"
 year: 2026
 collection: portfolio

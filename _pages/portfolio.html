@@ -3,13 +3,13 @@ layout: inner
 title: "Projects"
 permalink: /portfolio/
 kind: list
-line: "Robotics projects: urban outdoor navigation, learned locomotion, autonomous navigation, teleoperation, robot design, manipulation and control."
+line: "Robotics projects: urban outdoor navigation, world models, learned locomotion, autonomous navigation, teleoperation, robot design, manipulation and control."
 redirect_from:
   - /projects/
 ---
 <h1 class="sr">Projects</h1>
 {% assign all = site.portfolio | sort: "order" %}
-{% assign groups = "Ongoing Projects,Learned Locomotion,Autonomous Navigation,Teleoperation and Interaction,Robot Design,Manipulation,Control Systems" | split: "," %}
+{% assign groups = "Ongoing Projects,World Models,Learned Locomotion,Autonomous Navigation,Teleoperation and Interaction,Robot Design,Manipulation,Control Systems" | split: "," %}
 {% for g in groups %}
 <section class="group{% if forloop.first %} now{% endif %}">
   <h2>{{ g }}</h2>

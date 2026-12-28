@@ -5,7 +5,7 @@ platform: "Unitree Go2"
 stack: "AprilTag, ROS 2, Unitree SDK"
 paper: "Under review"
 group: "Autonomous Navigation"
-order: 5
+order: 7
 img: "elevator"
 year: 2025
 collection: portfolio

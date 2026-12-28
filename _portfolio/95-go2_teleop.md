@@ -4,7 +4,7 @@ line: "Keyboard control and the front camera feed, carried by a OneMesh Wi-Fi ne
 platform: "Unitree Go2"
 stack: "ROS 2 Humble, unitree_sdk2_python (forked)"
 group: "Teleoperation and Interaction"
-order: 10
+order: 12
 img: "teleopgo2"
 year: 2025
 collection: portfolio

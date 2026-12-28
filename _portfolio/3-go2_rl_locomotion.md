@@ -4,7 +4,7 @@ line: "PPO velocity tracking in Isaac Lab. I designed the observations, rewards 
 platform: "Unitree Go2"
 stack: "Isaac Lab, RSL-RL, PPO, Isaac Sim"
 group: "Learned Locomotion"
-order: 3
+order: 5
 img: "gait"
 year: 2026
 part: "The MDP: observations, actions, rewards and terminations"

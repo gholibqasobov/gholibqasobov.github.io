@@ -4,7 +4,7 @@ line: "Mapped once by hand, then on its own from goal to goal."
 platform: "Unitree Go2"
 stack: "ROS 2 Humble, LiDAR, IMU"
 group: "Autonomous Navigation"
-order: 6
+order: 8
 img: "go2nav"
 year: 2025
 collection: portfolio

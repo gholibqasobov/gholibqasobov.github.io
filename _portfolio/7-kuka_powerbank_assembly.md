@@ -5,7 +5,7 @@ platform: "KUKA arm"
 stack: "RoboDK, YOLOv8, Fusion 360"
 with: "Dosymzhan Birzhanuly, Esimzhan Akniyazov"
 group: "Manipulation"
-order: 15
+order: 17
 img: "kuka"
 year: 2025
 paper: "JMST 40, 5605–5612 (2026)"

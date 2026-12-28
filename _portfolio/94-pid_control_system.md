@@ -7,7 +7,7 @@ with: "Dilnaz Maximova, Makhambet Aldabergenov, Aigerim Kubeyeva, Dias Izimov"
 paper: "Full report"
 paper_url: "https://drive.google.com/file/d/1-vqgmfIDyg_o_9-PwENHKyO2aj35ytrh/view?usp=sharing"
 group: "Control Systems"
-order: 18
+order: 20
 img: "beam"
 year: 2025
 collection: portfolio

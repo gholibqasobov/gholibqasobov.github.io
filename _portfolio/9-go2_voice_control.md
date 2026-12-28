@@ -4,7 +4,7 @@ line: "Spoken commands, understood by a language model that runs offline."
 platform: "Unitree Go2"
 stack: "ROS 2 Humble, offline LLM"
 group: "Teleoperation and Interaction"
-order: 9
+order: 11
 img: "voice"
 year: 2025
 collection: portfolio

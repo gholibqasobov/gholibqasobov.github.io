@@ -4,7 +4,7 @@ line: "It answers from its own documents, and recognizes when the right answer i
 platform: "Unitree G1"
 stack: "RAG with local or hosted LLMs, ROS 2 Humble, Nav2, SLAM Toolbox"
 group: "Teleoperation and Interaction"
-order: 8
+order: 10
 img: "guide"
 year: 2026
 collection: portfolio

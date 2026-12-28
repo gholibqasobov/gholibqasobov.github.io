@@ -4,7 +4,7 @@ line: "A printed catamaran with a depth camera that finds floating trash, for 4 
 platform: "3D-printed hull, Raspberry Pi 5, RealSense D435i"
 stack: "Computer vision, Fusion 360"
 group: "Robot Design"
-order: 14
+order: 16
 img: "water"
 year: 2024
 collection: portfolio

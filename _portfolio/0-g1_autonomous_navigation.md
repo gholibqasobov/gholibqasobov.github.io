@@ -4,7 +4,7 @@ line: "Nav2 assumes the sensor stays put. On a walking G1 it never does."
 platform: "Unitree G1"
 stack: "ROS 2 Humble, Nav2, SLAM Toolbox"
 group: "Autonomous Navigation"
-order: 4
+order: 6
 img: "g1nav"
 year: 2026
 collection: portfolio

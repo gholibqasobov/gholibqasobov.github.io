@@ -5,7 +5,7 @@ platform: "Built from scratch: aluminum frame, Jetson Orin, LiDAR"
 stack: "ROS 2 action servers, Nav2, Isaac Sim, Fusion 360"
 with: "Abzhal Aybergen, Polina Ryaguzova, Nurtay Kaziyev"
 group: "Robot Design"
-order: 12
+order: 14
 img: "sorting"
 year: 2026
 collection: portfolio

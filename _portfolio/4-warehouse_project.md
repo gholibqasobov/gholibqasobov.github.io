@@ -7,7 +7,7 @@ with: "T. I. Samigulin, K. A. Mlikova, R. R. Tolengutov, D. A. Butakova, A. Z. N
 paper: "Herald of KBTU 21(2), 2024"
 paper_url: "/publication/2024-07-01-development-mobile-robot-smart-warehouse"
 group: "Robot Design"
-order: 13
+order: 15
 img: "warehouse"
 year: 2024
 part: "Navigation and path planning"
