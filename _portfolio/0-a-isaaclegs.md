@@ -1,15 +1,19 @@
 ---
 title: "IsaacLegs: one policy controller for several legged robots"
 short: "IsaacLegs"
-line: "Takes a policy exported from Isaac Lab and runs it on an Isaac Sim twin through ROS 2, with no controller to rewrite per robot."
+line: "One ROS 2 controller runs any policy exported from Isaac Lab, on a ready-made twin of the robot. Open source."
 ran: [simulation]
 platform: "Unitree Go2, G1, G1 with 29 DoF"
 stack: "Isaac Lab, Isaac Sim, ROS 2"
 code: "https://github.com/gholibqasobov/IsaacLegs"
 paper: "Under review"
-group: "Legs"
-order: 2
+group: "Legged and humanoid"
+order: 3
 img: "isaaclegs"
+year: 2026
+lead: 1
+shape: "ls"
+loop: "/assets/site/loops/isaaclegs"
 collection: portfolio
 ---
 Getting a trained policy out of Isaac Lab and onto a realistic robot model usually means robot-specific integration work, repeated for every platform. IsaacLegs does that work once.

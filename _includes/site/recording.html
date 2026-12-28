@@ -1,0 +1,19 @@
+<div class="recording" id="recording">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="r-machine" viewBox="0 0 100 112" overflow="visible"><path d="M24 84h11l-2 19h6v7H18v-7h5z M45 84h10v21h7v7H40v-7h5z M66 84h11l2 17h6v7H65v-7h4z"/><path d="M21 31 L69 28 L74 34 L82 35 Q86 58 83 86 Q50 92 17 88 Q13 60 16 36 Q17 31 21 31z"/><circle class="lit" cx="24" cy="39" r="2.600"/><circle class="lit" cx="76" cy="43" r="2.600"/><circle class="lit" cx="24.500" cy="80.500" r="2.600"/><g class="nod"><path class="wire" d="M37 30 C35 14 52 22 48 10 S62 2 66 9"/><path d="M62 7l9-3 3 8-9 3z"/><circle class="lit" cx="49" cy="58" r="18"/><circle cx="51" cy="58" r="11.500"/><circle class="lit" cx="55.500" cy="53.500" r="3.200"/></g></symbol>
+<symbol id="r-model" viewBox="0 0 100 112" overflow="visible"><path class="pane" d="M14 42h52v52H14z"/><path class="thin" d="M14 94L34 74h52M34 74V22"/><path class="wire" d="M14 42h52v52H14z M14 42L34 22h52v52L66 94M66 42L86 22"/><g class="nod"><circle class="wire" cx="40" cy="68" r="15"/><circle cx="42" cy="68" r="7.500"/></g></symbol>
+</defs></svg>
+<div class="key"><p class="raw-t">what the network asked for</p><p class="smooth-t">what the filter let through</p><p>distance to the nearest obstacle</p></div>
+<div class="track" data-track aria-hidden="true">
+{% include site/recording.svg %}
+<div class="ticks">{% for t in (0..8) %}{% assign s = t | times: 25 %}<span style="top:{{ s | times: 100.0 | divided_by: 202.88 }}%">{{ s }} s</span>{% endfor %}</div>
+<div class="notes"><span style="top:49.7%">0.26 m</span><span style="top:60%">0.29 m</span><span class="left" style="top:79%">no command</span></div>
+<div class="pens" data-pens><svg class="robot" data-machine viewBox="0 0 100 112"><use href="#r-machine"/></svg><svg class="robot" data-model viewBox="0 0 100 112"><use href="#r-model"/></svg><p class="readout"><b data-r="t">0.0 s</b><span class="raw-t" data-r="raw">0.00</span><span class="smooth-t" data-r="smooth">0.00</span><span data-r="near">0.90 m</span></p></div>
+</div>
+<div class="told">
+<div style="--t:0"><h3>Noise it had never seen</h3><p>This strip is 203 seconds of a real robot. In red, the sideways velocity its safety network asked for. In blue, what we let through. The same network had been stable in simulation.</p></div>
+<div style="--t:25"><p>Close to an obstacle, the network’s corrections oscillated. The cause was sensor noise that the simulator did not reproduce.</p></div>
+<div style="--t:44"><p>Filtering the whole command would have put lag on the operator’s input as well, so we filtered only the correction: second order, critically damped, 1.5 Hz forward and 1 Hz sideways and in yaw.</p></div>
+<div style="--t:69"><p>The cutoffs came from replaying logs like this one.</p></div>
+</div>
+</div>

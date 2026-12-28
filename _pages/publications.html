@@ -4,17 +4,19 @@ title: "Papers"
 permalink: /publications/
 kind: list
 ---
-<h1>Papers</h1>
-<ul class="rows papers">
+<header class="band sky"><h1>Papers</h1><p>Two published, two under review.</p></header>
+<ol class="papers">
   {% for p in site.data.papers %}
   <li>
-    <div class="ev when">{{ p.when }}</div>
-    <div class="cl">
+    <p class="when">{{ p.when }}</p>
+    <div>
       <h2>{% if p.page %}<a href="{{ p.page | relative_url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h2>
+      <p class="who">{{ p.authors }}</p>
+      {% if p.venue %}<p class="who"><i>{{ p.venue }}</i></p>{% endif %}
       <p>{{ p.line }}</p>
-      <p class="small">{{ p.authors }}{% if p.venue %}<br>{{ p.venue }}{% endif %}</p>
-      <p class="small">{% if p.doi %}<a href="https://doi.org/{{ p.doi }}">doi:{{ p.doi }}</a>{% endif %}{% if p.project %}<a href="{{ p.project | relative_url }}">Project notes</a>{% endif %}</p>
+      <p class="acts">{% if p.doi %}<a href="https://doi.org/{{ p.doi }}">Read at the publisher</a>{% endif %}{% if p.project %}<a href="{{ p.project | relative_url }}">Project</a>{% endif %}{% if p.bibtex %}<button type="button" data-copy="{{ p.bibtex | escape }}">Copy BibTeX</button>{% endif %}</p>
     </div>
+    {% if p.img %}<img src="{{ p.img | relative_url }}" loading="lazy" alt="">{% endif %}
   </li>
   {% endfor %}
-</ul>
+</ol>

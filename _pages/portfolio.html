@@ -3,27 +3,34 @@ layout: inner
 title: "Projects"
 permalink: /portfolio/
 kind: list
-line: "Eighteen robotics projects: legged robots, mobile bases, arms and control, each marked by whether it ran on hardware or in simulation."
+line: "Robotics projects: learned locomotion, humanoid navigation, teleoperation, mobile robots, arms and control, each marked by where it ran."
 redirect_from:
   - /projects/
 ---
-<h1>Projects</h1>
-<p class="lead">{% include site/ran.html ran="hardware simulation" %}<span>Each entry carries the mark of where it ran.</span></p>
+<header class="band sun"><h1>Projects</h1><p>Six to start with, then everything else.</p></header>
 {% assign all = site.portfolio | sort: "order" %}
-{% assign groups = "Legs,Wheels and water,Arms and control" | split: "," %}
+<ul class="leads">
+  {% for p in all %}{% if p.lead %}
+  <li class="{{ p.shape }}">
+    <a href="{{ p.url | relative_url }}">
+      {% if p.loop %}<div class="loop"><video data-loop muted loop playsinline preload="none" poster="{{ p.loop | append: '.webp' | relative_url }}" src="{{ p.loop | append: '.mp4' | relative_url }}" aria-hidden="true"></video></div>{% else %}<img src="{{ '/assets/site/img/lead-' | append: p.img | append: '.webp' | relative_url }}" alt=""{% if forloop.index > 2 %} loading="lazy"{% endif %}>{% endif %}
+      <h2>{{ p.short }}</h2>
+    </a>
+    <p>{{ p.line }}</p>
+    <p class="meta">{{ p.year }}, {% capture r %}{% include site/ran.html ran=p.ran %}{% endcapture %}{{ r | strip | downcase }}</p>
+  </li>
+  {% endif %}{% endfor %}
+</ul>
+{% assign groups = "Legged and humanoid,Wheels and water,Arms and control" | split: "," %}{% assign tones = "sun,sky,rose" | split: "," %}
 {% for g in groups %}
-<section>
-  <h2 class="group">{{ g }}</h2>
-  <ul class="rows">
-    {% for p in all %}{% if p.group == g %}
-    <li>
-      <div class="ev"><img class="print" src="{{ '/assets/site/img/p-' | append: p.img | append: '.webp' | relative_url }}" width="560" height="350" loading="lazy" alt=""></div>
-      <div class="cl">
-        <h3><a href="{{ p.url | relative_url }}">{{ p.short }}</a></h3>
-        <p>{{ p.line }}</p>
-        <p class="marks"><span class="sr">Ran in: </span>{% include site/ran.html ran=p.ran %}</p>
-      </div>
-    </li>
+<section class="index">
+  <h2 class="{{ tones[forloop.index0] }}">{{ g }}</h2>
+  <ul>
+    {% for p in all %}{% unless p.lead %}{% if p.group == g %}
+    <li><a href="{{ p.url | relative_url }}"><img src="{{ '/assets/site/img/t-' | append: p.img | append: '.webp' | relative_url }}" width="480" height="340" loading="lazy" alt=""><h3>{{ p.short }}</h3></a><p>{{ p.line }}</p><p class="meta"><span>{{ p.year }}</span> <span>{% include site/ran.html ran=p.ran %}</span></p></li>
+    {% endif %}{% endunless %}{% endfor %}
+    {% for p in site.data.more %}{% if p.group == g %}
+    <li class="bare"><h3>{{ p.name }}</h3><p>{{ p.line }}</p><p class="meta"><span>{{ p.year }}</span> <span>{% include site/ran.html ran=p.ran %}</span></p></li>
     {% endif %}{% endfor %}
   </ul>
 </section>

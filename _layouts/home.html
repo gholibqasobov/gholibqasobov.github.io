@@ -1,31 +1,5 @@
 ---
 layout: site
 ---
-<div class="sheet">
-  <div class="strip" data-strip aria-hidden="true">
-    <div class="key">
-      <p class="machine">what the network asked for</p>
-      <p class="model">what the filter let through</p>
-      <p>distance to the nearest obstacle</p>
-    </div>
-    <div class="track" data-track>
-      {% include site/recording.svg %}
-      <div class="ticks">{% for t in (0..8) %}{% assign s = t | times: 25 %}<span style="top:{{ s | times: 100.0 | divided_by: 202.88 }}%">{{ s }} s</span>{% endfor %}</div>
-      <div class="notes">
-        <span style="top:49.7%">0.26 m</span>
-        <span style="top:60%">0.29 m</span>
-        <span class="left" style="top:79%">no command</span>
-      </div>
-      <div class="pens" data-pens>
-        <svg class="robot machine" data-machine viewBox="0 0 100 112"><use href="#r-machine"/></svg>
-        <svg class="robot model" data-model viewBox="0 0 100 112"><use href="#r-model"/></svg>
-        <svg class="robot clean" data-clean viewBox="0 0 100 112"><use href="#r-clean"/></svg>
-        <p class="readout"><b data-r="t">0.0 s</b><span class="machine" data-r="raw">0.00</span><span class="model" data-r="smooth">0.00</span><span data-r="near">0.90 m</span></p>
-      </div>
-    </div>
-  </div>
-  <div class="page">
-    {% include site/header.html %}
-    <main id="main">{{ content }}</main>
-  </div>
-</div>
+<main id="main">{{ content }}</main>
+<footer class="foot"><p>Drawings by John R. Neill for L. Frank Baum’s <i>Ozma of Oz</i>, 1907.</p></footer>

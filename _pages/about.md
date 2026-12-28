@@ -4,95 +4,80 @@ title: "Gholibjon Qasobov"
 layout: home
 home: true
 kind: home
+line: "Robotics and physical AI engineer. Learned locomotion, navigation and safety, from simulation to hardware."
 redirect_from:
   - /about/
   - /about.html
 ---
-<section class="open" markdown="1">
-
-# I work on what the simulator got wrong.
-
-The recording that runs down this page is 203 seconds of a real robot. In red, the sideways velocity its safety network asked for. In blue, what we let through. The same network had been stable in simulation.
-
-</section>
-<section markdown="1">
-
-## Noise it had never seen
-
-Close to an obstacle, the network's corrections oscillated. The cause was sensor noise that the simulator did not reproduce.
-
-Filtering the whole command would have put lag on the operator's input as well, so we filtered only the correction: second order, critically damped, 1.5 Hz forward and 1 Hz sideways and in yaw. The cutoffs came from replaying logs like this one.
-
-<p class="ref"><a href="{{ '/portfolio/0-0-autonomous_sidewalk_delivery/#22-perception-and-the-learned-safety-shield' | relative_url }}">The safety layer</a></p>
-
-</section>
-<section markdown="1">
-
-## Rays that were too clean
-
-That network learned from ideal rays: 180 bearings, out to 3 m. No LiDAR returns those, so on the robot a second network turns the raw point cloud into the rays the first one expects.
-
-In closed-loop simulation with static clutter, the safety network cuts collisions by 93%. That is the simulator's number too.
-
-</section>
-<section class="has-fig">
-<div markdown="1">
-
-## Five out of five, on the wrong side of the curb
-
-We asked a video foundation model to review the robot's own footage. "The route seems to stay on the sidewalk, avoiding the roadway," it wrote, and scored the drive 5 out of 5. The robot was on the asphalt.
-
-Judging generated video, the same model did better: every clip it rejected, we had rejected or flagged by hand. It noticed when a scene was wrong and missed it when the robot was.
-
-<p class="ref"><a href="{{ '/portfolio/0-0-autonomous_sidewalk_delivery/#45-limitations' | relative_url }}">Where the model fails</a></p>
-
+<div class="book">
+<figure class="plate"><img src="{{ '/assets/site/plates/thought-1400.webp' | relative_url }}" srcset="{{ '/assets/site/plates/thought-800.webp' | relative_url }} 800w, {{ '/assets/site/plates/thought-1400.webp' | relative_url }} 1400w" sizes="(max-width: 860px) 100vw, 45vw" width="1400" height="2016" fetchpriority="high" alt="A 1907 color plate. Dorothy winds a key under the arm of Tik-Tok, a round copper man with a moustache, while a yellow hen stands on his hat."></figure>
+<div class="leaf">
+{% include site/header.html %}
+<div class="open">
+<h1>Robots still run on three separate springs.</h1>
+<p>Tik-Tok, the copper man of <i>Ozma of Oz</i> (1907), had one spring for thought, one for speech and one for action. Each had its own key, and each ran down on its own.</p>
+<p>A robot today is assembled in much the same way. I build the part that acts: policies for walking, navigating and staying out of collisions. Now I am working on connecting it to the other two.</p>
+{% include site/cvbutton.html %}
 </div>
-<figure><img class="print" src="{{ '/assets/site/img/roadway.webp' | relative_url }}" width="800" height="449" loading="lazy" alt="Front camera view of an asphalt road with a zebra crossing between apartment blocks"><figcaption>The footage it scored.</figcaption></figure>
-</section>
-<section class="has-fig">
-<div markdown="1">
-
-## A ball that should have settled
-
-I had met this before, without a neural network in sight. Our gains for a ball on a beam came from a linearized model in which the ball comes to rest. On the bench it never did. Ultrasonic noise, servo overshoot and the dynamics we had linearized away kept it in a bounded oscillation.
-
-<p class="ref"><a href="{{ '/portfolio/94-pid_control_system/' | relative_url }}">Ball and beam</a></p>
-
 </div>
-<figure><img class="print" src="{{ '/assets/site/img/beam.webp' | relative_url }}" width="800" height="385" loading="lazy" alt="A ball on a servo-driven beam, with a phone showing the setpoint"><figcaption>ESP32, one servo, ultrasonic ranging.</figcaption></figure>
-</section>
-<section class="has-fig">
-<div markdown="1">
-
-## A base that sways
-
-Nav2 plans for a base that stays level. A walking humanoid does not, and its LiDAR sways with it. Mapping, localization and obstacle avoidance all had to survive that, and most of the work was integration and tuning on the physical robot.
-
-<p class="ref"><a href="{{ '/portfolio/0-g1_autonomous_navigation/' | relative_url }}">Navigation on the Unitree G1</a></p>
-
 </div>
-<figure><img class="print" src="{{ '/assets/site/img/g1map.webp' | relative_url }}" width="800" height="560" loading="lazy" alt="Occupancy grid of a corridor with a planned path"><figcaption>Map and path from the walking robot.</figcaption></figure>
+
+<section class="spring">
+<header class="band sun">
+<svg class="coil" data-coil="0.96" viewBox="0 0 200 200" aria-hidden="true"></svg>
+<div><h2>Action</h2><p>Wound tight. Runs on hardware, outdoors.</p></div>
+<img src="{{ '/assets/site/plates/action.webp' | relative_url }}" width="1400" height="944" loading="lazy" alt="Tik-Tok striding over rocky ground, holding Dorothy by the hand.">
+</header>
+<div class="spread">
+<div class="plates">
+<figure><img src="{{ '/assets/site/img/teleop.webp' | relative_url }}" width="1500" height="839" loading="lazy" alt="A person raising an arm in a lab while a humanoid robot beside them raises its own."><figcaption>A Unitree G1 following a person’s arms through one camera.</figcaption></figure>
+<figure><img src="{{ '/assets/site/img/rays.webp' | relative_url }}" width="1400" height="816" loading="lazy" alt="Colored elevation map around a robot, with a ring of rays marking the nearest obstacles."><figcaption>Computed onboard: elevation map, and the ring of 180 bearings the safety layer sees.</figcaption></figure>
+</div>
+<div class="text">
+<p>Walking, navigation and safety are three policies stacked on each other. Each was trained with PPO in simulation, with 4,096 to 8,192 robots in parallel, then frozen and used as the action space of the next. The stack runs onboard a wheeled quadruped.</p>
+<p>It did not transfer for free. The safety network was stable in simulation and shook on the robot. <a href="{{ '/portfolio/0-0-autonomous_sidewalk_delivery/#recording' | relative_url }}">These are 203 seconds of it shaking.</a></p>
+<p>On a humanoid the trouble is different. The base sways with every step, so the sensor is never quite where the planner thinks it is. <a href="{{ '/portfolio/0-g1_autonomous_navigation/' | relative_url }}">Navigation on the G1</a> was mostly a matter of living with that.</p>
+<p>The step from training to a realistic twin kept being rewritten for every robot. <a href="{{ '/portfolio/0-a-isaaclegs/' | relative_url }}">IsaacLegs</a> does it once, and it is open source.</p>
+</div>
+</div>
 </section>
-<section markdown="1">
 
-## Where the model should win
-
-In a cell shared by a person and an arm, I would rather trust the model. A digital twin computes everything the arm can reach, one overhead RGB camera finds the person, and stepping into the reachable zone stops the robot. No dedicated safety sensors.
-
-<p class="ref"><a href="{{ '/publication/2026-08-01-vision-based-safety-hrc-digital-twin' | relative_url }}">J. Mech. Sci. Technol. 40, 5605–5612 (2026)</a></p>
-
+<section class="spring">
+<header class="band rose">
+<svg class="coil" data-coil="0.5" viewBox="0 0 200 200" aria-hidden="true"></svg>
+<div><h2>Speech</h2><p>Half wound. Works indoors, one job at a time.</p></div>
+<img src="{{ '/assets/site/plates/speech.webp' | relative_url }}" width="1400" height="1047" loading="lazy" alt="Tik-Tok sitting under a tree, explaining something to Dorothy with his hands.">
+</header>
+<div class="spread">
+<div class="plates">
+<figure class="tall"><img src="{{ '/assets/site/img/guide.webp' | relative_url }}" loading="lazy" width="522" height="600" alt="A Unitree G1 humanoid raising its hand in greeting."><figcaption>The Unitree G1 behind the guide.</figcaption></figure>
+</div>
+<div class="text">
+<p>A language model and a navigation stack each work well alone. The difficult part is the seam: hearing in what a visitor says whether to answer or to start walking. <a href="{{ '/portfolio/0-g1_robot_guide/' | relative_url }}">The G1 guide</a> does both.</p>
+<p>Questions go to a retrieval pipeline over the organization’s own documents. A request for a place becomes a navigation goal, and the robot picks the conversation up again on arrival. The people who run it add maps and documents in a browser and never touch ROS.</p>
+<p>A smaller experiment takes <a href="{{ '/portfolio/9-go2_voice_control/' | relative_url }}">spoken commands in Kazakh</a>, with the language model running offline.</p>
+</div>
+</div>
 </section>
-<section markdown="1">
 
-## What I am after
-
-Geometry tells a robot where it can go. It does not tell it which pedestrian is about to step aside. I am working toward a policy that can make that call and say why, trained and tested in closed loop on reconstructions of streets the robot has recorded.
-
-The safety layer stays underneath it. I expect the model to be wrong about something.
-
-</section>
-<section class="end">
-<p class="next"><a href="{{ '/portfolio/' | relative_url }}">Eighteen projects</a>, <a href="{{ '/publications/' | relative_url }}">two papers and two under review</a>, <a href="{{ '/cv/' | relative_url }}">one CV</a>.</p>
-{% include site/contact.html %}
-<button class="rewind" type="button" data-rewind>Rewind the recording</button>
+<section class="spring">
+<header class="band sky">
+<svg class="coil" data-coil="0.12" viewBox="0 0 200 200" aria-hidden="true"></svg>
+<div><h2>Thought</h2><p>Barely wound. This is what I work on now.</p></div>
+<img src="{{ '/assets/site/plates/bow.webp' | relative_url }}" width="1400" height="702" loading="lazy" alt="Dorothy, a finger to her chin, looks down at Tik-Tok, who kneels with his hat in his hand.">
+</header>
+<div class="spread">
+<div class="plates">
+<figure><div class="loop"><video data-loop muted loop playsinline preload="none" width="1280" height="360" poster="{{ '/assets/site/loops/courier.webp' | relative_url }}" src="{{ '/videos/delivery/wfm_predict_courier.mp4' | relative_url }}" aria-label="Two clips side by side. Left, a real recording of an empty yard. Right, a generated version in which a courier steps out from behind a van."></video></div><figcaption>Left, what the robot recorded. Right, a generated future from the same first five frames.</figcaption></figure>
+<figure class="half"><img src="{{ '/assets/site/img/roadway.webp' | relative_url }}" width="796" height="446" loading="lazy" alt="The robot’s view down an asphalt road between apartment blocks, with a scooter lying on the left."><figcaption>The drive it scored five out of five for staying on the sidewalk.</figcaption></figure>
+</div>
+<div class="text">
+<p>Geometry tells a robot where it can go. It does not say that a courier may be about to step out from behind the van. Such moments are too rare to wait for and too dangerous to stage, so we generate them from our own recordings.</p>
+<p>The model that imagines them is a poor judge of the robot itself. Shown a drive along the roadway, it wrote that “the route seems to stay on the sidewalk” and scored it five out of five. <a href="{{ '/portfolio/0-0-autonomous_sidewalk_delivery/#45-limitations' | relative_url }}">Where the model fails</a></p>
+<h3>One key</h3>
+<p>What I am after is a single policy that looks at a sidewalk, can say what matters in it, and moves accordingly, trained and tested in closed loop on reconstructions of streets the robot has recorded.</p>
+<p>The safety layer stays underneath. I expect the model to be wrong about something.</p>
+<p class="go"><a href="{{ '/portfolio/' | relative_url }}">See the projects</a></p>
+</div>
+</div>
 </section>

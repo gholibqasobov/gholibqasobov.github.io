@@ -1,0 +1,15 @@
+- year: 2026
+  name: "MPPI with active inference"
+  group: "Arms and control"
+  line: "Parallel trajectory optimization in Isaac Lab for control under uncertainty, with Julia inference pipelines closed through ROS 2 and Isaac Sim."
+  ran: [simulation]
+- year: 2026
+  name: "Kawasaki Astorino programs"
+  group: "Arms and control"
+  line: "Pick-and-place, pyramid stacking and a drawing task in the AS language, validated offline, with a brush-holding end-effector of my own design."
+  ran: [hardware, simulation]
+- year: 2025
+  name: "Maze patrol for a quadruped"
+  group: "Legged and humanoid"
+  line: "Autonomous patrol with a web interface for setting routes and watching the live camera. First place, Digital Bridge 2025 humanoid robotics hackathon."
+  ran: [hardware]
