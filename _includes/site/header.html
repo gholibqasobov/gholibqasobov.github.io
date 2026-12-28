@@ -1,17 +1,18 @@
 <header class="top">
-  <p class="name">{% if page.home %}Gholibjon Qasobov{% else %}<a href="{{ '/' | relative_url }}">Gholibjon Qasobov</a>{% endif %}<span>Robotics and physical AI engineer</span></p>
+  <p class="name">{% if page.home %}Gholibjon Qasobov{% else %}<a href="{{ '/' | relative_url }}">Gholibjon Qasobov</a>{% endif %}</p>
   <nav aria-label="Main">
     <a href="{{ '/portfolio/' | relative_url }}"{% if page.url contains '/portfolio/' %} aria-current="{% if page.url == '/portfolio/' %}page{% else %}true{% endif %}"{% endif %}>Projects</a>
     <a href="{{ '/publications/' | relative_url }}"{% if page.url contains '/publication' %} aria-current="{% if page.url == '/publications/' %}page{% else %}true{% endif %}"{% endif %}>Papers</a>
     <a href="{{ '/cv/' | relative_url }}"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>CV</a>
-    <button class="theme" type="button" data-theme-switch aria-label="Color theme: auto" title="Color theme: auto"><svg aria-hidden="true"><use href="#i-theme"/></svg></button>
   </nav>
   <ul class="links" aria-label="Contact and profiles">
-    <li><a href="mailto:{{ site.author.email }}"><svg aria-hidden="true"><use href="#i-email"/></svg>Email</a></li>
-    <li><a href="https://github.com/{{ site.author.github }}"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
-    <li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
-    <li><a href="{{ site.author.orcid }}"><svg aria-hidden="true"><use href="#i-orcid"/></svg>ORCID</a></li>
-    <li><a href="{{ site.author.researchgate }}"><svg aria-hidden="true"><use href="#i-researchgate"/></svg>ResearchGate</a></li>
-    <li><a href="{{ site.author.telegram }}"><svg aria-hidden="true"><use href="#i-telegram"/></svg>Telegram</a></li>
+    <li><a href="mailto:{{ site.author.email }}" aria-label="Email" data-tip="Email"><svg aria-hidden="true"><use href="#i-email"/></svg></a></li>
+    <li><a href="https://github.com/{{ site.author.github }}" aria-label="GitHub" data-tip="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a></li>
+    <li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}" aria-label="LinkedIn" data-tip="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+    <li><a href="{{ site.author.orcid }}" aria-label="ORCID" data-tip="ORCID"><svg aria-hidden="true"><use href="#i-orcid"/></svg></a></li>
+    <li><a href="{{ site.author.researchgate }}" aria-label="ResearchGate" data-tip="ResearchGate"><svg aria-hidden="true"><use href="#i-researchgate"/></svg></a></li>
+    <li><a href="{{ site.author.telegram }}" aria-label="Telegram" data-tip="Telegram"><svg aria-hidden="true"><use href="#i-telegram"/></svg></a></li>
   </ul>
+  <button class="theme" type="button" data-theme-switch aria-label="Color theme: auto"><svg aria-hidden="true"><use href="#i-theme"/></svg></button>
+  {% include site/cvbutton.html %}
 </header>

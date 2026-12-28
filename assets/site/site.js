@@ -70,37 +70,6 @@
     setTimeout(() => { b.textContent = label; }, 1600);
   }));
 
-  // mainsprings: wound, the coils sit on the arbor; run down, they lie against the barrel
-  document.querySelectorAll("[data-coil]").forEach((svg) => {
-    const NS = "http://www.w3.org/2000/svg";
-    const add = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); svg.append(e); return e; };
-    add("circle", { cx: 100, cy: 100, r: 94 }); const line = add("path", {}); const key = add("path", { class: "post" });
-    const level = +svg.dataset.coil; let w = calm.matches ? level : 0, v = 0, goal = level, on = false, last = 0;
-    const draw = () => {
-      const turns = 3.4 + 5.2 * w, pts = [], end = 0.6;
-      for (let i = 0; i <= 420; i++) {
-        const s = i / 420, a = end - turns * 2 * Math.PI * (1 - s);
-        const tight = s < 0.86 ? 13 + 46 * (s / 0.86) : 59 + 32 * ((s - 0.86) / 0.14) ** 1.5;
-        const slack = s < 0.2 ? 13 + 46 * (s / 0.2) ** 0.7 : 59 + 32 * ((s - 0.2) / 0.8);
-        const r = slack + (tight - slack) * w;
-        pts.push(`${(100 + r * Math.cos(a)).toFixed(1)} ${(100 + r * Math.sin(a)).toFixed(1)}`);
-      }
-      line.setAttribute("d", "M" + pts.join("L"));
-      const t = -turns * 2 * Math.PI + end, c = Math.cos(t) * 11, d = Math.sin(t) * 11;
-      key.setAttribute("d", `M${100 + c} ${100 + d}L${100 - d} ${100 + c}L${100 - c} ${100 - d}L${100 + d} ${100 - c}z`);
-    };
-    const tick = (now) => {
-      const dt = Math.min(0.03, (now - last) / 1000); last = now;
-      v += ((goal - w) * 26 - v * 8.5) * dt; w += v * dt; draw();
-      if (Math.abs(goal - w) < 0.002 && Math.abs(v) < 0.004) { w = goal; draw(); on = false; } else requestAnimationFrame(tick);
-    };
-    const wake = () => { if (!on) { on = true; last = performance.now(); requestAnimationFrame(tick); } };
-    draw();
-    if (calm.matches) return;
-    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); wake(); } }, { threshold: 0.6 }).observe(svg);
-    svg.addEventListener("click", () => { goal = 1; wake(); clearTimeout(svg.t); svg.t = setTimeout(() => { goal = level; wake(); }, 900); });
-  });
-
   // the recording
   const track = $("[data-track]");
   if (!track) return;
@@ -171,7 +140,7 @@
     out.near.textContent = seg ? `${((at(seg, y) - ZERO.near) / SCALE.near).toFixed(2)} m` : "";
   };
   const tick = (now) => {
-    const dt = Math.min(0.04, (now - last) / 1000 || 0.016);
+    const dt = Math.min(0.04, Math.max(0, now - last) / 1000 || 0.016);
     last = now;
     const goal = progress() * H;
     y += (goal - y) * (calm.matches ? 1 : 1 - Math.exp(-dt * 9));

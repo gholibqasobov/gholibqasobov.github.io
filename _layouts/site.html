@@ -18,13 +18,14 @@
     <meta name="color-scheme" content="light dark">
     <link rel="icon" type="image/svg+xml" href="{{ '/assets/site/icon.svg' | relative_url }}">
     <link rel="apple-touch-icon" href="{{ '/assets/site/icon-180.png' | relative_url }}">
-    <link rel="preload" href="{{ '/assets/site/fonts/science-gothic.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ '/assets/site/fonts/head.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
     {% assign v = site.time | date: "%s" %}
     <link rel="stylesheet" href="{{ '/assets/site/site.css' | relative_url }}?v={{ v }}">
     <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("theme");if(t)d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
     <script defer src="{{ '/assets/site/site.js' | relative_url }}?v={{ v }}"></script>
     {% if content contains 'data-rig=' %}<script defer src="{{ '/assets/site/rigs.js' | relative_url }}?v={{ v }}"></script>{% endif %}
     {% if page.home %}
+    <script defer src="{{ '/assets/site/swarm/swarm.js' | relative_url }}?v={{ v }}"></script>
     <script type="application/ld+json">
       {"@context": "https://schema.org", "@type": "Person", "name": {{ site.author.name | jsonify }}, "jobTitle": "Robotics and physical AI engineer", "url": {{ "/" | absolute_url | jsonify }},
        "sameAs": ["https://github.com/{{ site.author.github }}", "https://www.linkedin.com/in/{{ site.author.linkedin }}", {{ site.author.orcid | jsonify }}, {{ site.author.researchgate | jsonify }}]}

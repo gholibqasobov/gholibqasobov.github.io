@@ -43,7 +43,7 @@
     const show = () => { if (button) button.textContent = want ? "Pause" : "Run"; };
     const tick = (now) => {
       if (!seen || !want) { on = false; return; }
-      step(Math.min(0.05, (now - last) / 1000)); last = now; requestAnimationFrame(tick);
+      step(Math.min(0.05, Math.max(0, now - last) / 1000)); last = now; requestAnimationFrame(tick);
     };
     const wake = () => { if (!on && seen && want) { on = true; last = performance.now(); requestAnimationFrame(tick); } };
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(fig);

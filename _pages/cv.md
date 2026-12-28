@@ -6,7 +6,7 @@ kind: list
 redirect_from:
   - /resume
 ---
-<header class="band rose cvtop">
+<header class="head cvtop">
 <div><h1>CV</h1>
 <p>Learned locomotion, navigation and safety for legged robots and humanoids. BEng in Automation and Control.</p>
 {% include site/cvbutton.html %}</div>

@@ -7,7 +7,7 @@ line: "Robotics projects: learned locomotion, humanoid navigation, teleoperation
 redirect_from:
   - /projects/
 ---
-<header class="band sun"><h1>Projects</h1><p>Six to start with, then everything else.</p></header>
+<header class="head"><h1>Projects</h1></header>
 {% assign all = site.portfolio | sort: "order" %}
 <ul class="leads">
   {% for p in all %}{% if p.lead %}
@@ -21,10 +21,10 @@ redirect_from:
   </li>
   {% endif %}{% endfor %}
 </ul>
-{% assign groups = "Legged and humanoid,Wheels and water,Arms and control" | split: "," %}{% assign tones = "sun,sky,rose" | split: "," %}
+{% assign groups = "Legged and humanoid,Wheels and water,Arms and control" | split: "," %}
 {% for g in groups %}
 <section class="index">
-  <h2 class="{{ tones[forloop.index0] }}">{{ g }}</h2>
+  <h2>{{ g }}</h2>
   <ul>
     {% for p in all %}{% unless p.lead %}{% if p.group == g %}
     <li><a href="{{ p.url | relative_url }}"><img src="{{ '/assets/site/img/t-' | append: p.img | append: '.webp' | relative_url }}" width="480" height="340" loading="lazy" alt=""><h3>{{ p.short }}</h3></a><p>{{ p.line }}</p><p class="meta"><span>{{ p.year }}</span> <span>{% include site/ran.html ran=p.ran %}</span></p></li>
