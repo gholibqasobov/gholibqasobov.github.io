@@ -23,8 +23,3 @@
   authors: "R. Tolengutov, <b>G. Qasobov</b>, M. Ilyas, et al."
   project: "/portfolio/2-go2_elevator_operation/"
   line: "A Unitree Go2 that presses the buttons itself and inspects several floors, with 90% reliable floor transitions."
-- when: "Under review"
-  title: "A robot-agnostic framework for cross-platform reinforcement learning policy deployment in digital twins and real robots"
-  authors: "M. Ilyas, <b>G. Qasobov</b>, S. Q. Waqar"
-  project: "/portfolio/0-a-isaaclegs/"
-  line: "The framework behind IsaacLegs."

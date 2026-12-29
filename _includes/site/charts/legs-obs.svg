@@ -1,0 +1,20 @@
+<svg class="chart bars" viewBox="0 0 880 290" role="img" aria-label="Observation size of each policy: 48 values for Go2, 123 for G1 and 99 for G1 with 29 joints. Each one has 9 values of body motion and 3 of command, followed by joint positions, joint velocities and the previous action.">
+<text class="k" x="0" y="30">Go2</text><text x="343" y="30" text-anchor="end">48</text>
+<rect class="m" x="1.0" y="42" width="62.4" height="42" rx="5"/><text class="in" x="32.2" y="70" text-anchor="middle">9</text>
+<rect class="c" x="65.4" y="42" width="19.5" height="42" rx="5"/>
+<rect class="p" x="86.9" y="42" width="83.9" height="42" rx="5"/><text class="in" x="128.8" y="70" text-anchor="middle">12</text>
+<rect class="v" x="172.7" y="42" width="83.9" height="42" rx="5"/><text class="in" x="214.6" y="70" text-anchor="middle">12</text>
+<rect class="l" x="258.6" y="42" width="83.9" height="42" rx="5"/><text class="in" x="300.5" y="70" text-anchor="middle">12</text>
+<text class="k" x="0" y="130">G1</text><text x="880" y="130" text-anchor="end">123</text>
+<rect class="m" x="1.0" y="142" width="62.4" height="42" rx="5"/><text class="in" x="32.2" y="170" text-anchor="middle">9</text>
+<rect class="c" x="65.4" y="142" width="19.5" height="42" rx="5"/>
+<rect class="p" x="86.9" y="142" width="262.7" height="42" rx="5"/><text class="in" x="218.2" y="170" text-anchor="middle">37</text>
+<rect class="v" x="351.6" y="142" width="262.7" height="42" rx="5"/><text class="in" x="482.9" y="170" text-anchor="middle">37</text>
+<rect class="l" x="616.3" y="142" width="262.7" height="42" rx="5"/><text class="in" x="747.6" y="170" text-anchor="middle">37</text>
+<text class="k" x="0" y="230">G1 29-DoF</text><text x="708" y="230" text-anchor="end">99</text>
+<rect class="m" x="1.0" y="242" width="62.4" height="42" rx="5"/><text class="in" x="32.2" y="270" text-anchor="middle">9</text>
+<rect class="c" x="65.4" y="242" width="19.5" height="42" rx="5"/>
+<rect class="p" x="86.9" y="242" width="205.5" height="42" rx="5"/><text class="in" x="189.6" y="270" text-anchor="middle">29</text>
+<rect class="v" x="294.3" y="242" width="205.5" height="42" rx="5"/><text class="in" x="397.1" y="270" text-anchor="middle">29</text>
+<rect class="l" x="501.8" y="242" width="205.5" height="42" rx="5"/><text class="in" x="604.6" y="270" text-anchor="middle">29</text>
+</svg>
