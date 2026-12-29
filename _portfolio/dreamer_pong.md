@@ -7,7 +7,6 @@ group: "World Models"
 order: 3
 loop: "/assets/site/loops/dream-list"
 year: 2026
-when: "December 2026"
 collection: portfolio
 ---
 ## The paper
@@ -20,7 +19,7 @@ The actor learns only from imagined sequences. Each sequence starts from a momen
 
 A large part of the paper is about keeping this training stable, since the size of rewards and observations differs greatly between tasks. For this purpose, large values are compressed with a symmetric logarithm and returns are scaled to a common range, while the loss of the world model is balanced so that the latent state stays predictable but still describes the image. The ablations also show that the performance depends mostly on learning to reconstruct the images, and much less on the reward signal.
 
-## The experiment
+## My experiment
 
 The experiment looks at both parts of the algorithm on a simple problem: how the agent learns to play, and how far ahead its world model can predict. Pong suits this well, because a prediction can be checked by comparing the position of the ball with the real game.
 
