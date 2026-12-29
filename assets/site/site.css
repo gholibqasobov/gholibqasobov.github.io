@@ -161,6 +161,7 @@ dt { color: var(--soft); font-size: 0.9375rem; } dd { overflow-wrap: break-word;
 .fig img, .fig video { width: 100%; border-radius: var(--round); }
 .wide { display: block; overflow-x: auto; border-radius: var(--round); background: #fff; } .wide img { min-width: 46rem; border-radius: 0; }
 .fig-row { display: flex; gap: 14px; flex-wrap: wrap; } .fig-row > * { flex: 1 1 240px; min-width: 0; } .fig-row.portrait > video { flex: 1 1 200px; max-width: 49%; }
+.fig-row.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .fig-row + .fig-row { margin-top: 14px; } .fig > video + video { margin-top: 10px; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2.6rem 0; } .pair .fig { margin: 0 !important; }
 .fig.tall { max-width: 23rem; }
 .chart { display: block; width: 100%; height: auto; overflow: visible; }

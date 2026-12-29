@@ -13,7 +13,7 @@
 <div class="told">
 <div style="--t:0"><h3>Noise it had never seen</h3><p>This strip is 203 seconds of a real robot. In red, the sideways velocity its safety network asked for. In blue, what we let through. The same network had been stable in simulation.</p></div>
 <div style="--t:25"><p>Close to an obstacle, the network’s corrections oscillated. The cause was sensor noise that the simulator did not reproduce.</p></div>
-<div style="--t:44"><p>Filtering the whole command would have put lag on the operator’s input as well, so we filtered only the correction: second order, critically damped, 1.5 Hz forward and 1 Hz sideways and in yaw.</p></div>
-<div style="--t:69"><p>The cutoffs came from replaying logs like this one.</p></div>
+<div style="--t:44"><p>Filtering the whole command would have delayed the operator’s input as well, so we filtered only the correction of the safety layer.</p></div>
+<div style="--t:69"><p>The strength of the filter was chosen by replaying recordings like this one.</p></div>
 </div>
 </div>

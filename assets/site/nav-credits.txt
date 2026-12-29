@@ -1,0 +1,96 @@
+3D models and map data used in the simulated districts of the outdoor navigation project.
+
+Map data (c) OpenStreetMap contributors, Open Database Licence (ODbL) 1.0, https://www.openstreetmap.org/copyright
+Worlds and object library: UrbanVerse, https://arxiv.org/abs/2510.15018
+
+Models:
+- American_Beech: deciduous tree, by NVIDIA, NVIDIA Omniverse asset licence, Isaac Sim 6.2 assets, NVIDIA/Assets/Vegetation
+- Boxwood: evergreen, by NVIDIA, NVIDIA Omniverse asset licence, Isaac Sim 6.2 assets, NVIDIA/Assets/Vegetation
+- Chinese_Juniper: evergreen, by NVIDIA, NVIDIA Omniverse asset licence, Isaac Sim 6.2 assets, NVIDIA/Assets/Vegetation
+- Colorado_Spruce: evergreen, by NVIDIA, NVIDIA Omniverse asset licence, Isaac Sim 6.2 assets, NVIDIA/Assets/Vegetation
+- Construction_Male_08: pedestrian adult, by Microsoft Rocketbox, MIT, https://github.com/microsoft/Microsoft-Rocketbox
+- Female_Adult_01: pedestrian adult, by Microsoft Rocketbox, MIT, https://github.com/microsoft/Microsoft-Rocketbox
+- Female_Adult_04: pedestrian adult, by Microsoft Rocketbox, MIT, https://github.com/microsoft/Microsoft-Rocketbox
+- Female_Adult_06: pedestrian adult, by Microsoft Rocketbox, MIT, https://github.com/microsoft/Microsoft-Rocketbox
+- Female_Adult_07: pedestrian adult, by Microsoft Rocketbox, MIT, https://github.com/microsoft/Microsoft-Rocketbox
+- Female_Adult_09: pedestrian adult, by Microsoft Rocketbox, MIT, https://github.com/microsoft/Microsoft-Rocketbox
+- Female_Adult_14: pedestrian adult, by Microsoft Rocketbox, MIT, https://github.com/microsoft/Microsoft-Rocketbox
+- Female_Adult_15: pedestrian adult, by Microsoft Rocketbox, MIT, https://github.com/microsoft/Microsoft-Rocketbox
+- Female_Child_01: pedestrian child, by Microsoft Rocketbox, MIT, https://github.com/microsoft/Microsoft-Rocketbox
+- Italian_Cypress: evergreen, by NVIDIA, NVIDIA Omniverse asset licence, Isaac Sim 6.2 assets, NVIDIA/Assets/Vegetation
+- Largetooth_Aspen: deciduous tree, by NVIDIA, NVIDIA Omniverse asset licence, Isaac Sim 6.2 assets, NVIDIA/Assets/Vegetation
+- Male_Adult_01: pedestrian adult, by Microsoft Rocketbox, MIT, https://github.com/microsoft/Microsoft-Rocketbox
+- Male_Adult_02: pedestrian adult, by Microsoft Rocketbox, MIT, https://github.com/microsoft/Microsoft-Rocketbox
+- Male_Adult_03: pedestrian adult, by Microsoft Rocketbox, MIT, https://github.com/microsoft/Microsoft-Rocketbox
+- Male_Adult_04: pedestrian adult, by Microsoft Rocketbox, MIT, https://github.com/microsoft/Microsoft-Rocketbox
+- Male_Adult_05: pedestrian adult, by Microsoft Rocketbox, MIT, https://github.com/microsoft/Microsoft-Rocketbox
+- Male_Adult_06: pedestrian adult, by Microsoft Rocketbox, MIT, https://github.com/microsoft/Microsoft-Rocketbox
+- Male_Adult_07: pedestrian adult, by Microsoft Rocketbox, MIT, https://github.com/microsoft/Microsoft-Rocketbox
+- Male_Adult_10: pedestrian adult, by Microsoft Rocketbox, MIT, https://github.com/microsoft/Microsoft-Rocketbox
+- Male_Adult_12: pedestrian adult, by Microsoft Rocketbox, MIT, https://github.com/microsoft/Microsoft-Rocketbox
+- Male_Adult_18: pedestrian adult, by Microsoft Rocketbox, MIT, https://github.com/microsoft/Microsoft-Rocketbox
+- Male_Child_01: pedestrian child, by Microsoft Rocketbox, MIT, https://github.com/microsoft/Microsoft-Rocketbox
+- White_Ash: deciduous tree, by NVIDIA, NVIDIA Omniverse asset licence, Isaac Sim 6.2 assets, NVIDIA/Assets/Vegetation
+- apartment building, by Galt000, CC-BY, https://sketchfab.com/models/a07c12c91f73403690f31d7af44d2e25
+- bench, by 380660711785, CC-BY, https://sketchfab.com/models/0fc91c47c6b04717bb4400c247de573e
+- bench, by gerardoxortiz, CC-BY, https://sketchfab.com/models/0db24453e5c1445f8053529d62d24479
+- bicycle parking, by mzszokls, CC-BY, https://sketchfab.com/models/6f4e080a4fe846578f9206402eadd328
+- bicycle parking, by suginoko, CC-BY, https://sketchfab.com/models/027a84a5a80d460589c8c6ae36a5fb74
+- car, by attix84work, CC-BY, https://sketchfab.com/models/c14dac5368f94dc886dbdd78e0cd9644
+- car, by no1o, CC-BY, https://sketchfab.com/models/f56e1c4d6ace45bf8945136ded809095
+- convertible car, by Creationed2020, CC-BY, https://sketchfab.com/models/85a1f9fef9f54399a2b1f4a8959a613b
+- convertible car, by PuppetShorts, CC-BY, https://sketchfab.com/models/b8ae192232aa4feaa112b79bb5b3bf8d
+- coupe car, by WoTiger, CC-BY, https://sketchfab.com/models/d18048a6f7f04dad84a704aea1c02c5b
+- coupe car, by archer1533, CC-BY, https://sketchfab.com/models/c429b45462524c03a460ace11f596f95
+- coupe car, by booth4684, CC-BY, https://sketchfab.com/models/958fedaf07134d0fa13ca52136c4644b
+- electric car, by David_Holiday, CC-BY, https://sketchfab.com/models/54ff0d6abc1445ffbed9cf6f38f2bca0
+- electric car, by hbzhouyj, CC-BY, https://sketchfab.com/models/f501b95ed6e548aca20bfdcb74b12a60
+- electric car, by unityfan777, CC-BY, https://sketchfab.com/models/0b4ca2a15ba7478db2a42ac9f0e687bf
+- fire hydrant, by andywinghang, CC-BY, https://sketchfab.com/models/763fa6f5eda740aca14b19bc0731d988
+- fire hydrant, by jclere, CC-BY, https://sketchfab.com/models/52899074aea74a32b3ce6a5bb354af1f
+- fire hydrant, by thyholyonethe3rd, CC-BY, https://sketchfab.com/models/e051630e49384b86adfd8f6149058d01
+- fire hydrant, by zeneric9, CC-BY, https://sketchfab.com/models/3fe7374f9d0646b89bdfb5457c99b8b3
+- hatchback car, by RADMATTER12, CC-BY, https://sketchfab.com/models/20896e8928d943dabcaaf67dbb53c9da
+- hatchback car, by aduong278, CC-BY, https://sketchfab.com/models/19c74156acc04f66a184f7c9756f3b4a
+- hatchback car, by jakob.kush367, CC-BY, https://sketchfab.com/models/cd1c1ee74bf345078484edb21d8aab89
+- hatchback car, by muha692, CC-BY, https://sketchfab.com/models/1acd0a4c70ea47888040f0c2cda3f408
+- lamppost, by DoniTodorov, CC-BY, https://sketchfab.com/models/6a447d66c8ed4226af3ff4bce8d545d6
+- lamppost, by Sinomedet, CC-BY, https://sketchfab.com/models/c16737f082874bde95b7558902cbe228
+- lamppost, by danatomashevych, CC-BY, https://sketchfab.com/models/99b06af01eae45c09c941255e9bfbb4e
+- lamppost, by luanche, CC-BY, https://sketchfab.com/models/0d0f727a41194c6eb73c3ec9ac67ae98
+- minivan, by DANZ | D3S DESIGN®, CC-BY, https://sketchfab.com/models/3a682aa47bb144cc8cd27ddf78c9dfe1
+- minivan, by DANZ | D3S DESIGN®, CC-BY, https://sketchfab.com/models/c6e6e43d9ae2454ba96eb0f3c7285e03
+- minivan, by MeekoSoup, CC-BY, https://sketchfab.com/models/405b07ace1614611a94dccca852da136
+- minivan, by soasone95, CC-BY, https://sketchfab.com/models/f7c1214df6514fc49f33aa1767f7c157
+- office building, by Sunlan4ch, CC-BY, https://sketchfab.com/models/f0004e373fb346cc81b5a35a22bd4986
+- pedestrian adult, by 1-3D.com, CC-BY-SA, https://sketchfab.com/models/797174b3d2d94f1e82894e6b99bfc2cf
+- pedestrian adult, by Durand_Jules, CC-BY, https://sketchfab.com/models/9118b5e076624a64b70bf2f258ad52c9
+- pedestrian adult, by GCRG, CC-BY, https://sketchfab.com/models/3013ec5a0ea14181bbef2b8759732716
+- pedestrian adult, by jeorane, CC-BY, https://sketchfab.com/models/c0b2459781ed433badf1f962ce7516a9
+- pedestrian adult, by malcolmdavis, CC-BY, https://sketchfab.com/models/af5f7cbc55d54dca80db5bb2f3ab7df6
+- police car, by David_Holiday, CC-BY, https://sketchfab.com/models/30d63a8b8a6f4ce882a5c1e894bcc10a
+- school, by polybim, CC-BY, https://sketchfab.com/models/3cdb6b2dcc274e05b8dee1497ec6a54b
+- sedan, by David_Holiday, CC-BY, https://sketchfab.com/models/94942693f32d4d18be0b0fee4ad27d4f
+- sedan, by Namahoi, CC-BY, https://sketchfab.com/models/4411a6bd5706470889e3ee511dd0b039
+- sedan, by miguelangelo2k, CC-BY, https://sketchfab.com/models/9020b269061f4895b48d0f33da6d1c06
+- shrub, by rinswingl, CC-BY-SA, https://sketchfab.com/models/de3b7a6056ba48a0b7642a1d8f33a692
+- shrub, by sale7zrn, CC-BY, https://sketchfab.com/models/c20291064ae74a63b197577bbe033f9e
+- speed limit sign 40 km, by Colby.Gee, CC-BY, https://sketchfab.com/models/b7ba2c05a72d47f1831f4eecf878417a
+- speed limit sign 40 km, by amySchwingeDM, CC-BY, https://sketchfab.com/models/80880a819eeb4d868ea212c44d62699e
+- speed limit sign 40 km, by marekbires, CC-BY, https://sketchfab.com/models/6ffcb282cca8463fabcb622f3bcc253c
+- speed limit sign 40 km, by topazdragon117, CC-BY, https://sketchfab.com/models/555fbab686004738b974373f6ad71d82
+- speed limit sign 60 km, by Colby.Gee, CC-BY, https://sketchfab.com/models/3368a11b5c6940af836d1f22cdd7e109
+- speed limit sign 60 km, by s3540209, CC-BY, https://sketchfab.com/models/a796cbf5ab1c4c8dbcf58e77a85bdd14
+- speed limit sign 60 km, by s3540209, CC-BY, https://sketchfab.com/models/c8d085861b654e4f900abd02af15b038
+- stop sign, by Michinata, CC-BY, https://sketchfab.com/models/2c7caef93e9e44cabdd267c7221bc50a
+- street light, by inter_net, CC-BY, https://sketchfab.com/models/78ce9fcb771a4187a61a08492338f543
+- suv, by David_Holiday, CC-BY, https://sketchfab.com/models/68ec88df589b47e797f35a15fa4e977c
+- traffic light, by MRXZGAMER, CC-BY, https://sketchfab.com/models/248d06eb61644befbd0bc737e0bf3a68
+- traffic light, by NICOLASESCOBAR, CC-BY, https://sketchfab.com/models/1e120134a77944929519d8f96a5f3998
+- trash bin, by JoaquinM, CC-BY, https://sketchfab.com/models/2ab9838b0c4349d283875d5f06641734
+- trash bin, by aecoviz, CC-BY, https://sketchfab.com/models/1497fe8531fe41249fea4d045d0b5b61
+- trash bin, by dlp14c, CC-BY, https://sketchfab.com/models/1b474176220b4a64b5fe6ad22ee7b3e4
+- utility pole, by Qweerty, CC-BY, https://sketchfab.com/models/f87d4d7a2a2f4b868fc4d7d226a71f70
+- van, by 1-3D.com, CC-BY-SA, https://sketchfab.com/models/13fa4c29dfbf4d2ca2567a1161bb3a1a
+- van, by DMUNOSNC, CC-BY, https://sketchfab.com/models/9ac20f30dbe74ad59844389b5a8d07c8
+- van, by rhys_ICE_P, CC-BY, https://sketchfab.com/models/933bd5ba93514870bc35a8e8874b4e96

@@ -1,259 +1,125 @@
 ---
 title: "Urban-Scale Outdoor Navigation"
-line: "Three policies stacked on each other: legs, route, and a safety layer that overrules both. They run onboard a wheeled quadruped, outdoors."
-platform: "Wheeled quadruped"
-stack: "PPO, Isaac Sim, LiDAR elevation mapping, LSTM safety layer"
+line: "Sidewalk delivery with a wheeled quadruped, from training in simulation to the first orders on the street."
+part: "Learned locomotion, navigation and safety, simulation"
+with: "Freedom X, Freedom Lifestyle"
 group: "Ongoing Projects"
 order: 1
-loop: "/assets/site/loops/outdoor"
+loop: "/assets/site/loops/nav-delivery"
 kind: "long"
 year: 2026
 collection: portfolio
 ---
-<p class="abstract">
-<b>Abstract.</b> Last-mile delivery in dense cities requires robots that can travel on sidewalks shared with pedestrians, cyclists and parked vehicles, through environments that are unstructured, changing and governed largely by implicit social rules. At Freedom X we develop the autonomy stack for wheeled quadruped delivery robots, and in November 2026 our team launched the first robot-dog deliveries in Almaty. This page describes the work in three stages. First, a hierarchy of reinforcement-learning policies for locomotion, goal-directed navigation and obstacle avoidance, trained entirely in simulation and transferred to the real robot. Second, the limits of purely reactive policies in urban scenes, and the photorealistic closed-loop simulation we are building to go beyond them. Third, our study of video world foundation models as tools for data generation, scene understanding and data quality control. Together these form the path toward our goal: <b>a reasoning-based vision-language-action (VLA) policy for autonomous sidewalk navigation</b>.
-</p>
+At Freedom X, the research and development team of Freedom Lifestyle, we are building a robot that brings orders to the door. In November 2026 it went out with its first deliveries.
 
-<figure class="fig">
-  <div class="fig-row" style="flex-wrap: nowrap;">
-    <img width="720" height="1280" loading="lazy" style="flex: 0.5625 1 0;" src="{{ '/images/delivery/robot_real.jpg' | relative_url }}" alt="The real wheeled quadruped delivery robot">
-    <img width="1188" height="788" loading="lazy" style="flex: 1.5076 1 0;" src="{{ '/images/delivery/robot_platform.jpg' | relative_url }}" alt="Wheeled quadruped delivery robot in simulation">
-  </div>
-  <figcaption><b>Figure 1.</b> The delivery platform, a wheeled quadruped carrying a delivery compartment: the real robot (left) and its simulation model used for training (right). Wheels give efficient motion on flat pavement, and legs let the robot handle curbs, ramps and uneven ground.</figcaption>
-</figure>
+The last part of a delivery is short, but it is also the least organized. A sidewalk has no lanes, and the robot shares it with pedestrians, cyclists and parked cars. On the way there are curbs, ramps and stairs, which is why we chose a robot that has both legs and wheels. It rolls on flat pavement and steps where the pavement ends.
 
-## 1. Introduction
+<figure class="fig"><img src="{{ '/assets/site/loops/robot-both.webp' | relative_url }}" width="1280" height="800" loading="lazy" alt="One picture split by a diagonal line: on the left the real delivery robot with a green box and a smiling face, on the right the same robot in simulation"><figcaption>The delivery robot on a real floor and in simulation</figcaption></figure>
 
-Autonomous driving has moved from modular pipelines toward end-to-end models that perceive, reason and act within a single network. Sidewalk robots face a harder version of the same problem. They share space directly with people, follow no lane markings, and must decide continuously whether to slow down, yield, pass, or step onto another surface. A purely geometric navigation stack can avoid obstacles, but it cannot tell a pedestrian who is about to step aside from one who is not, or recognize that a parked car's door is about to open.
+## Learning to move
 
-Our approach is incremental. We first built a robust *reactive* autonomy layer that can be trained at scale in simulation and deployed safely on hardware. On top of it we are now developing a *deliberative* layer: a policy that understands the scene semantically and explains its decisions. The sections below follow that progression.
+Everything the robot does on the street was first practiced in simulation, where thousands of copies of it train at the same time and a fall costs nothing. The training goes step by step, and each step builds on the previous one. The robot first learns to keep its balance and follow a speed command, then to do the same on rough ground and stairs. After that it learns to reach a goal, at first in an empty world and later among obstacles.
 
-## 2. Learned Locomotion and Navigation
+<figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1280" height="836" poster="{{ '/assets/site/loops/nav-training.webp' | relative_url }}" src="{{ '/assets/site/loops/nav-training.mp4' | relative_url }}"></video><figcaption>Six stages of training, from the first steps to a city street</figcaption></figure>
 
-### 2.1 A hierarchical curriculum
+## Staying safe
 
-The control stack is a hierarchy of policies trained with reinforcement learning (PPO) in GPU-parallel simulation, with 4,096 to 8,192 robots learning simultaneously. Each level is trained, frozen, and then used as the action space of the next:
+On the street, the robot builds a map of the ground around it from LiDAR. The map shows where a curb or a step begins, while a ring of distances around the body shows how close the nearest obstacle is.
 
-1. **Locomotion:** full-body control of legs and wheels from velocity commands, first on flat ground and then on rough terrain with slopes, steps and stairs.
-2. **Goal-directed navigation:** a policy that outputs velocity commands to reach goal poses, first in empty worlds and then among static obstacles.
-3. **Obstacle avoidance and urban navigation:** navigation in procedurally generated urban scenes with dense clutter and moving obstacles, using onboard perception.
+<figure class="fig"><img src="{{ '/images/delivery/perception_elevation_rays.jpg' | relative_url }}" width="1600" height="932" loading="lazy" alt="Colored height map of the surroundings with the robot in the middle and a ring of distance measurements around it"><figcaption>Height map of the surroundings and the ring of distances around the robot</figcaption></figure>
 
-<figure class="fig">
-  <video data-view loop muted playsinline controls preload="none" width="1280" height="720" poster="{{ '/assets/site/posters/training_curriculum.webp' | relative_url }}">
-    <source src="{{ '/videos/delivery/training_curriculum.mp4' | relative_url }}" type="video/mp4">
-  </video>
-  <figcaption><b>Figure 2.</b> The training curriculum: massively parallel locomotion learning, rough-terrain traversal, goal reaching (arrows show the commanded and achieved motion), obstacle fields, and finally urban scenes.</figcaption>
-</figure>
+A separate safety layer watches these distances. As long as the way is free, it does not change anything, but when an obstacle comes too close, it corrects the command before it reaches the legs. In simulation with static obstacles, this layer reduced collisions by 93%.
 
-<figure class="fig">
-  <div class="fig-row">
-  <img width="1600" height="682" loading="lazy" src="{{ '/images/delivery/urban_training_tiles.jpg' | relative_url }}" alt="Urban training tiles">
-  <img width="1600" height="908" loading="lazy" src="{{ '/images/delivery/urban_training_obstacles.jpg' | relative_url }}" alt="Urban training tiles with obstacles">
-</div>
-  <figcaption><b>Figure 3.</b> Urban training worlds. Left: parallel urban terrain tiles built from city-block geometry. Right: the same tiles with randomized static obstacles, re-sampled every episode so the policy cannot memorize layouts.</figcaption>
-</figure>
-
-### 2.2 Perception and the learned safety shield
-
-Navigation runs on two complementary representations of the environment. A GPU **elevation map** built from LiDAR captures traversability (curbs, steps, ramps) for terrain-aware planning. A 360° **ray observation** of 180 bearings within 3 m feeds a dedicated safety layer.
-
-The **safety shield** is a recurrent (LSTM) policy that sits between the navigation command and the locomotion controller at 50 Hz. It passes safe commands through unchanged and minimally corrects unsafe ones. Training in simulation exposed the shield to ideal ray observations. On the real robot, a separately trained **ray predictor network** converts raw LiDAR point clouds into the same representation, which closes the gap between simulated and real perception. In closed-loop simulation with static clutter, the shield reduces collisions by **93%** compared with the same robot driven without it.
-
-<figure class="fig">
-  <img width="1600" height="932" loading="lazy" src="{{ '/images/delivery/perception_elevation_rays.jpg' | relative_url }}" alt="Elevation map and safety rays">
-  <figcaption><b>Figure 4.</b> Onboard perception on the robot: the LiDAR elevation map (color = height) and the safety shield's 360° ray observation (magenta ring), computed in real time.</figcaption>
-</figure>
+The first tests on the real robot showed a problem that was not visible in simulation:
 
 {% include site/recording.html %}
 
-The same filter runs on all three axes:
+The policies were tested outdoors, on paving, grass and curbs, and indoors, among people and furniture.
 
-<figure class="fig">
-  <img width="1600" height="938" loading="lazy" src="{{ '/images/delivery/shield_command_filter.jpg' | relative_url }}" alt="Shield command filtering analysis">
-  <figcaption><b>Figure 5.</b> Offline replay of a real-robot recording. Raw shield outputs (yellow) against filtered commands (blue) for forward, lateral and yaw velocity, with the distance to the nearest obstacle (red). The filter removes high-frequency jitter while keeping fast reactions to real obstacles.</figcaption>
-</figure>
+<figure class="fig"><div class="fig-row three"><video data-view muted loop playsinline controls preload="none" width="480" height="720" poster="{{ '/assets/site/posters/real_outdoor_safety_shield.webp' | relative_url }}" src="{{ '/videos/delivery/real_outdoor_safety_shield.mp4' | relative_url }}"></video><video data-view muted loop playsinline controls preload="none" width="480" height="720" poster="{{ '/assets/site/posters/real_indoor_navigation.webp' | relative_url }}" src="{{ '/videos/delivery/real_indoor_navigation.mp4' | relative_url }}"></video><video data-view muted loop playsinline controls preload="none" width="480" height="720" poster="{{ '/assets/site/loops/nav-rviz.webp' | relative_url }}" src="{{ '/assets/site/loops/nav-rviz.mp4' | relative_url }}"></video></div><figcaption>Tests of the trained policies on the real robot</figcaption></figure>
 
-### 2.3 Real-world deployment
+These components now support the robots in deliveries.
 
-The policies run onboard the robot as exported neural networks. Every change is validated in a high-fidelity digital twin before it reaches hardware.
+## Building the city
 
-<figure class="fig">
-  <div class="fig-row portrait">
-  <video data-view loop muted playsinline controls preload="none" width="480" height="720" poster="{{ '/assets/site/posters/real_outdoor_safety_shield.webp' | relative_url }}">
-    <source src="{{ '/videos/delivery/real_outdoor_safety_shield.mp4' | relative_url }}" type="video/mp4">
-  </video>
-  <video data-view loop muted playsinline controls preload="none" width="480" height="720" poster="{{ '/assets/site/posters/real_indoor_navigation.webp' | relative_url }}">
-    <source src="{{ '/videos/delivery/real_indoor_navigation.mp4' | relative_url }}" type="video/mp4">
-  </video>
-</div>
-  <figcaption><b>Figure 6.</b> Sim-to-real results. Left: the learned safety shield outdoors, on paving, grass and curbs. Right: terrain-aware navigation with the shield indoors, reacting to static obstacles and to people stepping into its path. Faces are blurred.</figcaption>
-</figure>
+A street changes every day, and a policy has to be tested on many of them before it meets a real one. We started with the ready-made worlds of [UrbanVerse](https://arxiv.org/abs/2510.15018), which cover different countries, buildings and street furniture.
 
-These components now support the robot dogs in real deliveries in Almaty.
+<figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1024" height="576" poster="{{ '/assets/site/posters/urban_sim_navigation.webp' | relative_url }}" src="{{ '/videos/delivery/urban_sim_navigation.mp4' | relative_url }}"></video><figcaption>Navigation in UrbanVerse worlds along the <b class="c-agent">planned path</b></figcaption></figure>
 
-## 3. Beyond Reactive Control: A Photorealistic Closed-Loop Simulator
+Ready-made worlds are limited to the places somebody has already built. That is why we also develop our own city generator. It takes a real district from OpenStreetMap, or only a short description, and builds roads, sidewalks, crossings, houses and parked cars, together with moving traffic and pedestrians.
 
-The policies above act on geometry. They know *where* free space is, but not *what* surrounds the robot. Better sidewalk behavior needs semantic understanding: a person waiting to cross, a scooter lying on the pavement, the right door to wait at. Learning this requires visual training data at scale, and rigorous evaluation requires **closed-loop** testing, where the policy's own actions change what it sees next.
+<figure class="fig"><div class="fig-row"><img src="{{ '/images/delivery/scene_japan_overview.jpg' | relative_url }}" width="1600" height="866" loading="lazy" alt="Simulated Japanese city block from above"><img src="{{ '/images/delivery/scene_korea_overview.jpg' | relative_url }}" width="1600" height="866" loading="lazy" alt="Simulated Korean city block from above"></div><div class="fig-row"><img src="{{ '/assets/site/loops/nav-district-above.webp' | relative_url }}" width="960" height="540" loading="lazy" alt="Generated district with parks and apartment houses from above"><img src="{{ '/assets/site/loops/nav-district-street.webp' | relative_url }}" width="960" height="540" loading="lazy" alt="Sidewalk in the generated district with a pedestrian and parked cars"></div><figcaption>Simulated cities for training and testing</figcaption></figure>
 
-We are therefore building a simulator around three ideas:
+Since the generator knows what every object is, each camera image comes with its depth, segmentation and surface directions. For real recordings, the same labels would have to be made by hand or estimated.
 
-- **Diverse urban scenes.** A library of photorealistic sidewalk environments with varied architecture, street furniture, vehicles and vegetation, so that policies generalize beyond a single city.
-- **Multi-modal ground truth.** Every rendered frame comes with depth, semantic segmentation and surface normals, giving direct supervision for perception.
-- **Reconstruction of real streets.** Recordings from the robot's own camera are reconstructed as neural 3D scenes in which the real pedestrians and vehicles become separate, replayable agents. A policy can then be evaluated against what the robot would actually see on its route.
+<figure class="fig"><img src="{{ '/assets/site/loops/nav-modalities.webp' | relative_url }}" width="1606" height="906" loading="lazy" alt="Four views of one generated street: camera image, depth, colored object classes and surface normals"><figcaption>Camera image, depth, segmentation and surface normals in a generated district</figcaption></figure>
 
-<figure class="fig">
-  <div class="fig-row">
-  <img width="1600" height="866" loading="lazy" src="{{ '/images/delivery/scene_japan_overview.jpg' | relative_url }}" alt="Urban scene">
-  <img width="1600" height="866" loading="lazy" src="{{ '/images/delivery/scene_korea_overview.jpg' | relative_url }}" alt="Urban scene">
-  <img width="1600" height="872" loading="lazy" src="{{ '/images/delivery/scene_overview_china.jpg' | relative_url }}" alt="Urban scene">
-</div>
-  <div class="fig-row" style="margin-top:10px">
-  <img width="1600" height="872" loading="lazy" src="{{ '/images/delivery/scene_japan_1.jpg' | relative_url }}" alt="Robot-eye view">
-  <img width="1600" height="852" loading="lazy" src="{{ '/images/delivery/scene_custom_2.jpg' | relative_url }}" alt="Robot-eye view">
-  <img width="1600" height="872" loading="lazy" src="{{ '/images/delivery/scene_china_1.jpg' | relative_url }}" alt="Robot-eye view">
-</div>
-  <figcaption><b>Figure 7.</b> Urban scene diversity. Top: overviews of simulated city blocks. Bottom: views from the robot's camera height.</figcaption>
-</figure>
+The next step was to bring the streets where the robot really drives into simulation. The robot passes through a block once, and its LiDAR measurements correct the outlines from the map. The result is a digital twin, in which cars and trees stand where the robot saw them.
 
-<figure class="fig">
-  <img width="1600" height="1102" loading="lazy" src="{{ '/images/delivery/sim_modalities.jpg' | relative_url }}" alt="RGB, depth and segmentation outputs">
-  <figcaption><b>Figure 8.</b> Multi-modal outputs per frame: RGB, depth, semantic segmentation and normals.</figcaption>
-</figure>
+<figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1280" height="720" poster="{{ '/assets/site/loops/nav-twin.webp' | relative_url }}" src="{{ '/assets/site/loops/nav-twin.mp4' | relative_url }}"></video><figcaption>A city block as LiDAR points, corrected buildings and a finished digital twin</figcaption></figure>
 
-<figure class="fig">
-  <video data-view loop muted playsinline controls preload="none" width="1024" height="576" poster="{{ '/assets/site/posters/urban_sim_navigation.webp' | relative_url }}">
-    <source src="{{ '/videos/delivery/urban_sim_navigation.mp4' | relative_url }}" type="video/mp4">
-  </video>
-  <figcaption><b>Figure 9.</b> Closed-loop navigation of the delivery robot through photorealistic urban scenes, with the planned trajectory (green) and the robot's internal view (3× speed).</figcaption>
-</figure>
+<figure class="fig"><video data-view muted loop playsinline controls preload="none" width="960" height="540" poster="{{ '/assets/site/loops/nav-people.webp' | relative_url }}" src="{{ '/assets/site/loops/nav-people.mp4' | relative_url }}"></video><figcaption>Pedestrians on a sidewalk of the digital twin. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, 3D models by <a href="{{ '/assets/site/nav-credits.txt' | relative_url }}">these authors</a></figcaption></figure>
 
-<figure class="fig">
-  <img width="1600" height="908" loading="lazy" src="{{ '/images/delivery/neural_reconstruction.jpg' | relative_url }}" alt="Neural reconstruction of a real street">
-  <figcaption><b>Figure 10.</b> Early result: our delivery yard, reconstructed as a neural 3D scene from a single camera recording. Artifacts remain in areas the camera barely observed. Improving reconstruction coverage is ongoing work.</figcaption>
-</figure>
+## What comes <em>next</em>
 
-## 4. World Foundation Models for Sidewalk Autonomy
+The robot can now follow a route and avoid what is in front of it, but it does not understand what it sees. For the current system, a person who waits to cross and a lamp post are both obstacles. To choose the right behavior, the robot has to recognize the situation and reason about what may happen next. The next steps are therefore data from real streets, realistic scenes for testing, and a model that can reason.
 
-Video world foundation models are trained on large amounts of real-world video. They can generate physically plausible futures, re-render a scene under new conditions, and answer questions about video with explicit reasoning. We evaluated one such model on **recordings from our own delivery robot's front camera** to see how it could support each part of the VLA pipeline: data, edge cases, understanding, and quality control. All recordings were anonymized before processing.
+### Collecting and augmenting data
 
-### 4.1 Scaling real data across conditions
+This kind of understanding has to be learned from real streets, so we started collecting data from the rides of the robot. All recordings are anonymized before they are used.
 
-From a single real ride, the model generates the same trajectory under new weather and lighting, while the scene's structure and the robot's motion stay fixed through edge-based control. One recording becomes many training examples, including conditions such as snow and darkness that are expensive to wait for and record.
+<figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1200" height="946" poster="{{ '/assets/site/loops/rides.webp' | relative_url }}" src="{{ '/assets/site/loops/rides.mp4' | relative_url }}"></video><figcaption>Samples of the recorded rides</figcaption></figure>
 
-<figure class="fig">
-  <video data-view loop muted playsinline controls preload="none" width="1280" height="600" poster="{{ '/assets/site/posters/wfm_transfer_conditions.webp' | relative_url }}">
-    <source src="{{ '/videos/delivery/wfm_transfer_conditions.mp4' | relative_url }}" type="video/mp4">
-  </video>
-  <figcaption><b>Figure 11.</b> Condition transfer. Top left: a real ride re-rendered from its own structure (fidelity check). The other panels are generated variants: fresh snow, rainy dusk with street lights, the delivery depot at night under floodlights, and a winter evening at a delivery address.</figcaption>
-</figure>
+These rides were recorded in dry weather and daylight. To cover other conditions, the recordings are augmented with a world foundation model, which changes the weather and the light but keeps the street and the motion of the robot.
 
-### 4.2 Generating safety-critical edge cases
+<figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1280" height="600" poster="{{ '/assets/site/posters/wfm_transfer_conditions.webp' | relative_url }}" src="{{ '/videos/delivery/wfm_transfer_conditions.mp4' | relative_url }}"></video><figcaption>One recorded ride at the top left, and the same ride in snow, rain and darkness</figcaption></figure>
 
-The rarest events are often the most dangerous, and they cannot be staged safely with a real robot. Given only the first five frames of a real recording, the model imagines how the scene could continue. Each example below shows the real recording (left) next to the generated future (right). Both start from the same five frames and then diverge: the real ride continues uneventfully, while the generated one introduces a hazard.
+The most important moments are also the rarest, and they cannot be staged safely. For this purpose, the model receives the first frames of a real ride and generates a different continuation.
 
-In the first example, recorded at our delivery depot, a courier steps out from behind a parked van carrying a crate and walks directly into the robot's path. This hazard emerges from behind an occlusion, appears suddenly and leaves little time to react, which is exactly the kind of event a sidewalk robot must anticipate.
+<figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1280" height="360" poster="{{ '/assets/site/posters/wfm_predict_courier.webp' | relative_url }}" src="{{ '/videos/delivery/wfm_predict_courier.mp4' | relative_url }}"></video><video data-view muted loop playsinline controls preload="none" width="1280" height="360" poster="{{ '/assets/site/posters/wfm_predict_cardoor.webp' | relative_url }}" src="{{ '/videos/delivery/wfm_predict_cardoor.mp4' | relative_url }}"></video><video data-view muted loop playsinline controls preload="none" width="1280" height="360" poster="{{ '/assets/site/posters/wfm_predict_cyclist.webp' | relative_url }}" src="{{ '/videos/delivery/wfm_predict_cyclist.mp4' | relative_url }}"></video><figcaption>Recorded rides on the left, generated events on the right: a courier, a car door and a cyclist</figcaption></figure>
 
-<figure class="fig">
-  <video data-view loop muted playsinline controls preload="none" width="1280" height="360" poster="{{ '/assets/site/posters/wfm_predict_courier.webp' | relative_url }}">
-    <source src="{{ '/videos/delivery/wfm_predict_courier.mp4' | relative_url }}" type="video/mp4">
-  </video>
-  <figcaption><b>Figure 12.</b> Real recording (left) versus generated future (right) at the delivery depot. In reality nobody appears. In the generated future, a courier emerges from behind the van into the robot's path, while the scene, lighting and parked vehicles stay consistent with the real footage. The real recording ends after about 2.5 seconds, so its last frame is held. Faces and licence plates are blurred.</figcaption>
-</figure>
+Not every generated video is usable, because objects sometimes move without a reason or change their shape. A reasoning model is therefore used to sort them, and in our test we also rejected or flagged every video that it rejected.
 
-The same approach produces other urban hazards from ordinary sidewalk rides: a car door swinging open into the sidewalk, and a cyclist riding fast toward the robot on a narrow path.
+<figure class="fig"><div class="fig-row"><video data-view muted loop playsinline controls preload="none" width="800" height="570" poster="{{ '/assets/site/loops/nav-qc-accepted-courier.webp' | relative_url }}" src="{{ '/assets/site/loops/nav-qc-accepted-courier.mp4' | relative_url }}"></video><video data-view muted loop playsinline controls preload="none" width="800" height="570" poster="{{ '/assets/site/loops/nav-qc-rejected.webp' | relative_url }}" src="{{ '/assets/site/loops/nav-qc-rejected.mp4' | relative_url }}"></video></div><figcaption>An accepted video of a courier, and a rejected one where a scooter moves by itself</figcaption></figure>
 
-<figure class="fig">
-  <video data-view loop muted playsinline controls preload="none" width="1280" height="360" poster="{{ '/assets/site/posters/wfm_predict_cardoor.webp' | relative_url }}">
-    <source src="{{ '/videos/delivery/wfm_predict_cardoor.mp4' | relative_url }}" type="video/mp4">
-  </video>
-  <video data-view loop muted playsinline controls preload="none" width="1280" height="360" poster="{{ '/assets/site/posters/wfm_predict_cyclist.webp' | relative_url }}" style="margin-top:8px">
-    <source src="{{ '/videos/delivery/wfm_predict_cyclist.mp4' | relative_url }}" type="video/mp4">
-  </video>
-  <figcaption><b>Figure 13.</b> Real recordings (left) versus generated futures (right) from the same starting frames. Top: the robot passes a parked SUV, and in the generated future its door swings open into the sidewalk. Bottom: on a narrow sidewalk, the generated future adds a cyclist riding straight toward the robot. Faces and licence plates are blurred.</figcaption>
-</figure>
+### Testing on reconstructed streets
 
-### 4.3 Reasoning about the scene and the next action
+Our simulated cities have realistic geometry and physics, but their images still look different from what the robot sees outside. A model that learns from camera images can therefore work well in simulation and fail on a delivery.
 
-Asked to act as the navigation module of a small delivery robot, the model describes the scene, identifies hazards, and selects the next maneuver with an explicit chain of reasoning. This is the behavior we want the final policy to have.
+Neural reconstruction provides the missing part. It turns a recorded ride into a photorealistic 3D scene, in which the camera can move freely. These views can be laid over our current simulations, so that the simulator still computes the motion and the contacts, while the camera of the robot sees a real street.
 
-<figure class="fig">
-  <video data-view loop muted playsinline controls preload="none" width="1280" height="720" poster="{{ '/assets/site/posters/wfm_reason_next_action.webp' | relative_url }}">
-    <source src="{{ '/videos/delivery/wfm_reason_next_action.mp4' | relative_url }}" type="video/mp4">
-  </video>
-  <figcaption><b>Figure 14.</b> Next-action reasoning. Two pedestrians approach on a narrow sidewalk. Of four options, the model chooses to <i>slow down and keep to the right edge, stopping if needed</i>, and rejects leaving the sidewalk because of the nearby pedestrians.</figcaption>
-</figure>
+The same simulation can then be repeated with different views, such as winter, autumn or rain. In this way, a policy can be tested in many conditions and environments that are close to reality, without waiting for the weather to change.
 
-<figure class="fig">
-  <div class="fig-row">
-  <video data-view loop muted playsinline controls preload="none" width="1280" height="720" poster="{{ '/assets/site/posters/wfm_reason_narrow_sidewalk.webp' | relative_url }}">
-    <source src="{{ '/videos/delivery/wfm_reason_narrow_sidewalk.mp4' | relative_url }}" type="video/mp4">
-  </video>
-  <video data-view loop muted playsinline controls preload="none" width="1280" height="720" poster="{{ '/assets/site/posters/wfm_reason_hazard.webp' | relative_url }}">
-    <source src="{{ '/videos/delivery/wfm_reason_hazard.mp4' | relative_url }}" type="video/mp4">
-  </video>
-</div>
-  <figcaption><b>Figure 15.</b> Left: free-space reasoning around a parked SUV that blocks part of the sidewalk. Right: hazard identification, where the model spots a scooter lying on the road.</figcaption>
-</figure>
+<figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1280" height="720" poster="{{ '/assets/site/loops/nav-nurec.webp' | relative_url }}" src="{{ '/assets/site/loops/nav-nurec.mp4' | relative_url }}"></video><figcaption>Free camera motion through a street reconstructed from one video</figcaption></figure>
 
-The model can also **ground** its understanding spatially. It returns bounding boxes for pedestrians and vehicles and makes task-level decisions, such as which building entrance a delivery robot should wait at.
+The first streets are already reconstructed, and the robot can be driven through one of them manually. Before a policy is tested there, the quality has to improve, since the parts that the camera hardly saw are still blurred, like the buildings in the background.
 
-<figure class="fig">
-  <div class="fig-row">
-  <img width="1600" height="900" loading="lazy" src="{{ '/images/delivery/wfm_grounding_people.jpg' | relative_url }}" alt="Grounding pedestrians and vehicles">
-  <img width="1600" height="900" loading="lazy" src="{{ '/images/delivery/wfm_grounding_free_space.jpg' | relative_url }}" alt="Grounding vehicles and free space">
-  <img width="1600" height="900" loading="lazy" src="{{ '/images/delivery/wfm_grounding_door.jpg' | relative_url }}" alt="Grounding entrance doors">
-</div>
-  <figcaption><b>Figure 16.</b> Spatial grounding: pedestrians and parked vehicles on a sidewalk (left), vehicles and drivable free space at the delivery depot (center), and the choice of entrance door at a delivery address (right). Boxes are drawn exactly as the model returned them.</figcaption>
-</figure>
+### Reasoning-based navigation
 
-### 4.4 Automatic quality control of synthetic data
+The remaining part is the model itself. To find out how much a general reasoning model already understands about sidewalks, we asked it to act as the navigator of the robot on our recordings. The text above each video is quoted from its answer.
 
-Generated data is only useful if it is physically plausible. We used the model's reasoning ability to judge its own generated videos. **Every video it rejected was also rejected or flagged in our manual review**: a car that never moves while the vans around it change shape, a scooter sliding without cause, and the robot appearing in its own camera view. Reasoning can therefore pre-screen synthetic data before it enters training.
+<figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1280" height="912" poster="{{ '/assets/site/loops/nav-next-action.webp' | relative_url }}" src="{{ '/assets/site/loops/nav-next-action.mp4' | relative_url }}"></video><figcaption>Choice of the next action when two pedestrians come closer</figcaption></figure>
 
-<figure class="fig">
-  <img width="1600" height="900" loading="lazy" src="{{ '/images/delivery/wfm_quality_filter.jpg' | relative_url }}" alt="Quality filter summary">
-  <figcaption><b>Figure 17.</b> Plausibility verdicts for nine generated scenarios compared with our manual review.</figcaption>
-</figure>
+<figure class="fig"><div class="fig-row"><video data-view muted loop playsinline controls preload="none" width="800" height="570" poster="{{ '/assets/site/loops/nav-narrow-sidewalk.webp' | relative_url }}" src="{{ '/assets/site/loops/nav-narrow-sidewalk.mp4' | relative_url }}"></video><video data-view muted loop playsinline controls preload="none" width="800" height="570" poster="{{ '/assets/site/loops/nav-hazard.webp' | relative_url }}" src="{{ '/assets/site/loops/nav-hazard.mp4' | relative_url }}"></video></div><figcaption>Passing a parked car on a narrow sidewalk, and a search for hazards near an entrance</figcaption></figure>
 
-<figure class="fig">
-  <div class="fig-row">
-  <video data-view loop muted playsinline controls preload="none" width="1280" height="720" poster="{{ '/assets/site/posters/wfm_qc_accepted_courier.webp' | relative_url }}">
-    <source src="{{ '/videos/delivery/wfm_qc_accepted_courier.mp4' | relative_url }}" type="video/mp4">
-  </video>
-  <video data-view loop muted playsinline controls preload="none" width="1280" height="720" poster="{{ '/assets/site/posters/wfm_qc_rejected.webp' | relative_url }}">
-    <source src="{{ '/videos/delivery/wfm_qc_rejected.mp4' | relative_url }}" type="video/mp4">
-  </video>
-</div>
-  <figcaption><b>Figure 18.</b> Left: an accepted generation. The model identifies the courier walking into the robot's path as the main hazard and confirms that stopping is the right reaction. Right: a rejected generation, where a scooter moves with no visible cause, violating object permanence.</figcaption>
-</figure>
+It can also point to the objects it is talking about, including the door where the robot should wait.
 
-### 4.5 Limitations
+<figure class="fig"><img src="{{ '/assets/site/loops/nav-grounding.webp' | relative_url }}" width="1200" height="1016" loading="lazy" alt="Three robot camera images with boxes drawn by the model: two entrance doors with the left one selected, pedestrians on a path, and parked vans"><figcaption>The <b class="c-agent">door</b> chosen by the model, <b class="c-obst">pedestrians</b> and <b class="c-free">vehicles</b></figcaption></figure>
 
-The model's weakest skill is judging the robot's **own** behavior. In one case it stated that the robot stayed on the sidewalk and gave the route a perfect score, while the robot was in fact driving on the roadway. In another it rated a very close pass with a pedestrian 4 out of 5. These failures show that general-purpose video reasoning is not yet reliable enough for safety-critical self-assessment, and they motivate post-training on domain-specific, robot-centric data.
+## Our <em>experiment</em> with <em>Alpamayo</em> Robotics
 
-<figure class="fig">
-  <div class="fig-row">
-  <video data-view loop muted playsinline controls preload="none" width="1280" height="720" poster="{{ '/assets/site/posters/wfm_limit_route.webp' | relative_url }}">
-    <source src="{{ '/videos/delivery/wfm_limit_route.mp4' | relative_url }}" type="video/mp4">
-  </video>
-  <video data-view loop muted playsinline controls preload="none" width="1280" height="720" poster="{{ '/assets/site/posters/wfm_limit_close_pass.webp' | relative_url }}">
-    <source src="{{ '/videos/delivery/wfm_limit_close_pass.mp4' | relative_url }}" type="video/mp4">
-  </video>
-</div>
-  <figcaption><b>Figure 19.</b> Failure cases in self-assessment: misjudging the driving surface (left) and underestimating the risk of a close pass (right).</figcaption>
-</figure>
+As a first step toward reasoning-based navigation, we fine-tuned [Alpamayo](https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics), an open vision-language-action model from NVIDIA, to drive on sidewalks. The model in the previous examples only describes the street, while Alpamayo also predicts the path of the robot from its camera images. The training data consists of 300 drives in our generated cities, and the model was then tested in districts it had not seen.
 
-## 5. Toward a Reasoning VLA Policy
+<figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1286" height="860" poster="{{ '/assets/site/loops/nav-alpamayo.webp' | relative_url }}" src="{{ '/assets/site/loops/nav-alpamayo.mp4' | relative_url }}"></video><figcaption>The same <b class="c-free">route</b> and the <b class="c-obst">driven path</b> before and after fine-tuning</figcaption></figure>
 
-The pieces above fit into one pipeline:
+After fine-tuning, the predicted path was much closer to the correct one, with an error of 0.56 m after four seconds instead of 3.2 m. In 18 closed-loop drives, the time spent on the road decreased from 48 to 26 seconds in total. However, the model did not reach the goal more often, with 11 of 18 drives compared to 12 before, and all seven failed drives ended at a static obstacle. So far it has been tested only in simulation, and only its driving was trained, not its reasoning.
 
-- **Data.** Real robot recordings, multiplied across conditions by condition transfer and enriched with generated edge cases, then filtered automatically for physical plausibility.
-- **Supervision.** Scene descriptions, spatial grounding and reasoning traces provide language-level labels alongside the robot's actions, so the policy learns *why* an action is chosen, not only *what* it is.
-- **Evaluation.** Closed-loop testing in photorealistic and reconstructed scenes, where the policy's decisions change what it observes next.
-- **Safety.** The learned safety shield and locomotion stack stay underneath the VLA policy as a verified low-level layer, so high-level reasoning never acts on the robot directly without a reactive safeguard.
+## Limitations
 
-Our next steps are to scale real-world data collection from the delivery fleet, to post-train the reasoning model on robot-centric sidewalk data so that it handles exactly the failure cases above, and to train and evaluate the VLA policy in closed loop before deploying it on the robots.
+The general reasoning model is weakest when it has to judge the robot itself. In one ride it reported that the robot stayed on the sidewalk, although it was driving on the road. In another one it gave a good mark to a pass that was too close to a pedestrian.
 
-## 6. Conclusion
+<figure class="fig"><div class="fig-row"><video data-view muted loop playsinline controls preload="none" width="800" height="570" poster="{{ '/assets/site/loops/nav-limit-route.webp' | relative_url }}" src="{{ '/assets/site/loops/nav-limit-route.mp4' | relative_url }}"></video><video data-view muted loop playsinline controls preload="none" width="800" height="570" poster="{{ '/assets/site/loops/nav-limit-close-pass.webp' | relative_url }}" src="{{ '/assets/site/loops/nav-limit-close-pass.mp4' | relative_url }}"></video></div><figcaption>Wrong judgment of the surface, and of the distance to a pedestrian</figcaption></figure>
 
-We have built and deployed a learned autonomy stack that lets wheeled quadruped robots perform real deliveries in Almaty, trained entirely in simulation and transferred to hardware. The next frontier is reasoning: robots that understand urban sidewalks the way people do and can explain their decisions. Photorealistic closed-loop simulation and world foundation models are giving us the data, the supervision and the evaluation tools to get there.
+The simulation has its own limits. The delivery robot does not drive in the digital twin yet, and reconstructed streets are still without moving people.
+
+Future research will continue in two directions. The first one is to collect more rides and train a reasoning policy on them, with the safety layer always between its decisions and the legs. The second one is to learn a world model of the JEPA family from the same recordings, so that the robot can also predict how a situation will develop.
