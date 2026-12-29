@@ -1,7 +1,6 @@
 ---
 title: "Urban-Scale Outdoor Navigation"
 line: "Sidewalk delivery with a wheeled quadruped, from training in simulation to the first orders on the street."
-part: "Learned locomotion, navigation and safety, simulation"
 with: "Freedom X, Freedom Lifestyle"
 group: "Ongoing Projects"
 order: 1
@@ -10,7 +9,7 @@ kind: "long"
 year: 2026
 collection: portfolio
 ---
-At Freedom X, the research and development team of Freedom Lifestyle, we are building a robot that brings orders to the door. In November 2026 it went out with its first deliveries.
+At Freedom X, we are building a robot that brings orders to the door. In November 2026 it went out with its first deliveries.
 
 The last part of a delivery is short, but it is also the least organized. A sidewalk has no lanes, and the robot shares it with pedestrians, cyclists and parked cars. On the way there are curbs, ramps and stairs, which is why we chose a robot that has both legs and wheels. It rolls on flat pavement and steps where the pavement ends.
 
@@ -46,9 +45,9 @@ A street changes every day, and a policy has to be tested on many of them before
 
 <figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1024" height="576" poster="{{ '/assets/site/posters/urban_sim_navigation.webp' | relative_url }}" src="{{ '/videos/delivery/urban_sim_navigation.mp4' | relative_url }}"></video><figcaption>Navigation in UrbanVerse worlds along the <b class="c-agent">planned path</b></figcaption></figure>
 
-Ready-made worlds are limited to the places somebody has already built. That is why we also develop our own city generator. It takes a real district from OpenStreetMap, or only a short description, and builds roads, sidewalks, crossings, houses and parked cars, together with moving traffic and pedestrians.
+Ready-made worlds are limited to the places somebody has already built. That is why we also develop our own city generator. It takes a real district from [OpenStreetMap](https://www.openstreetmap.org/copyright), or only a short description, and builds roads, sidewalks, crossings, houses and parked cars, together with moving traffic and pedestrians. Overall, the navigation was trained and tested in the simulations we created.
 
-<figure class="fig"><div class="fig-row"><img src="{{ '/images/delivery/scene_japan_overview.jpg' | relative_url }}" width="1600" height="866" loading="lazy" alt="Simulated Japanese city block from above"><img src="{{ '/images/delivery/scene_korea_overview.jpg' | relative_url }}" width="1600" height="866" loading="lazy" alt="Simulated Korean city block from above"></div><div class="fig-row"><img src="{{ '/assets/site/loops/nav-district-above.webp' | relative_url }}" width="960" height="540" loading="lazy" alt="Generated district with parks and apartment houses from above"><img src="{{ '/assets/site/loops/nav-district-street.webp' | relative_url }}" width="960" height="540" loading="lazy" alt="Sidewalk in the generated district with a pedestrian and parked cars"></div><figcaption>Simulated cities for training and testing</figcaption></figure>
+<figure class="fig"><div class="fig-row"><img src="{{ '/assets/site/loops/nav-city-roundabout.webp' | relative_url }}" width="960" height="540" loading="lazy" alt="Generated district with a roundabout and old town houses from above"><img src="{{ '/assets/site/loops/nav-city-suburb.webp' | relative_url }}" width="960" height="540" loading="lazy" alt="Generated suburb with low houses and gardens from above"></div><div class="fig-row"><img src="{{ '/assets/site/loops/nav-district-above.webp' | relative_url }}" width="960" height="540" loading="lazy" alt="Generated district with parks and apartment houses from above"><img src="{{ '/assets/site/loops/nav-district-street.webp' | relative_url }}" width="960" height="540" loading="lazy" alt="Sidewalk in the generated district with a pedestrian and parked cars"></div><figcaption>Simulated cities for training and testing</figcaption></figure>
 
 Since the generator knows what every object is, each camera image comes with its depth, segmentation and surface directions. For real recordings, the same labels would have to be made by hand or estimated.
 
@@ -58,7 +57,7 @@ The next step was to bring the streets where the robot really drives into simula
 
 <figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1280" height="720" poster="{{ '/assets/site/loops/nav-twin.webp' | relative_url }}" src="{{ '/assets/site/loops/nav-twin.mp4' | relative_url }}"></video><figcaption>A city block as LiDAR points, corrected buildings and a finished digital twin</figcaption></figure>
 
-<figure class="fig"><video data-view muted loop playsinline controls preload="none" width="960" height="540" poster="{{ '/assets/site/loops/nav-people.webp' | relative_url }}" src="{{ '/assets/site/loops/nav-people.mp4' | relative_url }}"></video><figcaption>Pedestrians on a sidewalk of the digital twin. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, 3D models by <a href="{{ '/assets/site/nav-credits.txt' | relative_url }}">these authors</a></figcaption></figure>
+<figure class="fig"><video data-view muted loop playsinline controls preload="none" width="960" height="540" poster="{{ '/assets/site/loops/nav-people.webp' | relative_url }}" src="{{ '/assets/site/loops/nav-people.mp4' | relative_url }}"></video><figcaption>Pedestrians on a sidewalk of the digital twin</figcaption></figure>
 
 ## What comes <em>next</em>
 
@@ -68,9 +67,9 @@ The robot can now follow a route and avoid what is in front of it, but it does n
 
 This kind of understanding has to be learned from real streets, so we started collecting data from the rides of the robot. All recordings are anonymized before they are used.
 
-<figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1200" height="946" poster="{{ '/assets/site/loops/rides.webp' | relative_url }}" src="{{ '/assets/site/loops/rides.mp4' | relative_url }}"></video><figcaption>Samples of the recorded rides</figcaption></figure>
+<figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1200" height="1020" poster="{{ '/assets/site/loops/nav-rides.webp' | relative_url }}" src="{{ '/assets/site/loops/nav-rides.mp4' | relative_url }}"></video><figcaption>Samples of the recorded rides</figcaption></figure>
 
-These rides were recorded in dry weather and daylight. To cover other conditions, the recordings are augmented with a world foundation model, which changes the weather and the light but keeps the street and the motion of the robot.
+The rides cover dry autumn days as well as snow and ice in winter, although all of them were recorded in daylight. To cover other conditions, the recordings are augmented with a world foundation model, which changes the weather and the light but keeps the street and the motion of the robot.
 
 <figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1280" height="600" poster="{{ '/assets/site/posters/wfm_transfer_conditions.webp' | relative_url }}" src="{{ '/videos/delivery/wfm_transfer_conditions.mp4' | relative_url }}"></video><figcaption>One recorded ride at the top left, and the same ride in snow, rain and darkness</figcaption></figure>
 
@@ -80,7 +79,7 @@ The most important moments are also the rarest, and they cannot be staged safely
 
 Not every generated video is usable, because objects sometimes move without a reason or change their shape. A reasoning model is therefore used to sort them, and in our test we also rejected or flagged every video that it rejected.
 
-<figure class="fig"><div class="fig-row"><video data-view muted loop playsinline controls preload="none" width="800" height="570" poster="{{ '/assets/site/loops/nav-qc-accepted-courier.webp' | relative_url }}" src="{{ '/assets/site/loops/nav-qc-accepted-courier.mp4' | relative_url }}"></video><video data-view muted loop playsinline controls preload="none" width="800" height="570" poster="{{ '/assets/site/loops/nav-qc-rejected.webp' | relative_url }}" src="{{ '/assets/site/loops/nav-qc-rejected.mp4' | relative_url }}"></video></div><figcaption>An accepted video of a courier, and a rejected one where a scooter moves by itself</figcaption></figure>
+<figure class="fig"><div class="fig-row"><video data-view muted loop playsinline controls preload="none" width="800" height="570" poster="{{ '/assets/site/loops/nav-qc-accepted-courier.webp' | relative_url }}" src="{{ '/assets/site/loops/nav-qc-accepted-courier.mp4' | relative_url }}"></video><video data-view muted loop playsinline controls preload="none" width="800" height="570" poster="{{ '/assets/site/loops/nav-qc-rejected.webp' | relative_url }}" src="{{ '/assets/site/loops/nav-qc-rejected.mp4' | relative_url }}"></video></div><figcaption>An <b class="c-agent">accepted</b> video of a courier, and a <b class="c-hit">rejected</b> one where a scooter moves by itself</figcaption></figure>
 
 ### Testing on reconstructed streets
 
@@ -91,8 +90,6 @@ Neural reconstruction provides the missing part. It turns a recorded ride into a
 The same simulation can then be repeated with different views, such as winter, autumn or rain. In this way, a policy can be tested in many conditions and environments that are close to reality, without waiting for the weather to change.
 
 <figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1280" height="720" poster="{{ '/assets/site/loops/nav-nurec.webp' | relative_url }}" src="{{ '/assets/site/loops/nav-nurec.mp4' | relative_url }}"></video><figcaption>Free camera motion through a street reconstructed from one video</figcaption></figure>
-
-The first streets are already reconstructed, and the robot can be driven through one of them manually. Before a policy is tested there, the quality has to improve, since the parts that the camera hardly saw are still blurred, like the buildings in the background.
 
 ### Reasoning-based navigation
 
@@ -120,6 +117,4 @@ The general reasoning model is weakest when it has to judge the robot itself. In
 
 <figure class="fig"><div class="fig-row"><video data-view muted loop playsinline controls preload="none" width="800" height="570" poster="{{ '/assets/site/loops/nav-limit-route.webp' | relative_url }}" src="{{ '/assets/site/loops/nav-limit-route.mp4' | relative_url }}"></video><video data-view muted loop playsinline controls preload="none" width="800" height="570" poster="{{ '/assets/site/loops/nav-limit-close-pass.webp' | relative_url }}" src="{{ '/assets/site/loops/nav-limit-close-pass.mp4' | relative_url }}"></video></div><figcaption>Wrong judgment of the surface, and of the distance to a pedestrian</figcaption></figure>
 
-The simulation has its own limits. The delivery robot does not drive in the digital twin yet, and reconstructed streets are still without moving people.
-
-Future research will continue in two directions. The first one is to collect more rides and train a reasoning policy on them, with the safety layer always between its decisions and the legs. The second one is to learn a world model of the JEPA family from the same recordings, so that the robot can also predict how a situation will develop.
+Future research will continue in two directions. The first one is to collect more rides and train a reasoning policy on them, with the safety layer always between its decisions and the legs. The second one is to learn a world model, so that the robot can also predict how a situation will develop.
