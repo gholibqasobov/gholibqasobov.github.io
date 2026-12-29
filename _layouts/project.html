@@ -15,5 +15,5 @@ layout: site
     <div class="body {{ page.kind }}">{{ content }}</div>
   </article>
   {% assign all = site.portfolio | sort: "order" %}{% assign n = page.order | plus: 1 %}{% if n > all.size %}{% assign n = 1 %}{% endif %}{% assign nx = all | where: "order", n | first %}
-  <nav class="after" aria-label="More projects"><a href="{{ nx.url | relative_url }}"><small>Next project</small>{{ nx.title }}</a><a href="{{ '/portfolio/' | relative_url }}">All projects</a></nav>
+  <nav class="after" aria-label="More projects"><a href="{{ '/portfolio/' | relative_url }}">All projects</a><a href="{{ nx.url | relative_url }}"><small>Next project</small>{{ nx.title }}</a></nav>
 </main>

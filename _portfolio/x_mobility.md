@@ -28,7 +28,7 @@ The authors trained the model on 260,000 frames from four simulated warehouses, 
 
 In these scenarios the model reached the goal in 96% of the runs, compared to 58% for its teacher. With randomly placed obstacles in narrow corridors, the results were 68% and 34%. The model was also transferred to a real robot without fine-tuning.
 
-## My experiment
+## My <em>experiment</em>
 
 The original data comes only from indoor warehouses. The question of this experiment is how the same architecture performs outdoors, on a street and with a wheeled quadruped. For this purpose, the [open code](https://github.com/NVlabs/X-MOBILITY) was trained from the beginning on a new dataset, and the result was tested in closed loop in simulation.
 
