@@ -1,26 +1,41 @@
 ---
 title: "Vision-Based Teleoperation of Unitree G1 Humanoid Robot"
-line: "One camera, MediaPipe, and an IK solver that keeps the arms off the torso and off each other."
-platform: "Unitree G1"
-stack: "MediaPipe, inverse kinematics, ROS 2 Humble, Isaac Sim, RViz"
+line: "Control of a humanoid robot with a simple RGB camera."
+with: "XBOT"
 group: "Teleoperation and Interaction"
 order: 9
-img: "teleop"
+loop: "/assets/site/loops/tele-list"
 year: 2026
 collection: portfolio
 ---
-A person's arm and the G1's arm differ in proportions, joint limits and in what they can hit. Copying joint angles across produces poses the robot cannot reach or should not try.
+## The idea
 
-{% include site/rig.html name="retarget" caption="Drag the operator's hand. The dashed arm copies the angles; the solid one solves for the hand. A planar sketch of the idea, not the G1's kinematics." note=true %}
+Humanoid robots are usually teleoperated with VR headsets, motion capture suits or other special devices. This equipment is expensive, and the operator has to put it on and calibrate it before every session.
 
-Instead, MediaPipe tracks the operator's arm and hand keypoints, and an IK solver for each arm finds joint angles that respect the limits and avoid collisions with the torso and the other arm.
+We propose to control the robot with a simple RGB camera instead. The operator stands in front of the camera and moves their arms, while the Unitree G1 repeats the movement in real time. An ordinary webcam is enough for this, so teleoperation becomes available without any special equipment.
 
-<figure class="fig"><img width="1920" height="1080" src="{{ '/images/rviz.png' | relative_url }}" loading="lazy" alt="G1 in Isaac Sim beside its RViz model"><figcaption>Commanded and executed joint states, compared in RViz.</figcaption></figure>
+## How it works
 
-Solution stability, smoothness and collision behavior were checked on an Isaac Sim twin first.
+<figure class="fig">{% include site/charts/tele-flow.svg %}<figcaption>Teleoperation pipeline</figcaption></figure>
 
-<figure class="fig"><img width="1080" height="430" src="{{ '/images/retargetting_isaacsim.jpg' | relative_url }}" loading="lazy" alt="G1 twin in Isaac Sim following an operator"><figcaption>The same pipeline driving the twin.</figcaption></figure>
+### Pose estimation
 
-<figure class="fig"><img width="1689" height="945" src="{{ '/images/retargetting_real_robot_2.png' | relative_url }}" loading="lazy" alt="The G1 copying an operator with arms spread"><figcaption>And the robot, following in real time.</figcaption></figure>
+MediaPipe finds the body of the operator in every camera image and returns the keypoints of the shoulders, elbows, wrists and hands. No markers or sensors on the body are needed.
 
-{% include site/video.html id="P-laYIH3FBA" title="Teleoperation of the G1" %}
+### Retargeting
+
+The arms of a person and of the G1 have different lengths and joint limits. If the joint angles of the operator are simply copied, the hand of the robot ends up in another place, and the arm may even hit the torso.
+
+For this reason, the position of the hand is used as the target. An inverse kinematics (IK) solver for each arm then searches for joint angles that bring the hand of the robot there. The solution has to stay within the joint limits and avoid collisions with the torso and with the other arm.
+
+## Test in simulation
+
+A wrong joint angle can damage the robot, so the system was first tested on a digital twin of the G1 in Isaac Sim. There we checked that the IK solution is stable, the motion is smooth and the arms do not collide with the body.
+
+<figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1448" height="480" aria-label="An operator in front of a webcam with detected keypoints, next to the digital twin of the G1 that repeats the movement" poster="{{ '/assets/site/loops/tele-twin.webp' | relative_url }}" src="{{ '/assets/site/loops/tele-twin.mp4' | relative_url }}"></video><figcaption>Detected keypoints of the operator and the digital twin</figcaption></figure>
+
+## Test on the robot
+
+After the simulation, the same pipeline was connected to the physical robot. For safety, the G1 hangs on a stand during the test, and only its arms are controlled.
+
+<figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1280" height="600" aria-label="The physical G1 repeats the arm movements of the operator next to it" poster="{{ '/assets/site/loops/tele-robot.webp' | relative_url }}" src="{{ '/assets/site/loops/tele-robot.mp4' | relative_url }}"></video><figcaption>Teleoperation of the physical robot</figcaption></figure>
