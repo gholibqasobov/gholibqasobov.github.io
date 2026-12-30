@@ -7,6 +7,7 @@ group: "Teleoperation and Interaction"
 order: 11
 img: "voice"
 year: 2025
+archived: true
 collection: portfolio
 ---
 Commands are spoken in Kazakh and interpreted by a language model running locally. Nothing leaves the robot's network, which keeps latency low and speech private.

@@ -7,6 +7,7 @@ group: "Autonomous Navigation"
 order: 8
 img: "go2nav"
 year: 2025
+published: false
 collection: portfolio
 ---
 The robot is driven through the building once to build the map. After that, goal points can be saved, and it visits them in turn: as it nears one goal, the next becomes active. It navigates on LiDAR and IMU.

@@ -7,6 +7,7 @@ group: "Teleoperation and Interaction"
 order: 13
 img: "follower"
 year: 2025
+archived: true
 collection: portfolio
 ---
 The leader arm runs with torque off, so it can be moved by hand. Its joint angles and tool value are streamed to the follower, which reproduces them in real time.

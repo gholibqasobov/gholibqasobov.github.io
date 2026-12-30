@@ -8,18 +8,14 @@ redirect_from:
   - /projects/
 ---
 <h1 class="sr">Projects</h1>
-{% assign all = site.portfolio | sort: "order" %}
-{% assign groups = "Ongoing Projects,World Models,Learned Locomotion,Autonomous Navigation,Teleoperation and Interaction,Robot Design,Manipulation,Control Systems" | split: "," %}
+{% assign all = site.portfolio | where_exp: "p", "p.archived != true" | sort: "order" %}
+{% assign groups = "Ongoing Projects,World Models,Vision-Language-Action Models,Learned Locomotion,Autonomous Navigation,Teleoperation and Interaction,Robot Design,Manipulation,Control Systems" | split: "," %}
 {% for g in groups %}
 <section class="group{% if forloop.first %} now{% endif %}">
   <h2>{{ g }}</h2>
   <ul>
     {% for p in all %}{% if p.group == g %}
-    <li>
-      {% if p.loop %}<div class="loop pic"><video data-loop muted loop playsinline preload="none" poster="{{ p.loop | append: '.webp' | relative_url }}" src="{{ p.loop | append: '.mp4' | relative_url }}" aria-hidden="true"></video></div>
-      {% elsif p.img %}<img class="pic" src="{{ '/assets/site/img/p-' | append: p.img | append: '.webp' | relative_url }}" width="1080" height="720" loading="lazy" alt="">{% endif %}
-      <div><h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3><p>{{ p.line }}</p><p class="meta">{{ p.year }}</p></div>
-    </li>
+    {% include site/project-item.html p=p %}
     {% endif %}{% endfor %}
     {% for p in site.data.more %}{% if p.group == g %}
     <li><div><h3>{{ p.name }}</h3><p>{{ p.line }}</p><p class="meta">{{ p.year }}</p></div></li>
@@ -27,3 +23,4 @@ redirect_from:
   </ul>
 </section>
 {% endfor %}
+<p class="acts list-end"><a class="more" href="{{ '/portfolio/archive/' | relative_url }}">Archived projects</a></p>

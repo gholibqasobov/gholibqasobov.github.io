@@ -8,6 +8,7 @@ layout: site
     <dl class="facts">
       <div><dt>Year</dt><dd>{{ page.year }}</dd></div>
       {% if page.part and page.part != "" %}<div><dt>My part</dt><dd>{{ page.part }}</dd></div>{% endif %}
+      {% if page.authors %}<div><dt>Authors</dt><dd>{{ page.authors }}</dd></div>{% endif %}
       {% if page.with %}<div><dt>With</dt><dd>{{ page.with }}</dd></div>{% endif %}
       {% if page.award %}<div><dt>Award</dt><dd>{{ page.award }}</dd></div>{% endif %}
       {% if page.paper and page.paper != "" %}<div><dt>Paper</dt><dd>{% if page.paper_url %}<a href="{% if page.paper_url contains '://' %}{{ page.paper_url }}{% else %}{{ page.paper_url | relative_url }}{% endif %}">{{ page.paper }}</a>{% else %}{{ page.paper }}{% endif %}</dd></div>{% endif %}
@@ -16,6 +17,7 @@ layout: site
     </dl>
     <div class="body {{ page.kind }}">{{ content }}</div>
   </article>
-  {% assign all = site.portfolio | sort: "order" %}{% assign n = page.order | plus: 1 %}{% if n > all.size %}{% assign n = 1 %}{% endif %}{% assign nx = all | where: "order", n | first %}
-  <nav class="after" aria-label="More projects"><a href="{{ '/portfolio/' | relative_url }}">All projects</a><a href="{{ nx.url | relative_url }}"><small>Next project</small>{{ nx.title }}</a></nav>
+  {% if page.archived %}{% assign all = site.portfolio | where: "archived", true | sort: "order" %}{% else %}{% assign all = site.portfolio | where_exp: "p", "p.archived != true" | sort: "order" %}{% endif %}
+  {% assign nx = all | first %}{% for p in all %}{% if p.order > page.order %}{% assign nx = p %}{% break %}{% endif %}{% endfor %}
+  <nav class="after" aria-label="More projects">{% if page.archived %}<a href="{{ '/portfolio/archive/' | relative_url }}">Archived projects</a>{% else %}<a href="{{ '/portfolio/' | relative_url }}">All projects</a>{% endif %}<a href="{{ nx.url | relative_url }}"><small>Next project</small>{{ nx.title }}</a></nav>
 </main>

@@ -107,6 +107,7 @@ article .head h1 { max-width: 25ch; font-size: clamp(2.2rem, 4vw, 4.2rem); }
 .group + .group > ul { border-top: 1px solid var(--line); }
 .group li { position: relative; display: flex; align-items: center; gap: clamp(1.4rem, 3vw, 3rem); }
 .group li + li { margin-top: 2.6rem; }
+.list-end { margin: 1rem var(--pad) 0 calc(var(--strip) + var(--inset)); }
 .group .pic { flex: 0 0 46%; aspect-ratio: 3 / 2; object-fit: cover; overflow: hidden; border-radius: var(--round); background: var(--field); }
 .group video { width: 100%; height: 100%; object-fit: cover; }
 .group.now .pic { aspect-ratio: 1.12 / 1; }
@@ -251,6 +252,7 @@ symbol .nod { transform: rotate(var(--nod, 0deg)); transform-origin: 50px 50px; 
   .group { padding: 0 var(--pad); } .group > h2 { position: static; padding: 1.8rem 0 1.3rem; font-size: 1.625rem; } .group + .group > h2 { border-top: 1px solid var(--line); }
   .group > ul { margin: 0; padding: 0 0 2.4rem; } .group + .group > ul { border: 0; } .group li { display: block; } .group .pic + div { margin-top: 1rem; }
   .group h3, .group.now h3 { font-size: 1.375rem; }
+  .list-end { margin-left: var(--pad); }
   .rows li > div, .cvtop > div { margin: 0 var(--pad); } .when { padding: 0 var(--pad); text-align: left; }
   .papers li > div { padding: 0.5rem 0 2rem; } .papers .when { padding-top: 1.6rem; font-size: 1.0625rem; color: var(--soft); } .papers li + li > div { border: 0; } .papers li + li .when { margin: 0 var(--pad); padding-inline: 0; border-top: 1px solid var(--line); } .papers h2 { font-size: 1.5rem; }
   .cvtop { padding-top: 1.4rem; } .cvtop img { width: calc(100% - 2 * var(--pad)); max-width: 24rem; } .cvtop > div { margin-top: 1.6rem; } .cvtop dl > div { grid-template-columns: 7rem minmax(0, 1fr); }

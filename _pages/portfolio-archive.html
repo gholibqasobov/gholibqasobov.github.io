@@ -1,0 +1,16 @@
+---
+layout: inner
+title: "Archived Projects"
+permalink: /portfolio/archive/
+kind: list
+line: "Earlier and smaller robotics projects."
+---
+<h1 class="sr">Archived Projects</h1>
+{% assign all = site.portfolio | where: "archived", true | sort: "order" %}
+<section class="group">
+  <h2>Archived Projects</h2>
+  <ul>
+    {% for p in all %}{% include site/project-item.html p=p %}{% endfor %}
+  </ul>
+</section>
+<p class="acts list-end"><a class="more" href="{{ '/portfolio/' | relative_url }}">Main projects</a></p>

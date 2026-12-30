@@ -7,6 +7,7 @@ group: "Teleoperation and Interaction"
 order: 12
 img: "teleopgo2"
 year: 2025
+published: false
 collection: portfolio
 ---
 Keyboard control with the front camera in view. I forked and updated Unitree's `unitree_sdk2_python` for it, and ran the link over OneMesh between Wi-Fi routers, which extended the range and kept the connection stable.

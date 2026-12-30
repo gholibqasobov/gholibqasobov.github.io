@@ -7,6 +7,7 @@ group: "Robot Design"
 order: 16
 img: "water"
 year: 2024
+archived: true
 collection: portfolio
 ---
 A twin-hull drone for rivers and lakes. A RealSense D435i handles both trash detection and obstacle avoidance, a Raspberry Pi 5 does the processing, and one charge lasts 4 to 5 hours. The hull was designed in Fusion 360 and printed.
