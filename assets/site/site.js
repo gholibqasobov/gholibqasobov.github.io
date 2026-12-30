@@ -32,7 +32,7 @@
     const box = document.createElement("div");
     const film = document.createElement("iframe");
     box.className = "frame";
-    film.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1`;
+    film.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1${link.dataset.start ? `&start=${link.dataset.start}` : ""}`;
     film.title = link.parentElement.querySelector("figcaption")?.textContent || "Video";
     film.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
     film.allowFullscreen = true;

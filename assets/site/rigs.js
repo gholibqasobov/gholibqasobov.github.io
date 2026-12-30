@@ -132,6 +132,7 @@
         return best;
       };
       const grid = document.createElement("div"); grid.className = "ttt";
+      const wrap = document.createElement("div"); wrap.className = "ttt-wrap"; let timer;
       const buttons = Array.from({ length: 9 }, (_, i) => {
         const b = document.createElement("button"); b.type = "button"; grid.append(b);
         b.addEventListener("click", () => play(i)); return b;
@@ -145,20 +146,35 @@
           b.disabled = !!cells[i] || !!w || busy;
         });
       };
-      const reset = () => { cells = Array(9).fill(""); busy = false; note.textContent = "Your move. You are the crosses."; show(); };
-      const end = () => { if (won(cells)) return "The robot wins."; if (cells.every(Boolean)) return "A draw, which is the best result available to you."; };
+      const reset = () => { clearTimeout(timer); wrap.className = "ttt-wrap"; wrap.replaceChildren(grid); cells = Array(9).fill(""); busy = false; note.textContent = "Your move. You are the crosses."; show(); };
+      const RESULT = { win: ["You win!", "You completed a line"], lose: ["You lose", "The robot completed a line"], tie: ["Tie", "The best possible result against minimax"] };
+      const over = () => { // draws the winning line first, then shows the result
+        const w = won(cells); if (!w && !cells.every(Boolean)) return false;
+        const kind = !w ? "tie" : cells[w[0]] === "X" ? "win" : "lose", [title, text] = RESULT[kind];
+        busy = true; show(); note.textContent = "Game over."; wrap.classList.add(kind);
+        if (w) {
+          const at = (i) => [(i % 3) + 0.5, Math.floor(i / 3) + 0.5], [x1, y1] = at(w[0]), [x2, y2] = at(w[2]), k = 0.12;
+          wrap.insertAdjacentHTML("beforeend", `<svg class="ttt-line" viewBox="0 0 3 3" aria-hidden="true"><path pathLength="1" d="M${x1 - (x2 - x1) * k} ${y1 - (y2 - y1) * k}L${x2 + (x2 - x1) * k} ${y2 + (y2 - y1) * k}"/></svg>`);
+        }
+        timer = setTimeout(() => {
+          const card = document.createElement("div"), again = document.createElement("button"); card.className = "ttt-end"; card.setAttribute("role", "status");
+          card.innerHTML = `<strong>${title}</strong><span>${text}</span>`; again.type = "button"; again.textContent = "Play again"; again.addEventListener("click", reset);
+          card.append(again); wrap.append(card);
+        }, calm.matches ? 0 : 1100);
+        return true;
+      };
       const play = (i) => {
         if (cells[i] || busy) return;
-        cells[i] = "X"; const done = end(); if (done) { note.textContent = done; show(); return; }
+        cells[i] = "X"; if (over()) return;
         busy = true; show(); note.textContent = "Searching…";
-        setTimeout(() => {
+        timer = setTimeout(() => {
           seen = 0; const m = search(cells, true); cells[m.i] = "O"; busy = false;
-          const sure = m.v > 0 ? "It has a forced win." : "It cannot lose from here.";
-          note.textContent = end() || `${seen.toLocaleString("en")} positions searched. ${sure}`; show();
+          if (over()) return;
+          note.textContent = `${seen.toLocaleString("en")} positions searched. ${m.v > 0 ? "It has a forced win." : "It cannot lose from here."}`; show();
         }, calm.matches ? 0 : 420);
       };
       fig.querySelector("[data-reset]").addEventListener("click", reset);
-      box.replaceChildren(grid); reset();
+      box.replaceChildren(wrap); reset();
     },
 
     /* breadth-first search over warehouse cells */
