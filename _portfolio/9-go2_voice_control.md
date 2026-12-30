@@ -6,7 +6,7 @@ stack: "ROS 2 Humble, offline LLM"
 group: "Teleoperation and Interaction"
 order: 11
 img: "voice"
-year: 2025
+year: 2024
 archived: true
 collection: portfolio
 ---
