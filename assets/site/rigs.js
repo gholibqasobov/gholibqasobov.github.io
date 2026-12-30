@@ -56,62 +56,76 @@
   const rigs = {
     /* the same gains on the linear model and on something closer to the bench */
     beam(fig) {
-      const W = 720, H = 400, L = 0.30, S = 560 / (2 * L), X0 = 380;
-      const svg = stage(fig, W, H, "Two ball-and-beam systems under the same PID gains. The model settles, the bench keeps oscillating.");
-      const make = (y, name) => {
-        const g = el("g", { transform: `translate(${X0} ${y})` }, svg);
-        el("text", { x: -X0 + 6, y: 6, class: "t b" }, g).textContent = name;
-        const goal = el("path", { class: "l dash" }, g);
-        const beam = el("g", {}, g);
-        el("rect", { x: -L * S, y: 0, width: 2 * L * S, height: 7, class: "ink" }, beam);
-        const ball = el("circle", { r: 15, cy: -15, class: "hot" }, beam);
-        el("path", { d: "M-13 34L0 8L13 34z", class: "ink" }, g);
-        const trace = el("path", { class: "l hotl" }, g);
-        return { g, goal, beam, ball, trace, x: -0.18, v: 0, th: 0, w: 0, i: 0, est: -0.18, last: -0.18, d: 0, hold: 0, cmd: 0, hist: [] };
+      const phone = fig.clientWidth < 560, W = phone ? 380 : 720, L = 30, C = { ideal: "#0072BD", noisy: "#D95319" }, SPAN = 12;
+      const A = phone ? [[52, 34, 312, 118], [52, 210, 312, 118]] : [[58, 36, 278, 124], [418, 36, 278, 124]], P = phone ? [52, 408, 312, 170] : [58, 242, 638, 180], H = phone ? 624 : 466;
+      const svg = stage(fig, W, H, "Two ball-and-beam systems with the same PID controller and a plot of the ball positions. The ideal system settles at the target, the system with noise and delay keeps oscillating.");
+      svg.classList.add("mat"); svg.parentNode.classList.add("mat-fig");
+      const text = (x, y, s, cls = "", more = {}) => { const e = el("text", { x, y, class: cls, ...more }, svg); e.textContent = s; return e; };
+      const frame = ([x, y, w, h], title, xl, yl, X, Y, xs, ys) => {
+        el("rect", { x, y, width: w, height: h, class: "bg" }, svg);
+        for (const v of xs) { el("path", { d: `M${X(v)} ${y}v${h}`, class: "gr" }, svg); el("path", { d: `M${X(v)} ${y + h}v-5M${X(v)} ${y}v5`, class: "ax" }, svg); text(X(v), y + h + 15, v, "m"); }
+        for (const v of ys) { el("path", { d: `M${x} ${Y(v)}h${w}`, class: "gr" }, svg); el("path", { d: `M${x} ${Y(v)}h5M${x + w} ${Y(v)}h-5`, class: "ax" }, svg); text(x - 6, Y(v) + 4, v, "e"); }
+        text(x + w / 2, y - 9, title, "m b"); text(x + w / 2, y + h + 32, xl, "m"); text(0, 0, yl, "m", { transform: `translate(${x - 34} ${y + h / 2}) rotate(-90)` });
       };
-      const model = make(92, "Model"), bench = make(284, "Bench");
-      let goal = 0.08, t = 0;
-      const [KP, KI, KD, G] = [1.15, 0.18, 0.95, 9.81 * 5 / 7];
+      const edge = ([x, y, w, h]) => el("rect", { x, y, width: w, height: h, class: "ax" }, svg);
+      const make = (a, title, color) => {
+        const k = a[2] / 70, X = (v) => a[0] + a[2] / 2 + v * k, Y = (v) => a[1] + a[3] * 0.56 - v * k;
+        frame(a, title, "Position (cm)", "Height (cm)", X, Y, [-30, -20, -10, 0, 10, 20, 30], [-10, 0, 10]);
+        const goal = el("path", { class: "tg" }, svg), g = el("g", {}, svg);
+        el("path", { d: `M${-L * k} 0H${L * k}`, class: "bm" }, g);
+        const ball = el("circle", { r: 9, cy: -11, fill: color, stroke: "#000", "stroke-width": 0.8 }, g); edge(a);
+        return { k, X, Y, a, goal, g, ball, x: -0.18, v: 0, th: 0, w: 0, i: 0, last: -0.18, d: 0, hold: 0, cmd: 0, hist: [] };
+      };
+      const ideal = make(A[0], "Ideal system", C.ideal), noisy = make(A[1], "System with noise and delay", C.noisy);
+      const PY = (v) => P[1] + P[3] / 2 - v * P[3] / 70; let t = 0, goal = 0.08; const PX = (s) => P[0] + (s - Math.max(0, t - SPAN)) / SPAN * P[2];
+      text(P[0] + P[2] / 2, P[1] - 28, "Ball position", "m b"); frame(P, "", "Time (s)", "Position (cm)", PX, PY, [], [-30, -15, 0, 15, 30]);
+      const ticks = Array.from({ length: 8 }, () => [el("path", { class: "gr" }, svg), el("path", { class: "ax" }, svg), text(0, P[1] + P[3] + 15, "", "m")]);
+      const line = (c, dash) => el("path", { fill: "none", stroke: c, "stroke-width": dash ? 1.2 : 1.8, ...(dash && { "stroke-dasharray": "6 4" }) }, svg);
+      const want = { path: line("#000", 1), hist: [] }; ideal.path = line(C.ideal); noisy.path = line(C.noisy); edge(P);
+      [["Target", "#000", "6 4", -124], ["Ideal", C.ideal, 0, -42], ["Noise and delay", C.noisy, 0, 30]].forEach(([n, c, d, x]) => { x += P[0] + P[2] / 2; el("path", { d: `M${x} ${P[1] - 12}h20`, stroke: c, "stroke-width": d ? 1.2 : 1.8, ...(d && { "stroke-dasharray": d }) }, svg); text(x + 25, P[1] - 8, n, "s"); });
+
+      const [KP, KI, KD, G] = [1.15, 0.04, 0.95, 9.81 * 5 / 7];
       const control = (s, x, dt) => {
         const e = goal - x; s.i = clamp(s.i + e * dt, -0.6, 0.6);
         s.d += ((x - s.last) / dt - s.d) * 0.35; s.last = x;
         return clamp(KP * e + KI * s.i - KD * s.d, -0.24, 0.24);
       };
-      const H0 = 0.02; let acc = 0;
       const physics = (dt) => {
-        for (const s of [model, bench]) {
+        for (const s of [ideal, noisy]) {
           s.hold += dt;
-          if (s.hold >= H0 - 1e-6) {
-            const noisy = s === bench ? Math.round((s.x + gauss() * 0.0055) / 0.003) * 0.003 : s.x;
-            s.cmd = control(s, noisy, s.hold); s.hold = 0;
-          }
-          if (s === model) { s.th += (s.cmd - s.th) * Math.min(1, dt * 40); }
+          if (s.hold >= 0.02 - 1e-6) { s.cmd = control(s, s === noisy ? Math.round((s.x + gauss() * 0.006) / 0.003) * 0.003 : s.x, s.hold); s.hold = 0; }
+          if (s === ideal) s.th += (s.cmd - s.th) * Math.min(1, dt * 40);
           else { // a servo that lags, overshoots and sticks
             const err = Math.abs(s.cmd - s.th) < 0.012 && Math.abs(s.w) < 0.05 ? 0 : s.cmd - s.th;
-            s.w += (err * 210 - s.w * 11) * dt; s.th += s.w * dt;
+            s.w += (err * 190 - s.w * 11) * dt; s.th += s.w * dt;
           }
-          s.v += (G * Math.sin(s.th) - (s === bench ? 0.12 : 0.05) * s.v) * dt; s.x += s.v * dt;
-          if (Math.abs(s.x) > L) { s.x = Math.sign(s.x) * L; s.v *= -0.25; }
+          s.v += (G * Math.sin(s.th) - (s === noisy ? 0.12 : 0.05) * s.v) * dt; s.x += s.v * dt;
+          if (Math.abs(s.x) > L / 100) { s.x = Math.sign(s.x) * L / 100; s.v *= -0.25; }
         }
       };
+      const curve = (h) => h.length > 1 ? "M" + h.map(([a, v]) => `${PX(a).toFixed(1)} ${PY(v * 100).toFixed(1)}`).join("L") : "";
       const draw = () => {
-        for (const s of [model, bench]) {
-          set(s.beam, { transform: `rotate(${(s.th * 57.3).toFixed(2)})` });
-          set(s.ball, { cx: (s.x * S).toFixed(1) });
-          set(s.goal, { d: `M${goal * S} -46V26` });
-          const h = s.hist;
-          set(s.trace, { d: h.length > 1 ? "M" + h.map((x, i) => `${(-X0 + 12 + (i / 300) * 690).toFixed(1)} ${(72 - x * 95).toFixed(1)}`).join("L") : "" });
+        for (const s of [ideal, noisy]) {
+          set(s.g, { transform: `translate(${s.X(0)} ${s.Y(0)}) rotate(${(s.th * 57.3).toFixed(2)})` }); set(s.ball, { cx: (s.x * 100 * s.k).toFixed(1) });
+          set(s.goal, { d: `M${s.X(goal * 100).toFixed(1)} ${s.a[1]}v${s.a[3]}` }); set(s.path, { d: curve(s.hist) });
         }
+        set(want.path, { d: curve(want.hist) });
+        const from = Math.ceil(Math.max(0, t - SPAN) / 2 - 1e-6) * 2;
+        ticks.forEach(([g, k, l], i) => {
+          const v = from + i * 2, x = PX(v), out = x > P[0] + P[2] + 0.5; for (const e of [g, k, l]) e.style.display = out ? "none" : "";
+          set(g, { d: `M${x} ${P[1]}v${P[3]}` }); set(k, { d: `M${x} ${P[1] + P[3]}v-5M${x} ${P[1]}v5` }); set(l, { x }); l.textContent = v;
+        });
       };
-      let rec = 0;
+      const ui = document.createElement("label"); ui.className = "mat-ui";
+      ui.innerHTML = `<span>Target position: <output>8 cm</output></span><input type="range" min="-24" max="24" step="1" value="8" aria-label="Target position in centimetres"><i aria-hidden="true">${[-20, -10, 0, 10, 20].map((v) => `<b style="--p:${(v + 24) / 48}">${v}</b>`).join("")}</i>`;
+      svg.after(ui);
+      ui.querySelector("input").addEventListener("input", (e) => { goal = e.target.value / 100; ui.querySelector("output").textContent = `${e.target.value} cm`; draw(); });
+      let acc = 0, rec = 1;
       loop(fig, (dt) => {
         acc += dt; while (acc > 0.002) { physics(0.002); acc -= 0.002; t += 0.002; }
-        rec += dt; if (rec > 0.04) { rec = 0; for (const s of [model, bench]) { s.hist.push(s.x); if (s.hist.length > 300) s.hist.shift(); } }
+        rec += dt; if (rec > 0.04) { rec = 0; for (const [h, v] of [[ideal.hist, ideal.x], [noisy.hist, noisy.x], [want.hist, goal]]) { h.push([t, v]); while (h[0][0] < t - SPAN) h.shift(); } }
         draw();
       });
-      svg.style.cursor = "pointer";
-      svg.addEventListener("click", (e) => { goal = clamp((where(svg, e)[0] - X0) / S, -0.24, 0.24); draw(); });
-      fig.querySelector("[data-move]")?.addEventListener("click", () => { goal = goal > 0 ? -0.14 : 0.14; draw(); });
     },
 
     /* tic-tac-toe against a complete search */
