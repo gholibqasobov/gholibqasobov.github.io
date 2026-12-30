@@ -4,7 +4,7 @@ layout: site
 {% include site/header.html %}
 <main id="main">
   <article>
-    <header class="head small"><h1>{{ page.title }}</h1></header>
+    <header class="head small"><div class="back-slot"><a class="back" data-back="site" href="{{ '/publications/' | relative_url }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg><span>Go back</span></a></div><h1>{{ page.title }}</h1></header>
       <dl class="facts">
         <div><dt>Published</dt><dd>{{ page.date | date: "%Y" }}, {{ page.venue }}</dd></div>
         <div><dt>DOI</dt><dd><a href="{{ page.paperurl }}">{{ page.paperurl | remove: 'https://doi.org/' }}</a></dd></div>

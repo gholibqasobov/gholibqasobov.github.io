@@ -18,7 +18,7 @@ redirect_from:
     {% include site/project-item.html p=p %}
     {% endif %}{% endfor %}
     {% for p in site.data.more %}{% if p.group == g %}
-    <li><div><h3>{{ p.name }}</h3><p>{{ p.line }}</p><p class="meta">{{ p.year }}</p></div></li>
+    <li><div><h3>{{ p.name }}</h3><p>{{ p.line }}</p>{% comment %}<p class="meta">{{ p.year }}</p>{% endcomment %}</div></li>
     {% endif %}{% endfor %}
   </ul>
 </section>

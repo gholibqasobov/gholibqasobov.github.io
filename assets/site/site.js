@@ -165,3 +165,45 @@
   new ResizeObserver(() => { measure(); wake(); }).observe(track);
   if (document.fonts) document.fonts.ready.then(() => { measure(); wake(); });
 })();
+
+// back arrow: return to the same place in the list when the visitor came from it
+document.querySelector("[data-back]")?.addEventListener("click", (e) => {
+  const from = document.referrer.split(/[?#]/)[0], link = e.currentTarget;
+  // a paper is also opened from its project page, so it returns to any page of this site
+  const known = link.dataset.back === "site" ? from.startsWith(location.origin + "/") && from !== location.href.split(/[?#]/)[0] : from === link.href;
+  if (e.metaKey || e.ctrlKey || e.shiftKey || !known) return;
+  e.preventDefault(); history.back();
+});
+
+// keep the back arrow on screen after the title has scrolled away
+(() => {
+  const back = document.querySelector("[data-back]"), facts = document.querySelector(".facts"), after = document.querySelector(".after");
+  if (!back || !facts || !after) return;
+  new IntersectionObserver(([e]) => back.classList.toggle("stay", !e.isIntersecting), { rootMargin: "-165px 0px 99999px 0px" }).observe(facts);
+  new IntersectionObserver(([e]) => back.classList.toggle("end", e.isIntersecting)).observe(after);
+})();
+
+// certificates open on top of the page; without this script the links open the picture itself
+(() => {
+  const links = [...document.querySelectorAll("[data-cert]")];
+  if (!links.length || !window.HTMLDialogElement) return;
+  const order = links.filter((a, i) => !links.slice(i + 1).some((b) => b.href === a.href)); // one entry for each certificate
+  const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const view = document.createElement("dialog"); view.className = "paper-view"; view.setAttribute("aria-label", "Certificate");
+  view.innerHTML = `<img alt=""><p></p><button type="button" class="x" aria-label="Close">${icon("M6 6l12 12M18 6 6 18")}</button><button type="button" class="prev" aria-label="Previous certificate">${icon("M14.5 5.5 8 12l6.5 6.5")}</button><button type="button" class="next" aria-label="Next certificate">${icon("M9.5 5.5 16 12l-6.5 6.5")}</button>`;
+  document.body.append(view);
+  let n = 0;
+  const show = (i) => { n = (i + order.length) % order.length; const a = order[n], img = view.querySelector("img"); img.src = a.href; img.alt = `Certificate: ${a.dataset.cert}`; view.querySelector("p").textContent = a.dataset.cert; };
+  links.forEach((a) => a.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); show(order.findIndex((b) => b.href === a.href)); view.showModal(); }));
+  view.addEventListener("click", (e) => { if (e.target.closest(".prev")) show(n - 1); else if (e.target.closest(".next")) show(n + 1); else if (e.target.tagName !== "IMG") view.close(); });
+  view.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(n - 1); if (e.key === "ArrowRight") show(n + 1); });
+})();
+
+// the certificate of the chosen award lies on top of the pile
+(() => {
+  const rows = [...document.querySelectorAll(".awards li")], sheets = [...document.querySelectorAll(".pile img")], pile = document.querySelector(".pile");
+  if (!pile) return;
+  const pick = (i) => [rows, sheets].forEach((all) => all.forEach((e, k) => e.classList.toggle("on", k === i)));
+  rows.forEach((row, i) => { row.addEventListener("pointerenter", () => pick(i)); row.addEventListener("focusin", () => pick(i)); });
+  pile.addEventListener("click", () => rows.find((r) => r.classList.contains("on")).querySelector("a").click());
+})();
