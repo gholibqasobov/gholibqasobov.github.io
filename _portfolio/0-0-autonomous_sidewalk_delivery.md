@@ -11,6 +11,8 @@ collection: portfolio
 ---
 At Freedom X, we are building a robot that brings orders to the door. In November 2026 it went out with its first deliveries.
 
+<figure class="fig"><img src="{{ '/assets/site/loops/robot-showcase.webp' | relative_url }}" width="720" height="540" loading="lazy" alt="Jensen Huang in a black leather jacket stands in front of the green delivery robot and a screen with the presentation of the project"><figcaption>Presentation of the robot to Jensen Huang, CEO of NVIDIA</figcaption></figure>
+
 The last part of a delivery is short, but it is also the least organized. A sidewalk has no lanes, and the robot shares it with pedestrians, cyclists and parked cars. On the way there are curbs, ramps and stairs, which is why we chose a robot that has both legs and wheels. It rolls on flat pavement and steps where the pavement ends.
 
 <figure class="fig"><img src="{{ '/assets/site/loops/robot-both.webp' | relative_url }}" width="1280" height="800" loading="lazy" alt="One picture split by a diagonal line: on the left the real delivery robot with a green box and a smiling face, on the right the same robot in simulation"><figcaption>The delivery robot on a real floor and in simulation</figcaption></figure>
