@@ -1,10 +1,11 @@
 ---
 title: "DoBot Pick and Place Using AprilTag Technology in ROS"
-line: "Vision-based pick and place with a small robot arm."
+line: "Vision-based pick and place."
 group: "Manipulation"
 order: 19
 img: "dobot"
 year: 2024
+archived: true
 collection: portfolio
 ---
 ## The idea
@@ -31,6 +32,6 @@ The arm moves to the object, picks it up with the suction cup and places it on t
 
 The system was tested with a box and two round objects of different heights. The arm picked them up one after another and placed them in a row on the conveyor.
 
-<figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1080" height="720" aria-label="The arm picks up a box and two round objects with tags and places them on a conveyor" poster="{{ '/assets/site/loops/dobot-demo.webp' | relative_url }}" src="{{ '/assets/site/loops/dobot-demo.mp4' | relative_url }}"></video><figcaption>Pick and place of three objects</figcaption></figure>
+<figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1080" height="720" aria-label="The arm picks up a box and two round objects with tags and places them on a conveyor" poster="{{ '/assets/site/loops/dobot-demo.webp' | relative_url }}" src="{{ '/assets/site/loops/dobot-demo.mp4' | relative_url }}"></video><figcaption>Project demo</figcaption></figure>
 
 At first, the height of the suction cup was not equally accurate over the whole table, and an error of a few millimetres is enough to miss the object. This was corrected with a height offset, which depends on the position of the object and was found by experiment.
