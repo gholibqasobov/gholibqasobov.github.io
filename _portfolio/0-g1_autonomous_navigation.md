@@ -4,7 +4,7 @@ line: "Indoor autonomous navigation and mapping for a bipedal robot."
 with: "XBOT"
 group: "Autonomous Navigation"
 order: 6
-loop: "/assets/site/loops/g1nav"
+loop: "/assets/site/loops/g1nav-x15"
 year: 2026
 collection: portfolio
 ---
@@ -34,11 +34,11 @@ Most of the work was the integration and the tuning on the physical robot, until
 
 In the first part, the robot leaves a room and walks along the corridor. The table on its way was already there during mapping, so the path goes around it from the beginning.
 
-<figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1280" height="720" aria-label="The G1 walks out of a room and passes a table, next to its map" poster="{{ '/assets/site/loops/g1-table.webp' | relative_url }}" src="{{ '/assets/site/loops/g1-table.mp4' | relative_url }}"></video><figcaption><b class="c-free">Path</b> around a table that is part of the map</figcaption></figure>
+<figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1280" height="720" aria-label="The G1 walks out of a room and passes a table, next to its map" poster="{{ '/assets/site/loops/g1-table-x15.webp' | relative_url }}" src="{{ '/assets/site/loops/g1-table-x15.mp4' | relative_url }}"></video><figcaption><b class="c-free">Path</b> around a table that is part of the map</figcaption></figure>
 
 On the way back, chairs are moved in front of the robot while it is walking. They are not in the map and appear only in the costmap, so the path is updated while the robot walks.
 
-<figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1280" height="720" aria-label="The G1 walks between chairs that a person moves into its way, next to its map" poster="{{ '/assets/site/loops/g1-corridor.webp' | relative_url }}" src="{{ '/assets/site/loops/g1-corridor.mp4' | relative_url }}"></video><figcaption><b class="c-free">Path</b> around <b class="c-hit">obstacles</b> that are not in the map</figcaption></figure>
+<figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1280" height="720" aria-label="The G1 walks between chairs that a person moves into its way, next to its map" poster="{{ '/assets/site/loops/g1-corridor-x15.webp' | relative_url }}" src="{{ '/assets/site/loops/g1-corridor-x15.mp4' | relative_url }}"></video><figcaption><b class="c-free">Path</b> around <b class="c-hit">obstacles</b> that are not in the map</figcaption></figure>
 
 ## Use in the robot guide
 
