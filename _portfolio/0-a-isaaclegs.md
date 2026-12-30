@@ -3,7 +3,7 @@ title: "IsaacLegs: RL Policy Deployment Framework for Legged Robots"
 line: "A framework for deploying trained locomotion policies on legged robots and their digital twins."
 code: "https://github.com/gholibqasobov/IsaacLegs"
 group: "Learned Locomotion"
-order: 4
+order: 5
 year: 2026
 loop: "/assets/site/loops/isaaclegs"
 collection: portfolio

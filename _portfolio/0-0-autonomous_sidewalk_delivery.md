@@ -111,6 +111,8 @@ As a first step toward reasoning-based navigation, we fine-tuned [Alpamayo](http
 
 After fine-tuning, the predicted path was much closer to the correct one, with an error of 0.56 m after four seconds instead of 3.2 m. In 18 closed-loop drives, the time spent on the road decreased from 48 to 26 seconds in total. However, the model did not reach the goal more often, with 11 of 18 drives compared to 12 before, and all seven failed drives ended at a static obstacle. So far it has been tested only in simulation, and only its driving was trained, not its reasoning.
 
+[Read more about the experiment →]({{ '/portfolio/alpamayo_robotics/' | relative_url }})
+
 ## Limitations
 
 The general reasoning model is weakest when it has to judge the robot itself. In one ride it reported that the robot stayed on the sidewalk, although it was driving on the road. In another one it gave a good mark to a pass that was too close to a pedestrian.
