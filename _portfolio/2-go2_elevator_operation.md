@@ -1,7 +1,7 @@
 ---
-title: "Autonomous Elevator Operation with Unitree Go2 Robot Dog"
+title: "Autonomous Elevator Interaction and Multi-Floor Navigation for Quadruped Robots Using Vision and Fiducial-Guided Manipulation"
 line: "Autonomous elevator use for movement between floors."
-with: "Rassul Tolengutov, Muhammad Ilyas, et al."
+authors: "Rassul Tolengutov, Gholibjon Qasobov, Muhammad Ilyas, Gulam Dastagir Khan, Muhammed Bilal Waris"
 paper: "Under review"
 group: "Autonomous Navigation"
 order: 7
@@ -22,8 +22,6 @@ The buttons are placed at the height of a person's hand, while the Go2 is only a
 <figure class="fig"><img src="{{ '/assets/site/loops/elev-model.webp' | relative_url }}" width="1180" height="740" loading="lazy" alt="Unitree Go2 with an arm that holds a long rod, a camera and an onboard computer on its back"><figcaption>3D model of the robot with the manipulator and camera</figcaption></figure>
 
 ## How it works
-
-<figure class="fig">{% include site/charts/elev-flow.svg %}<figcaption>Elevator operation pipeline</figcaption></figure>
 
 ### Docking
 
