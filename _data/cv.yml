@@ -1,31 +1,33 @@
 pdf: "/files/gholibjon_qasobov_cv_nov26.pdf"
 sections:
-  - name: "Work"
+  - name: "Experience"
     rows:
-      - { when: "Aug 2026 to now", what: "Robotics and physical AI engineer", where: "Freedom X", line: "Learned locomotion, navigation and safety for wheeled quadrupeds, from simulation to deployed robots; closed-loop simulation from recorded streets." }
-      - { when: "Jan to Jul 2026", what: "Robotics and RL engineer", where: "Omnibio, remote", line: "MPPI combined with active inference in Isaac Lab; Julia inference pipelines connected to ROS 2 and Isaac Sim." }
-      - { when: "Feb to May 2026", what: "Robotics intern", where: "XBOT", line: "Navigation stack and guide application for the Unitree G1." }
-      - { when: "Feb to Mar 2026", what: "Automation and robotics intern", where: "Arcobo", line: "Kawasaki Astorino: AS programs, offline validation, a custom end-effector." }
-      - { when: "Jul 2025", what: "Intern", where: "Alma Valley", line: "Water drone, and offline Kazakh voice control for the Go2." }
+      - { when: "Aug 2026 to now", what: "Robotics and physical AI engineer", where: "Freedom X", points: ["Autonomous navigation for sidewalk delivery with wheeled quadrupeds, with the first deliveries made in November 2026", "Locomotion and navigation policies trained in simulation and deployed on the robots together with a LiDAR-based safety layer", "Data from real streets and photorealistic scenes for closed-loop testing", "Vision-language-action models for reasoning-based navigation"] }
+      - { when: "Jan to Jul 2026", what: "Robotics and RL engineer", where: "Omnibio, remote", points: ["Trajectory optimization with Model Predictive Path Integral (MPPI) control and active inference in Isaac Lab", "Active inference pipelines in Julia, connected to ROS 2 and Isaac Sim", "Simulation environments for industrial manipulators from Fanuc, Universal Robots and KUKA"] }
+      - { when: "Feb to May 2026", what: "Robotics intern", where: "XBOT", points: ["Autonomous navigation for the Unitree G1 humanoid with ROS 2, Nav2 and SLAM Toolbox, validated on the physical robot", "Robot guide that answers the questions of visitors and takes them to their destination", "Web interface for maps, destinations and the knowledge base"], paper: "unitree-xbot" }
+      - { when: "Feb to Mar 2026", what: "Automation and robotics engineer (intern)", where: "Arcobo", points: ["Programming of the Kawasaki Astorino manipulator in the AS language, with offline validation in the SimBox simulator", "Pick and place, pyramid stacking and drawing tasks", "Brush-holding end-effector designed in Fusion 360"] }
+      - { when: "Jul 2025", what: "Intern", where: "Alma Valley", points: ["Design of an autonomous water drone that detects and collects floating trash", "Offline voice control in Kazakh for the Unitree Go2"] }
   - name: "Research"
     rows:
-      - { when: "Jan 2024 to Dec 2025", what: "Undergraduate research assistant", where: "Robotics laboratory, KBTU, with Prof. Muhammad Ilyas", line: "Legged locomotion, multi-floor inspection and human–robot collaboration safety." }
-      - { when: "Jun to Jul 2025", what: "Student Labs participant", where: "Constructor Knowledge Labs, remote", line: "Retrieval-augmented question answering across domains." }
+      - { when: "Jan 2024 to Dec 2025", what: "Undergraduate research assistant", where: "Robotics laboratory, KBTU, with Prof. Muhammad Ilyas", points: ["Multi-floor inspection with a Unitree Go2 that operates elevators", "Reinforcement learning for legged locomotion and the IsaacLegs framework", "Vision-based safety for human–robot collaboration with a digital twin"] }
+      - { when: "Jun to Jul 2025", what: "Student Labs participant", where: "Constructor Knowledge Labs, remote", line: "Retrieval-augmented question answering across domains.", paper: "constructor" }
   - name: "Education"
     rows:
       - { when: "2022 to 2026", what: "BEng, Automation and Control", where: "Kazakh-British Technical University" }
   - name: "Recognition"
+    # papers: files in assets/site/certs, each one also has a small copy that ends with -s
+    certificates: true
     rows:
-      - { when: "2026", what: "Second place, National Competition of Students' Research Works", where: "Automation and Control; 35 works from 20 universities" }
-      - { when: "2026", what: "The Best Tech Talent", where: "KBTU Awards" }
-      - { when: "Oct 2025", what: "First place, Digital Bridge Robotics Hackathon", where: "Humanoid robots track" }
-      - { when: "Jun 2025", what: "Invited lecture on ROS", where: "Robotics Meets AI workshop, KBTU" }
-      - { when: "2024, 2025", what: "Judge, Robo-Football", where: "ITFest" }
-      - { when: "2024", what: "Finalist, KAZENERGY Student Energy Challenge", where: "" }
-      - { when: "2023", what: "Finalist, Open Olympiad in Electrical Engineering", where: "Satbayev University" }
-  - name: "Tools"
-    rows:
-      - { when: "Languages", what: "C++, Python, MATLAB, IEC 61131-3" }
-      - { when: "Robotics", what: "ROS 1 and 2, Nav2, Isaac Sim, Isaac Lab, Gazebo, RoboDK" }
-      - { when: "Hardware", what: "Jetson, Raspberry Pi, ESP32, Modicon PLCs, LiDAR, RealSense" }
-      - { when: "Spoken", what: "Tajik (native), English and Russian (C1), Kazakh (basic)" }
+      - { when: "2026", what: "Second place, National Competition of Students' Research Works", where: "Automation and Control, 35 works from 20 universities", papers: ["nirs-diploma"] }
+      - { when: "2026", what: "The Best Tech Talent", where: "KBTU Awards", papers: ["best-tech-talent"] }
+      - { when: "Oct 2025", what: "First place, Digital Bridge Robotics Hackathon", where: "Humanoid robots, Astana", papers: ["digital-bridge", "digital-bridge-prize", "digital-bridge-kbtu"], names: ["", "prize", "letter from KBTU"] }
+      - { when: "Jun 2025", what: "Invited lecture on ROS", where: "Robotics Meets AI workshop, KBTU", papers: ["ros-workshop"] }
+      - { when: "Sep 2024", what: "Finalist, KAZENERGY Student Energy Challenge", where: "Team AquaSave", papers: ["student-energy"] }
+      - { when: "2024, 2025", what: "Judge, Robo-Football", where: "ITFest, KBTU", papers: ["itfest"] }
+      - { when: "2024", what: "Open Olympiad in Electrical Engineering", where: "Satbayev University", papers: ["electrical-olympiad"] }
+  # - name: "Tools"
+  #   rows:
+  #     - { when: "Languages", what: "C++, Python, MATLAB, IEC 61131-3" }
+  #     - { when: "Robotics", what: "ROS 1 and 2, Nav2, Isaac Sim, Isaac Lab, Gazebo, RoboDK" }
+  #     - { when: "Hardware", what: "Jetson, Raspberry Pi, ESP32, Modicon PLCs, LiDAR, RealSense" }
+  #     - { when: "Spoken", what: "Tajik (native), English and Russian (C1), Kazakh (basic)" }
