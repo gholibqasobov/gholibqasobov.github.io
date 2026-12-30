@@ -4,23 +4,19 @@
   const $ = (s, el = document) => el.querySelector(s);
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-  // theme: auto, light, dark
+  // theme: the moon switches to dark, the sun to light; a choice equal to the system one is not stored
   const toggle = $("[data-theme-switch]");
   if (toggle) {
-    const order = ["auto", "light", "dark"];
-    const show = (t) => {
-      if (t === "auto") delete root.dataset.theme;
-      else root.dataset.theme = t;
-      toggle.title = `Color theme: ${t}`;
-      toggle.setAttribute("aria-label", toggle.title);
-    };
-    show(root.dataset.theme || "auto");
+    const system = matchMedia("(prefers-color-scheme: dark)");
+    const now = () => root.dataset.theme || (system.matches ? "dark" : "light");
+    const name = () => { toggle.title = `Switch to ${now() === "dark" ? "light" : "dark"} mode`; toggle.setAttribute("aria-label", toggle.title); };
+    name(); system.addEventListener("change", name);
     toggle.addEventListener("click", () => {
-      const t = order[(order.indexOf(root.dataset.theme || "auto") + 1) % 3];
-      show(t);
+      const t = now() === "dark" ? "light" : "dark", same = t === (system.matches ? "dark" : "light");
+      if (same) delete root.dataset.theme; else root.dataset.theme = t;
+      name();
       try {
-        if (t === "auto") localStorage.removeItem("theme");
-        else localStorage.setItem("theme", t);
+        if (same) localStorage.removeItem("theme"); else localStorage.setItem("theme", t);
       } catch { /* private mode: the choice lasts for this page */ }
     });
   }
@@ -206,4 +202,19 @@ document.querySelector("[data-back]")?.addEventListener("click", (e) => {
   const pick = (i) => [rows, sheets].forEach((all) => all.forEach((e, k) => e.classList.toggle("on", k === i)));
   rows.forEach((row, i) => { row.addEventListener("pointerenter", () => pick(i)); row.addEventListener("focusin", () => pick(i)); });
   pile.addEventListener("click", () => rows.find((r) => r.classList.contains("on")).querySelector("a").click());
+})();
+
+// the contact links fold into a menu on phones and tablets
+(() => {
+  const button = document.querySelector("[data-burger]"), menu = document.querySelector("#links");
+  if (!button || !menu) return;
+  const set = (open) => { button.setAttribute("aria-expanded", open); menu.classList.toggle("open", open); };
+  button.addEventListener("click", () => set(button.getAttribute("aria-expanded") !== "true"));
+  // a tap outside only closes the menu
+  document.addEventListener("click", (e) => {
+    if (!menu.classList.contains("open") || e.target.closest("[data-burger]")) return;
+    if (!e.target.closest("#links")) { e.preventDefault(); e.stopPropagation(); }
+    set(false);
+  }, true);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("open")) { set(false); button.focus(); } });
 })();

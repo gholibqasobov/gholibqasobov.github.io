@@ -56,8 +56,8 @@
   const rigs = {
     /* the same gains on the linear model and on something closer to the bench */
     beam(fig) {
-      const phone = fig.clientWidth < 560, W = phone ? 380 : 720, L = 30, C = { ideal: "#0072BD", noisy: "#D95319" }, SPAN = 12;
-      const A = phone ? [[52, 34, 312, 118], [52, 210, 312, 118]] : [[58, 36, 278, 124], [418, 36, 278, 124]], P = phone ? [52, 408, 312, 170] : [58, 242, 638, 180], H = phone ? 624 : 466;
+      const phone = fig.clientWidth < 560, W = phone ? 336 : 720, L = 30, C = { ideal: "#0072BD", noisy: "#D95319" }, SPAN = 12;
+      const A = phone ? [[52, 34, 272, 118], [52, 210, 272, 118]] : [[58, 36, 278, 124], [418, 36, 278, 124]], P = phone ? [52, 408, 272, 170] : [58, 242, 638, 180], H = phone ? 624 : 466;
       const svg = stage(fig, W, H, "Two ball-and-beam systems with the same PID controller and a plot of the ball positions. The ideal system settles at the target, the system with noise and delay keeps oscillating.");
       svg.classList.add("mat"); svg.parentNode.classList.add("mat-fig");
       const text = (x, y, s, cls = "", more = {}) => { const e = el("text", { x, y, class: cls, ...more }, svg); e.textContent = s; return e; };
