@@ -9,7 +9,9 @@ layout: site
       <div><dt>Year</dt><dd>{{ page.year }}</dd></div>
       {% if page.part and page.part != "" %}<div><dt>My part</dt><dd>{{ page.part }}</dd></div>{% endif %}
       {% if page.with %}<div><dt>With</dt><dd>{{ page.with }}</dd></div>{% endif %}
+      {% if page.award %}<div><dt>Award</dt><dd>{{ page.award }}</dd></div>{% endif %}
       {% if page.paper and page.paper != "" %}<div><dt>Paper</dt><dd>{% if page.paper_url %}<a href="{% if page.paper_url contains '://' %}{{ page.paper_url }}{% else %}{{ page.paper_url | relative_url }}{% endif %}">{{ page.paper }}</a>{% else %}{{ page.paper }}{% endif %}</dd></div>{% endif %}
+      {% if page.thesis_url %}<div><dt>Thesis</dt><dd><a href="{{ page.thesis_url }}">Full text (PDF) →</a></dd></div>{% endif %}
       {% if page.code %}<div><dt>Code</dt><dd><a href="{{ page.code }}">{{ page.code | remove: 'https://github.com/' }}</a></dd></div>{% endif %}
     </dl>
     <div class="body {{ page.kind }}">{{ content }}</div>
