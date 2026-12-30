@@ -1,7 +1,7 @@
 ---
 title: "Development of an Industrial Autonomous Sorting Mobile Robot for Solving Logistics Problems"
 line: "Autonomous mobile robot for container logistics."
-with: "Abzhal Aybergen, Polina Ryaguzova, Nurtay Kaziyev"
+authors: "Gholibjon Qasobov, Abzhal Aybergen, Polina Ryaguzova, Nurtay Kaziyev"
 award: "Second place, National Competition of Students' Research Works"
 thesis_url: "https://drive.google.com/file/d/1niJGzXHEDtQ0lqZKlRtl2ll3SH9r7fmn/view?usp=sharing"
 group: "Robot Design"

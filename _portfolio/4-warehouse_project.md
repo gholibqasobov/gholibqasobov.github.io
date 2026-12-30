@@ -1,7 +1,7 @@
 ---
 title: "Development of a Mobile Robot Platform for Smart Warehouse Management System"
 line: "Mobile robot with a lifting platform for transporting pallets."
-with: "T. I. Samigulin, K. A. Mlikova, R. R. Tolengutov, D. A. Butakova, A. Z. Nakhimov"
+authors: "T. I. Samigulin, K. A. Mlikova, R. R. Tolengutov, D. A. Butakova, A. Z. Nakhimov, G. L. Qasobov"
 paper: "Herald of KBTU 21(2), 2024"
 paper_url: "/publication/2024-07-01-development-mobile-robot-smart-warehouse"
 group: "Robot Design"

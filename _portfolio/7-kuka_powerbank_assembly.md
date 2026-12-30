@@ -1,7 +1,7 @@
 ---
 title: "A Vision-Based Safety System for Human–Robot Collaboration Using a Real-Time Digital Twin in RoboDK"
 line: "Low-cost monitoring with a single RGB camera, tested on power bank assembly."
-with: "Dosymzhan Birzhanuly, Esimzhan Akniyazov, Ainur Azamatkyzy, Muhammad Ilyas"
+authors: "Dosymzhan Birzhanuly, Esimzhan Akniyazov, Ainur Azamatkyzy, Gholibjon Qasobov, Muhammad Ilyas"
 group: "Manipulation"
 order: 17
 loop: "/assets/site/loops/kuka-list"

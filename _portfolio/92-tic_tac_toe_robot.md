@@ -1,7 +1,7 @@
 ---
 title: "Tic-Tac-Toe Playing Robot Against Human"
 line: "Interactive entertainment robot for playing tic-tac-toe."
-with: "Tair Ospanov"
+authors: "Gholibjon Qasobov, Tair Ospanov"
 group: "Manipulation"
 order: 18
 loop: "/assets/site/loops/ttt-list"
