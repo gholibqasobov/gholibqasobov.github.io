@@ -28,7 +28,7 @@
     <script defer src="{{ '/assets/site/swarm/swarm.js' | relative_url }}?v={{ v }}"></script>
     <script type="application/ld+json">
       {"@context": "https://schema.org", "@type": "Person", "name": {{ site.author.name | jsonify }}, "jobTitle": "Robotics and physical AI engineer", "url": {{ "/" | absolute_url | jsonify }},
-       "sameAs": ["https://github.com/{{ site.author.github }}", "https://www.linkedin.com/in/{{ site.author.linkedin }}", {{ site.author.orcid | jsonify }}, {{ site.author.researchgate | jsonify }}]}
+       "sameAs": ["https://github.com/{{ site.author.github }}", "https://www.linkedin.com/in/{{ site.author.linkedin }}", {{ site.author.orcid | jsonify }}{% comment %}, {{ site.author.researchgate | jsonify }}{% endcomment %}]}
     </script>
     {% endif %}
   </head>
