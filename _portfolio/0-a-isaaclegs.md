@@ -65,9 +65,9 @@ Policies for other purposes, such as navigation or perceptive locomotion, need m
 
 <figure class="fig"><video data-view muted loop playsinline controls preload="none" width="1280" height="720" aria-label="Go2 walking between boxes, cones, barrels and a forklift, next to its camera image and its point cloud in RViz" poster="{{ '/assets/site/loops/legs-lidar.webp' | relative_url }}" src="{{ '/assets/site/loops/legs-lidar.mp4' | relative_url }}"></video><figcaption>Digital twin of Go2 in the warehouse</figcaption></figure>
 
-## Sim-to-real deployment on Unitree Go2
+## Framework <em>showcase</em> on Unitree Go2
 
-The whole pipeline was applied to one policy for the Unitree Go2, which was trained, exported, tested in the digital twin and then deployed on the real robot.
+The Unitree Go2 was used to showcase the framework from training to sim-to-real deployment. One policy was trained, exported, tested in the digital twin and then deployed on the real robot.
 
 ### Training
 
