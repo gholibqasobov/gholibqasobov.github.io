@@ -4,7 +4,7 @@ title: "Gholibjon Qasobov"
 layout: home
 home: true
 kind: home
-line: "Robotics and physical AI engineer. Learned locomotion, navigation and safety, from simulation to hardware."
+line: "Robotics and physical AI engineer"
 redirect_from:
   - /about/
   - /about.html
