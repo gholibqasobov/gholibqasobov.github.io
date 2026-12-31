@@ -14,7 +14,7 @@ collection: portfolio
 
 The goal of this project was a low-cost safety system for people who work next to industrial robots. Such robots are usually separated from people by fences, light curtains or laser scanners. We proposed to use a single RGB camera above the workspace together with a digital twin of the robot.
 
-The camera image is processed by a YOLOv8 segmentation model, which detects the person. The workspace is divided into three zones, and the robot works at full speed in the green zone, at half speed in the yellow zone and stops when the person enters the <b class="c-hit">red zone</b>. The digital twin in RoboDK follows the motion of the robot and adds a check for possible collisions.
+The camera image is processed by a YOLOv8 segmentation model, which detects the person. The workspace is divided into three zones, and the robot works at full speed in the <b class="c-agent">green zone</b>, at half speed in the <b class="c-warn">yellow zone</b> and stops when the person enters the <b class="c-hit">red zone</b>. The digital twin in RoboDK follows the motion of the robot and adds a check for possible collisions.
 
 We tested the system on the assembly of a power bank, where two robots handle the parts and the screws, and a person does the soldering. The work was published in the [Journal of Mechanical Science and Technology →](https://doi.org/10.1007/s12206-026-2213-6)
 
@@ -46,25 +46,25 @@ One RGB camera is fixed above the cell. YOLOv8 segmentation finds every person i
 
 ### Zones from the reach of the robot
 
-The zones are calculated from the robot itself. In RoboDK, inverse kinematics is solved in 72 directions and at several heights to find how far the arm can reach. The largest distance, 1190 mm, is the radius of the <b class="c-hit">red zone</b>. The yellow zone adds another 600 mm.
+The zones are calculated from the robot itself. In RoboDK, inverse kinematics is solved in 72 directions and at several heights to find how far the arm can reach. The largest distance, 1190 mm, is the radius of the <b class="c-hit">red zone</b>. The <b class="c-warn">yellow zone</b> adds another 600 mm.
 
 A linear search would need about 2000 checks for each direction, while a binary search needs only 11. The analysis therefore takes one to two minutes instead of hours, and can be repeated when the tool or the robot is changed.
 
 ### Slowing down and stopping
 
-In the green zone, the robot works at its full collaborative speed of 100 mm/s. The speed is halved in the yellow zone, and in the red zone the robot makes a soft stop. The motors stay powered, so the robot continues by itself as soon as the camera confirms that the zone is empty. Nobody has to press a reset button, which could also be pressed by mistake while someone is still inside.
+In the <b class="c-agent">green zone</b>, the robot works at its full collaborative speed of 100 mm/s. The speed is halved in the <b class="c-warn">yellow zone</b>, and in the <b class="c-hit">red zone</b> the robot makes a soft stop. The motors stay powered, so the robot continues by itself as soon as the camera confirms that the zone is empty. Nobody has to press a reset button, which could also be pressed by mistake while someone is still inside.
 
 At the same time, the digital twin follows both the robot and the person, and checks for possible collisions.
 
 ## Test with a person
 
-In the experiment, a person walks towards the working robot. The robot slows down at the border of the yellow zone and stops at the border of the red one.
+In the experiment, a person walks towards the working robot. The robot slows down at the border of the <b class="c-warn">yellow zone</b> and stops at the border of the <b class="c-hit">red one</b>.
 
 <figure class="fig"><img src="{{ '/assets/site/loops/kuka-yellow.webp' | relative_url }}" width="1000" height="298" loading="lazy" alt="View from above, a person stands in the yellow zone and the robot works at half speed"><span style="display:block;height:10px"></span><img src="{{ '/assets/site/loops/kuka-red.webp' | relative_url }}" width="1000" height="300" loading="lazy" alt="View from above, a person reaches into the red zone and the robot stands still"><figcaption>Robot speed control by work zone layering and human segmentation</figcaption></figure>
 
 <figure class="fig">{% include site/charts/kuka-response.svg %}<figcaption>Human–robot separation and robot speed response</figcaption></figure>
 
-The whole reaction, from the camera image to the command for the robot, takes about 75 ms. At full speed, the robot needs roughly 15 mm to stop, which is far less than the 600 mm of the yellow zone.
+The whole reaction, from the camera image to the command for the robot, takes about 75 ms. At full speed, the robot needs roughly 15 mm to stop, which is far less than the 600 mm of the <b class="c-warn">yellow zone</b>.
 
 ## Limitations
 
