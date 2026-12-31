@@ -1,5 +1,14 @@
 pdf: "/files/gholibjon_qasobov_cv_nov26.pdf"
 sections:
+  - name: "Education"
+    rows:
+      - when: "2022 to 2026"
+        what: "BEng, Automation and Control"
+        where: "Kazakh-British Technical University"
+        points:
+          - "GPA: 3.39 / 4.00"
+          - "Thesis: <a href='/portfolio/6-autonomous_sorting_mobile_robot/'>Development of an industrial sorting robot for solving logistics problems in additive manufacturing</a>"
+          - "Core courses: Reinforcement Learning, Introduction to Machine Learning, Robotics: Estimation and Learning, Autonomous Mobile Robot, Industrial Robot Operations, Advanced Integrated Navigation System, Sensor Fusion for Autonomous Vehicles, Theory of Linear Control Systems, Theory of Non-Linear Control Systems"
   - name: "Experience"
     rows:
       - { when: "Aug 2026 to now", what: "Robotics and physical AI engineer", where: "Freedom X", points: ["Autonomous navigation for sidewalk delivery with wheeled quadrupeds, with the first deliveries made in November 2026", "Locomotion and navigation policies trained in simulation and deployed on the robots together with a LiDAR-based safety layer", "Data from real streets and photorealistic scenes for closed-loop testing", "Vision-language-action models for reasoning-based navigation"] }
@@ -11,9 +20,6 @@ sections:
     rows:
       - { when: "Jan 2024 to Dec 2025", what: "Undergraduate research assistant", where: "Robotics laboratory, KBTU, with Prof. Muhammad Ilyas", points: ["Multi-floor inspection with a Unitree Go2 that operates elevators", "Reinforcement learning for legged locomotion and the IsaacLegs framework", "Vision-based safety for human–robot collaboration with a digital twin"] }
       - { when: "Jun to Jul 2025", what: "Student Labs participant", where: "Constructor Knowledge Labs, remote", line: "Retrieval-augmented question answering across domains.", paper: "constructor" }
-  - name: "Education"
-    rows:
-      - { when: "2022 to 2026", what: "BEng, Automation and Control", where: "Kazakh-British Technical University" }
   - name: "Recognition"
     # papers: files in assets/site/certs, each one also has a small copy that ends with -s
     certificates: true
